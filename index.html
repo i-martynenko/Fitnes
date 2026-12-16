@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk" data-ui="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Трекер тренувань</title>
+<meta name="claude:search" content="Прототип мобільного застосунку для відстеження тренувань. Можна гортати тиждень або весь місяць у календарі, переглядати результати й планувати тренування на день, запускати підходи з таймером відпочинку, дивитися базу вправ із картою м'язів і вимірами тіла. Є вибір теми, акцентного кольору та мови (українська, англійська). Схоже на фітнес-трекер або журнал тренувань.">
+<meta name="theme-color" content="#0e100f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <main id="scr" aria-live="polite"><p class="mut" style="padding:24px 0">Завантаження…</p></main>
+  <div class="mb" id="mb"></div>
+  <nav id="tabs" aria-label="Tabs"></nav>
+  <div id="sheet" hidden><div class="dim" data-act="close"></div><div id="panel" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" role="status"></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
