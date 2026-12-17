@@ -1,165 +1,919 @@
 [
   {
     "id": "bench_press",
-    "name": { "uk": "Жим штанги лежачи", "en": "Barbell bench press" },
+    "name": {
+      "uk": "Жим штанги лежачи",
+      "en": "Barbell bench press"
+    },
     "group": "chest",
-    "primary": ["chest"],
-    "secondary": ["triceps", "delts"],
-    "equipment": ["barbell", "bench"],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "delts"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
     "mechanics": "compound",
     "pattern": "push_h",
     "level": "beginner",
     "tracking": "weight_reps",
     "unilateral": false,
-    "defaults": { "sets": 3, "reps": 8, "rest": 150 },
+    "met": 6.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 150
+    },
     "technique": {
-      "uk": ["Ляж на лаву, зведи лопатки, стопи впираються в підлогу", "Опусти штангу до низу грудей, лікті під кутом ~45°", "Вижми вгору, не відриваючи таз від лави"],
-      "en": ["Lie on the bench, pinch the shoulder blades, feet planted", "Lower the bar to the lower chest, elbows at about 45°", "Press up without lifting the hips off the bench"]
+      "uk": [
+        "Ляж на лаву, зведи лопатки, стопи впираються в підлогу",
+        "Опусти штангу до низу грудей, лікті під кутом ~45°",
+        "Вижми вгору, не відриваючи таз від лави"
+      ],
+      "en": [
+        "Lie on the bench, pinch the shoulder blades, feet planted",
+        "Lower the bar to the lower chest, elbows at about 45°",
+        "Press up without lifting the hips off the bench"
+      ]
     },
     "mistakes": {
-      "uk": ["Відбивати штангу від грудей", "Розводити лікті під 90°"],
-      "en": ["Bouncing the bar off the chest", "Flaring the elbows to 90°"]
+      "uk": [
+        "Відбивати штангу від грудей",
+        "Розводити лікті під 90°"
+      ],
+      "en": [
+        "Bouncing the bar off the chest",
+        "Flaring the elbows to 90°"
+      ]
     },
-    "media": { "gif": null, "video": null },
-    "tags": ["база", "жим"]
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база",
+      "жим"
+    ]
   },
   {
     "id": "incline_db_press",
-    "name": { "uk": "Жим гантелей на похилій", "en": "Incline dumbbell press" },
-    "group": "chest", "primary": ["chest"], "secondary": ["delts", "triceps"],
-    "equipment": ["dumbbell", "bench"], "mechanics": "compound", "pattern": "push_h", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 10, "rest": 120 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Жим гантелей на похилій",
+      "en": "Incline dumbbell press"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 5.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "db_fly",
-    "name": { "uk": "Розведення гантелей", "en": "Dumbbell fly" },
-    "group": "chest", "primary": ["chest"], "secondary": ["delts"],
-    "equipment": ["dumbbell", "bench"], "mechanics": "isolation", "pattern": "isolation", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 12, "rest": 90 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Розведення гантелей",
+      "en": "Dumbbell fly"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "delts"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "pull_up",
-    "name": { "uk": "Підтягування", "en": "Pull-up" },
-    "group": "back", "primary": ["lats"], "secondary": ["biceps", "forearms"],
-    "equipment": ["pullup_bar"], "mechanics": "compound", "pattern": "pull_v", "level": "intermediate",
-    "tracking": "reps", "unilateral": false, "defaults": { "sets": 3, "reps": 8, "rest": 120 },
-    "technique": {
-      "uk": ["Хват трохи ширше плечей, повний вис", "Тягнись грудьми до перекладини, зводячи лопатки", "Опускайся повільно до повного випрямлення рук"],
-      "en": ["Grip slightly wider than shoulders, start from a dead hang", "Pull the chest to the bar, squeezing the shoulder blades", "Lower slowly until the arms are straight"]
+    "name": {
+      "uk": "Підтягування",
+      "en": "Pull-up"
     },
-    "mistakes": { "uk": ["Розгойдуватися", "Не опускатися до кінця"], "en": ["Swinging", "Cutting the range short"] },
-    "media": { "gif": null, "video": null }, "tags": ["база"]
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_v",
+    "level": "intermediate",
+    "tracking": "reps",
+    "unilateral": false,
+    "met": 8.0,
+    "bw_factor": 1.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Хват трохи ширше плечей, повний вис",
+        "Тягнись грудьми до перекладини, зводячи лопатки",
+        "Опускайся повільно до повного випрямлення рук"
+      ],
+      "en": [
+        "Grip slightly wider than shoulders, start from a dead hang",
+        "Pull the chest to the bar, squeezing the shoulder blades",
+        "Lower slowly until the arms are straight"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розгойдуватися",
+        "Не опускатися до кінця"
+      ],
+      "en": [
+        "Swinging",
+        "Cutting the range short"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база"
+    ]
   },
   {
     "id": "bb_row",
-    "name": { "uk": "Тяга штанги в нахилі", "en": "Barbell row" },
-    "group": "back", "primary": ["lats", "traps"], "secondary": ["biceps", "lowerback"],
-    "equipment": ["barbell"], "mechanics": "compound", "pattern": "pull_h", "level": "intermediate",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 10, "rest": 120 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": ["база"]
+    "name": {
+      "uk": "Тяга штанги в нахилі",
+      "en": "Barbell row"
+    },
+    "group": "back",
+    "primary": [
+      "lats",
+      "traps"
+    ],
+    "secondary": [
+      "biceps",
+      "lowerback"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_h",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 6.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база"
+    ]
   },
   {
     "id": "deadlift",
-    "name": { "uk": "Станова тяга", "en": "Deadlift" },
-    "group": "back", "primary": ["lowerback", "glutes", "hamstrings"], "secondary": ["traps", "forearms", "quads"],
-    "equipment": ["barbell"], "mechanics": "compound", "pattern": "hinge", "level": "intermediate",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 5, "rest": 180 },
-    "technique": {
-      "uk": ["Гриф над серединою стопи, спина рівна", "Відштовхуйся ногами, гриф ковзає вздовж ніг", "Вгорі випрямись без прогину назад"],
-      "en": ["Bar over mid-foot, back flat", "Push the floor away, bar slides up the legs", "Stand tall at the top without leaning back"]
+    "name": {
+      "uk": "Станова тяга",
+      "en": "Deadlift"
     },
-    "mistakes": { "uk": ["Круглити спину"], "en": ["Rounding the back"] },
-    "media": { "gif": null, "video": null }, "tags": ["база"]
+    "group": "back",
+    "primary": [
+      "lowerback",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "traps",
+      "forearms",
+      "quads"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "mechanics": "compound",
+    "pattern": "hinge",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 6.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 5,
+      "rest": 180
+    },
+    "technique": {
+      "uk": [
+        "Гриф над серединою стопи, спина рівна",
+        "Відштовхуйся ногами, гриф ковзає вздовж ніг",
+        "Вгорі випрямись без прогину назад"
+      ],
+      "en": [
+        "Bar over mid-foot, back flat",
+        "Push the floor away, bar slides up the legs",
+        "Stand tall at the top without leaning back"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Круглити спину"
+      ],
+      "en": [
+        "Rounding the back"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база"
+    ]
   },
   {
     "id": "back_squat",
-    "name": { "uk": "Присідання зі штангою", "en": "Back squat" },
-    "group": "legs", "primary": ["quads", "glutes"], "secondary": ["hamstrings", "lowerback"],
-    "equipment": ["barbell"], "mechanics": "compound", "pattern": "squat", "level": "intermediate",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 6, "rest": 180 },
-    "technique": {
-      "uk": ["Штанга на трапеціях, стопи на ширині плечей", "Сідай назад і вниз, коліна йдуть за носками", "Вставай, тиснучи всією стопою, спина рівна"],
-      "en": ["Bar on the traps, feet shoulder-width", "Sit back and down, knees track over the toes", "Drive up through the whole foot, back flat"]
+    "name": {
+      "uk": "Присідання зі штангою",
+      "en": "Back squat"
     },
-    "mistakes": { "uk": ["Коліна завалюються всередину", "Відрив п'ят"], "en": ["Knees caving in", "Heels lifting"] },
-    "media": { "gif": null, "video": null }, "tags": ["база"]
+    "group": "legs",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "lowerback"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "mechanics": "compound",
+    "pattern": "squat",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 6.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 6,
+      "rest": 180
+    },
+    "technique": {
+      "uk": [
+        "Штанга на трапеціях, стопи на ширині плечей",
+        "Сідай назад і вниз, коліна йдуть за носками",
+        "Вставай, тиснучи всією стопою, спина рівна"
+      ],
+      "en": [
+        "Bar on the traps, feet shoulder-width",
+        "Sit back and down, knees track over the toes",
+        "Drive up through the whole foot, back flat"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Коліна завалюються всередину",
+        "Відрив п'ят"
+      ],
+      "en": [
+        "Knees caving in",
+        "Heels lifting"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база"
+    ]
   },
   {
     "id": "db_lunge",
-    "name": { "uk": "Випади з гантелями", "en": "Dumbbell lunge" },
-    "group": "legs", "primary": ["quads", "glutes"], "secondary": ["hamstrings"],
-    "equipment": ["dumbbell"], "mechanics": "compound", "pattern": "lunge", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": true, "defaults": { "sets": 3, "reps": 12, "rest": 90 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Випади з гантелями",
+      "en": "Dumbbell lunge"
+    },
+    "group": "legs",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "mechanics": "compound",
+    "pattern": "lunge",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "met": 5.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "calf_raise",
-    "name": { "uk": "Підйоми на носки", "en": "Calf raise" },
-    "group": "legs", "primary": ["calves"], "secondary": [],
-    "equipment": ["machine"], "mechanics": "isolation", "pattern": "isolation", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 15, "rest": 60 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Підйоми на носки",
+      "en": "Calf raise"
+    },
+    "group": "legs",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 15,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "ohp",
-    "name": { "uk": "Армійський жим", "en": "Overhead press" },
-    "group": "shoulders", "primary": ["delts"], "secondary": ["triceps", "traps"],
-    "equipment": ["barbell"], "mechanics": "compound", "pattern": "push_v", "level": "intermediate",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 8, "rest": 150 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": ["база"]
+    "name": {
+      "uk": "Армійський жим",
+      "en": "Overhead press"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "triceps",
+      "traps"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_v",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 6.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 150
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "база"
+    ]
   },
   {
     "id": "lateral_raise",
-    "name": { "uk": "Махи гантелями в сторони", "en": "Lateral raise" },
-    "group": "shoulders", "primary": ["delts"], "secondary": ["traps"],
-    "equipment": ["dumbbell"], "mechanics": "isolation", "pattern": "isolation", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 12, "rest": 60 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Махи гантелями в сторони",
+      "en": "Lateral raise"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "bb_curl",
-    "name": { "uk": "Згинання рук зі штангою", "en": "Barbell curl" },
-    "group": "arms", "primary": ["biceps"], "secondary": ["forearms"],
-    "equipment": ["barbell"], "mechanics": "isolation", "pattern": "isolation", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 10, "rest": 90 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Згинання рук зі штангою",
+      "en": "Barbell curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "dips",
-    "name": { "uk": "Віджимання на брусах", "en": "Dips" },
-    "group": "arms", "primary": ["triceps", "chest"], "secondary": ["delts"],
-    "equipment": ["dip_bars"], "mechanics": "compound", "pattern": "push_v", "level": "intermediate",
-    "tracking": "reps", "unilateral": false, "defaults": { "sets": 3, "reps": 10, "rest": 120 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Віджимання на брусах",
+      "en": "Dips"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps",
+      "chest"
+    ],
+    "secondary": [
+      "delts"
+    ],
+    "equipment": [
+      "dip_bars"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_v",
+    "level": "intermediate",
+    "tracking": "reps",
+    "unilateral": false,
+    "met": 8.0,
+    "bw_factor": 0.9,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "skull_crusher",
-    "name": { "uk": "Французький жим", "en": "Skull crusher" },
-    "group": "arms", "primary": ["triceps"], "secondary": [],
-    "equipment": ["barbell", "bench"], "mechanics": "isolation", "pattern": "isolation", "level": "beginner",
-    "tracking": "weight_reps", "unilateral": false, "defaults": { "sets": 3, "reps": 10, "rest": 90 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Французький жим",
+      "en": "Skull crusher"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "plank",
-    "name": { "uk": "Планка", "en": "Plank" },
-    "group": "core", "primary": ["abs"], "secondary": ["obliques"],
-    "equipment": ["bodyweight"], "mechanics": "isolation", "pattern": "core", "level": "beginner",
-    "tracking": "time", "unilateral": false, "defaults": { "sets": 3, "reps": 60, "rest": 60 },
-    "technique": {
-      "uk": ["Упор на передпліччя, тіло — одна пряма лінія", "Напруж прес і сідниці, не провисай у попереку", "Дихай рівно, тримай час"],
-      "en": ["Forearms on the floor, body in one straight line", "Brace the abs and glutes, don't sag at the lower back", "Breathe steadily and hold"]
+    "name": {
+      "uk": "Планка",
+      "en": "Plank"
     },
-    "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "mechanics": "isolation",
+    "pattern": "core",
+    "level": "beginner",
+    "tracking": "time",
+    "unilateral": false,
+    "met": 3.8,
+    "defaults": {
+      "sets": 3,
+      "reps": 60,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Упор на передпліччя, тіло — одна пряма лінія",
+        "Напруж прес і сідниці, не провисай у попереку",
+        "Дихай рівно, тримай час"
+      ],
+      "en": [
+        "Forearms on the floor, body in one straight line",
+        "Brace the abs and glutes, don't sag at the lower back",
+        "Breathe steadily and hold"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   },
   {
     "id": "crunch",
-    "name": { "uk": "Скручування", "en": "Crunch" },
-    "group": "core", "primary": ["abs"], "secondary": ["obliques"],
-    "equipment": ["bodyweight"], "mechanics": "isolation", "pattern": "core", "level": "beginner",
-    "tracking": "reps", "unilateral": false, "defaults": { "sets": 3, "reps": 20, "rest": 60 },
-    "technique": { "uk": [], "en": [] }, "mistakes": { "uk": [], "en": [] }, "media": { "gif": null, "video": null }, "tags": []
+    "name": {
+      "uk": "Скручування",
+      "en": "Crunch"
+    },
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "mechanics": "isolation",
+    "pattern": "core",
+    "level": "beginner",
+    "tracking": "reps",
+    "unilateral": false,
+    "met": 3.8,
+    "defaults": {
+      "sets": 3,
+      "reps": 20,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
+  },
+  {
+    "id": "treadmill",
+    "name": {
+      "uk": "Бігова доріжка",
+      "en": "Treadmill"
+    },
+    "group": "cardio",
+    "primary": [
+      "quads",
+      "calves"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "treadmill"
+    ],
+    "mechanics": "compound",
+    "pattern": "cardio",
+    "level": "beginner",
+    "tracking": "cardio",
+    "unilateral": false,
+    "met": 9.0,
+    "calc": "acsm",
+    "fields": [
+      "dist",
+      "t",
+      "incl",
+      "kcal"
+    ],
+    "defaults": {
+      "sets": 1,
+      "reps": 0,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Почни з 5 хвилин ходьби для розминки",
+        "Нахил 1% імітує опір повітря на вулиці",
+        "Не тримайся за поручні — це занижує навантаження"
+      ],
+      "en": [
+        "Warm up with 5 minutes of walking",
+        "A 1% incline mimics outdoor air resistance",
+        "Don't hold the handrails — it lowers the load"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "кардіо",
+      "біг"
+    ]
+  },
+  {
+    "id": "run_outdoor",
+    "name": {
+      "uk": "Біг на вулиці",
+      "en": "Outdoor run"
+    },
+    "group": "cardio",
+    "primary": [
+      "quads",
+      "calves"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "mechanics": "compound",
+    "pattern": "cardio",
+    "level": "beginner",
+    "tracking": "cardio",
+    "unilateral": false,
+    "met": 9.0,
+    "calc": "acsm",
+    "fields": [
+      "dist",
+      "t",
+      "kcal"
+    ],
+    "defaults": {
+      "sets": 1,
+      "reps": 0,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [],
+      "en": []
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "кардіо",
+      "біг"
+    ]
+  },
+  {
+    "id": "rowing",
+    "name": {
+      "uk": "Гребний тренажер",
+      "en": "Rowing machine"
+    },
+    "group": "cardio",
+    "primary": [
+      "lats",
+      "quads"
+    ],
+    "secondary": [
+      "biceps",
+      "glutes",
+      "lowerback"
+    ],
+    "equipment": [
+      "rower"
+    ],
+    "mechanics": "compound",
+    "pattern": "cardio",
+    "level": "beginner",
+    "tracking": "cardio",
+    "unilateral": false,
+    "met": 7.0,
+    "fields": [
+      "dist",
+      "t",
+      "kcal"
+    ],
+    "defaults": {
+      "sets": 1,
+      "reps": 0,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Послідовність: ноги → корпус → руки",
+        "Назад у зворотному порядку: руки → корпус → ноги"
+      ],
+      "en": [
+        "Sequence: legs → body → arms",
+        "Return in reverse: arms → body → legs"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "кардіо"
+    ]
   }
 ]

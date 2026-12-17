@@ -25,6 +25,7 @@
 }
 
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -201,3 +202,22 @@ i.pl{border:1.5px solid var(--mut)}
 .banner .btn{flex:none;min-height:42px}
 .warn{margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#f5b82e 16%,transparent);border:1px solid #f5b82e;font-size:14px;font-weight:600}
 .btn.danger{color:#ff5b5b}
+
+/* ---------- Тіло: профіль, графік, калорії, оновлення ---------- */
+.pcard{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:0;border-radius:16px;padding:12px 16px;min-height:60px;color:var(--ink);margin-bottom:4px}
+.pcard>span:first-child{display:grid;gap:2px}
+.pcard .mut{font-size:14px}
+.pcard .lnk{flex:none}
+.bmc .chip{min-height:38px;padding:0 13px;font-size:15px}
+.stats.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini.upd{background:var(--ink);color:var(--bg)}
+
+/* ---------- Кардіо: картка відрізка ---------- */
+.cset{border-radius:14px;padding:8px 10px 10px;margin:0 -4px 8px;background:var(--card2)}
+.cset.cu{background:var(--accd)}
+.cset.dn .si{color:var(--mut)}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.cf{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.cf .si{background:var(--card)}
+.cm{font-size:14px;margin-top:8px}
+.exh .note{font-size:13px}

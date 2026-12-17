@@ -1,0 +1,11 @@
+Правило для майбутніх оновлень: перед пушем підвищуй версію у двох місцях — VERSION у sw.js і APP_VERSION у js/store.js.
+
+cd /d D:\MyPrograms\Fitnes
+python -m http.server 8000
+```
+
+Відкрий <http://localhost:8000>. Щоб подивитися як на телефоні: F12 → Ctrl+Shift+M → вибери iPhone.
+
+**На самому iPhone** (ПК і телефон в одній Wi-Fi): дізнайся IP ПК (`ipconfig`, рядок IPv4),
+запусти `python -m http.server 8000 --bind 0.0.0.0` і відкрий на телефоні `http://192.168.x.x:8000`.
+Windows може спитати дозвіл у брандмауері — дозволь для приватної мережі.

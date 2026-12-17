@@ -6,16 +6,18 @@ import { newId, now } from './util.js';
 const NAME = 'fitnes';
 
 // Сховища з даними користувача (йдуть в експорт / імпорт)
-export const DATA_STORES = ['workouts', 'body', 'templates', 'plan', 'exercises_custom'];
+export const DATA_STORES = ['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'profile'];
 // + службові: active (незавершене тренування) і meta (id пристрою, бекап, версія даних)
 const ALL = [...DATA_STORES, 'active', 'meta'];
 
 // ---------- МІГРАЦІЇ СТРУКТУРИ ----------
 // Елемент [i] переводить базу з версії i на i+1. Новий елемент = нова версія схеми.
 // НІКОЛИ не змінюй старі елементи — тільки додавай нові в кінець.
+// Кожен крок перелічує сховища ЯВНО (не через ALL), бо ALL з часом росте.
 const SCHEMA = [
-  /* 0 → 1 */ db => ALL.forEach(s => db.createObjectStore(s, { keyPath: 'id' }))
-  // /* 1 → 2 */ (db, tx) => tx.objectStore('workouts').createIndex('start', 'start')
+  /* 0 → 1 */ db => ['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'active', 'meta'].forEach(s => db.createObjectStore(s, { keyPath: 'id' })),
+  /* 1 → 2 */ db => db.createObjectStore('profile', { keyPath: 'id' })   // профіль: стать, зріст, рік народження
+  // /* 2 → 3 */ (db, tx) => tx.objectStore('workouts').createIndex('start', 'start')
 ];
 
 // ---------- МІГРАЦІЇ ДАНИХ ----------

@@ -31,5 +31,8 @@ export function demoWorkouts(templates, week, item) {
 
 export function demoBody() {
   const ws = [82.4, 82.1, 81.6, 81.9, 81.2, 80.8, 80.9, 80.3], wa = [88, 87.8, 87.5, 87.2, 87, 86.6, 86.2, 85.8];
-  return ws.map((w, i) => ({ d: addDays(today(), -(7 - i) * 7), w, waist: wa[i], chest: +(104 + i * .1).toFixed(1), arm: +(37 + i * .08).toFixed(1), hip: +(58 + i * .06).toFixed(1), fat: null }));
+  return ws.map((w, i) => ({
+    d: addDays(today(), -(7 - i) * 7), w, waist: wa[i], chest: +(104 + i * .1).toFixed(1), arm: +(37 + i * .08).toFixed(1), hip: +(58 + i * .06).toFixed(1),
+    hips: +(99 - i * .15).toFixed(1), neck: i % 2 ? null : 39, fat: null
+  }));
 }

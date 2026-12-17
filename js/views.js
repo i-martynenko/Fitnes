@@ -5,9 +5,11 @@ import { esc, today, addDays, wd, same, fmtD, dkey, mmss, hms, now, daysIn } fro
 import { t, tx, LANGS, fmtLong, monthLabel, fmtN } from './i18n.js';
 import {
   S, DB, ACCENTS, APP_VERSION, EXM, exN, itemName, muN, catN, hlOf, unit, fmtW, fmtVol, fmtVolBig, TPL, templates, weekPlan,
-  planFor, histOn, mark, lastOf, bestOf, doneSets, volOf, needBackup, hasData, counts
+  planFor, histOn, mark, lastOf, lastSetsOf, bestOf, doneSets, volOf, needBackup, hasData, counts, kcalOf, metOf, kcalPerMin, kgOf
 } from './store.js';
+import { FIELDS, fieldsOf, cardioTxt } from './cardio.js';
 import { fig } from './figure.js';
+import { METRICS, metricUnit, metricName, metricVal, fatEst, fatMissing, filled } from './body.js';
 
 // ---- Іконки ----
 export const ICON = {
@@ -26,8 +28,12 @@ const bk = () => `<button class="bk" data-act="back">‹ ${t('back')}</button>`;
 export const exRow = e => `<button class="item" data-act="exd" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${esc(catN('groups', e.group))} · ${(e.equipment || []).map(q => esc(catN('equipment', q))).join(', ')}</small></span>${ICON.chev}</button>`;
 const repsLabel = e => e.tracking === 'time' ? t('sec') : t('reps');
 // Підхід текстом: «60×10», «12», «45 с». Вага в базі — кг, показ — у вибраних одиницях
-const setTxt = (tr, s) => tr === 'time' ? `${s.r} ${t('sec')}` : tr === 'reps' && !s.w ? `${s.r}` : `${fmtW(s.w)}×${s.r}`;
+const setTxt = (tr, s) => tr === 'time' ? `${s.r} ${t('sec')}` : tr === 'reps' ? (s.w ? `+${fmtW(s.w)}×${s.r}` : `${s.r}`) : `${fmtW(s.w)}×${s.r}`;
+const trOf = it => { const e = EXM(it.ex); return e.missing ? it.tracking : e.tracking; };
+// Підходи вправи з історії текстом
+const itemSetsTxt = (it, h) => { const e = EXM(it.ex), tr = trOf(it), sets = it.sets.filter(s => s.done); return tr === 'cardio' ? sets.map(s => cardioTxt(s, e, kgOf(h), { full: false })).join(' | ') : sets.map(s => setTxt(tr, s)).join(' · '); };
 const nameOf = x => esc(tx(x?.name) || t('free_workout'));
+const kcalTxt = w => { const k = kcalOf(w); return k != null ? `≈ ${fmtN(k)} ${t('kcal')}` : '—'; };
 const empty = (title, text, btn) => `<div class="empty"><b>${title}</b><p class="mut">${text}</p>${btn || ''}</div>`;
 
 // Клітинка дня (тиждень або місяць)
@@ -45,7 +51,7 @@ function dayCard(d) {
   if (isT && S.w) return card(t('now'), nameOf(S.w), t('sets_done', { n: doneSets(S.w).length }), hlOf(S.w.items.map(i => i.ex)), `<button class="btn p big" data-act="toW">${t('back_to_workout')}</button>`);
   if (hs.length) {
     const h = hs[0];
-    return card(`${lab} · ${t('done')}`, nameOf(h), `${h.dur} ${t('min')} · ${fmtVol(volOf(h))} · ${doneSets(h).length} ${t('sets_short')}`,
+    return card(`${lab} · ${t('done')}`, nameOf(h), `${h.dur} ${t('min')} · ${fmtVol(volOf(h))} · ${doneSets(h).length} ${t('sets_short')}${kcalOf(h) != null ? ' · ' + kcalTxt(h) : ''}`,
       hlOf(h.items.map(i => i.ex)), `<button class="btn big" data-act="hist" data-id="${esc(h.id)}">${t('view_results')}</button>`);
   }
   if (d >= T) {
@@ -121,7 +127,9 @@ export const V = {
       btns = `<div class="g3"><button class="btn" data-act="adj" data-d="-15">−15 ${t('sec')}</button><button class="btn" data-act="skip">${t('skip')}</button><button class="btn" data-act="adj" data-d="15">+15 ${t('sec')}</button></div>`;
     } else if (c) {
       const it = w.items[c.i], s = it.sets[c.j], e = EXM(it.ex);
-      center = `<small>${t('next_set')}</small><b class="nm">${esc(itemName(it))}</b><span class="num">${c.j + 1} / ${it.sets.length} · ${e.tracking === 'time' ? s.r + ' ' + t('sec') : fmtW(s.w) + ' ' + unit() + ' × ' + s.r}</span>`;
+      const what = e.tracking === 'cardio' ? [s.dist ? s.dist + ' ' + t('km') : null, s.incl ? s.incl + '%' : null].filter(Boolean).join(' · ') || t('cardio_go')
+        : e.tracking === 'time' ? s.r + ' ' + t('sec') : (e.tracking === 'reps' && !s.w ? '' : (e.tracking === 'reps' ? '+' : '') + fmtW(s.w) + ' ' + unit() + ' × ') + s.r;
+      center = `<small>${e.tracking === 'cardio' ? t('next_segment') : t('next_set')}</small><b class="nm">${esc(itemName(it))}</b><span class="num">${c.j + 1} / ${it.sets.length} · ${what}</span>`;
       btns = `<button class="btn p big w" data-act="go1">${t('start_set')}</button>`;
     } else {
       center = `<small>${dn ? t('ready') : t('empty_workout')}</small><b class="nm">${dn ? t('all_sets_done') : t('add_first')}</b>`;
@@ -130,8 +138,21 @@ export const V = {
     return `<div class="ah"><div><div class="lbl">${t('workout')} · <span id="wt" class="num">${hms((now() - w.start) / 1000)}</span></div><h1>${nameOf(w)}</h1></div><button class="btn" data-act="end">${t('finish')}</button></div>
     <div class="tc ${ph === 'set' ? 'set' : ''}"><div class="rw"><svg class="ring" viewBox="0 0 220 220"><circle class="rb" cx="110" cy="110" r="96"/><circle id="rg" class="rf" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="${off}"/></svg><div class="cc">${center}</div></div>${btns}</div>
     ${w.items.map((it, i) => {
-      const e = EXM(it.ex), tr = e.missing ? it.tracking : e.tracking, lv = lastOf(it.ex) || [];
-      return `<section class="exb"><div class="exh"><button class="lnk" data-act="exd" data-id="${esc(it.ex)}">${esc(itemName(it))}</button><span class="mut">${(e.primary || []).map(muN).join(', ')}</span></div>
+      const e = EXM(it.ex), tr = trOf(it), lv = lastOf(it.ex) || [], kg = kgOf(w);
+      const head = `<div class="exh"><button class="lnk" data-act="exd" data-id="${esc(it.ex)}">${esc(itemName(it))}</button><span class="mut">${(e.primary || []).map(muN).join(', ')}</span>`
+        + (tr === 'reps' && e.bw_factor ? `<span class="note" style="margin:2px 0 0">${t('bw_hint', { f: e.bw_factor, kg: kg ? fmtW(kg * e.bw_factor) + ' ' + unit() : '—' })}</span>` : '') + `</div>`;
+      if (tr === 'cardio') {
+        const ls = lastSetsOf(it.ex);
+        return `<section class="exb">${head}${ls ? `<p class="note" style="margin:0 0 6px">${t('last_time')}: ${ls.map(x => cardioTxt(x, e, kg, { full: false })).join(' | ')}</p>` : ''}
+        ${it.sets.map((s, j) => {
+          const cu = c && c.i === i && c.j === j;
+          return `<div class="cset ${s.done ? 'dn' : ''} ${cu ? 'cu' : ''}"><div class="row sp"><span class="lbl">${t('segment')} ${j + 1}</span><button class="ck" data-act="tog" data-i="${i}" data-j="${j}" aria-label="${t('done')}" aria-pressed="${s.done}">${s.done ? ICON.check : ''}</button></div>
+          <div class="cg">${fieldsOf(e).map(k => { const F = FIELDS[k]; return `<label class="cf"><span>${t('f_' + k)}, ${F.unit()}</span><input class="si num" id="${k}${i}_${j}" inputmode="${F.mode}" placeholder="${esc(F.ph())}" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(F.fmt(s[k]))}"></label>`; }).join('')}</div>
+          <div class="cm mut num" id="cm${i}_${j}">${cardioTxt(s, e, kg)}</div></div>`;
+        }).join('')}
+        <button class="lnk" data-act="addSet" data-i="${i}">+ ${t('segment')}</button></section>`;
+      }
+      return `<section class="exb">${head}
       <div class="sr hd"><span>#</span><span>${t('last_time')}</span><span>${tr === 'weight_reps' ? unit() : '+' + unit()}</span><span>${repsLabel({ tracking: tr })}</span><span></span></div>
       ${it.sets.map((s, j) => {
         const cu = c && c.i === i && c.j === j, pv = lv[j];
@@ -149,7 +170,8 @@ export const V = {
   summary() {
     const w = S.w, hl = hlOf(w.items.filter(it => it.sets.some(s => s.done)).map(it => it.ex));
     return `<h1>${t('workout_done')}</h1><p class="mut">${nameOf(w)} · ${fmtLong(w.start)}</p>
-    <div class="stats"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${Math.max(1, Math.round((w.endT - w.start) / 60000))} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(w))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(w).length}</b></div></div>
+    <div class="stats s4"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${Math.max(1, Math.round((w.endT - w.start) / 60000))} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(w))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(w).length}</b></div><div class="st"><span class="lbl">${t('calories')}</span><b class="num">${kcalTxt(w)}</b></div></div>
+    ${kcalOf(w) != null ? `<p class="note">${t('kcal_note')}</p>` : `<p class="note">${t('kcal_need_weight')}</p>`}
     <div class="sec"><h2>${t('muscles_worked')}</h2><div class="figs">${fig('f', hl)}${fig('b', hl)}</div></div>
     <div class="g2 sec"><button class="btn big" data-act="discard">${t('dont_save')}</button><button class="btn p big" data-act="save">${t('save')}</button></div>`;
   },
@@ -166,14 +188,17 @@ export const V = {
     const e = EXM(S.exSel), hl = hlOf([e.id]), pv = lastOf(e.id), best = bestOf(e), tech = tx(e.technique) || [], mis = tx(e.mistakes) || [];
     const media = e.media?.gif ? `<img src="${esc(e.media.gif)}" alt="${esc(tx(e.name))}">` : e.media?.video ? `<video src="${esc(e.media.video)}" autoplay loop muted playsinline></video>`
       : `<svg width="130" height="60" viewBox="0 0 130 60"><rect x="8" y="27" width="114" height="6" rx="3" fill="var(--fm)"/><rect x="20" y="10" width="11" height="40" rx="3" fill="var(--acc)"/><rect x="34" y="16" width="7" height="28" rx="2" fill="var(--acc)" opacity=".6"/><rect x="99" y="10" width="11" height="40" rx="3" fill="var(--acc)"/><rect x="89" y="16" width="7" height="28" rx="2" fill="var(--acc)" opacity=".6"/></svg>${t('media_placeholder')}`;
-    const tags = [catN('groups', e.group), ...(e.equipment || []).map(q => catN('equipment', q)), e.mechanics && catN('mechanics', e.mechanics), e.pattern && catN('pattern', e.pattern), e.level && catN('level', e.level), e.unilateral && t('unilateral'), e.custom && t('custom'), ...(e.tags || [])].filter(Boolean);
+    const tags = [catN('groups', e.group), ...(e.equipment || []).map(q => catN('equipment', q)), e.mechanics && catN('mechanics', e.mechanics), e.pattern && catN('pattern', e.pattern), e.level && catN('level', e.level), e.unilateral && t('unilateral'), 'MET ' + metOf(e), e.bw_factor && t('bw_tag', { f: e.bw_factor }), e.custom && t('custom'), ...(e.tags || [])].filter(Boolean);
     return `${bk()}<h1>${esc(tx(e.name))}</h1><div class="tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
     <div class="media">${media}</div>
     <div class="sec"><h2>${t('muscles')}</h2><div class="figs">${fig('f', hl)}${fig('b', hl)}</div>
     <p style="margin-top:10px"><i class="dot"></i>${t('primary')}: ${(e.primary || []).map(muN).join(', ')}${(e.secondary || []).length ? `<br><i class="dot s"></i>${t('secondary')}: ${e.secondary.map(muN).join(', ')}` : ''}</p></div>
     <div class="sec"><h2>${t('technique')}</h2>${tech.length ? `<ol class="steps">${tech.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="mut">${t('no_description')}</p>`}</div>
     ${mis.length ? `<div class="sec"><h2>${t('mistakes')}</h2><ul class="steps">${mis.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    <div class="sec"><h2>${t('your_results')}</h2>${pv ? `<div class="g2"><div class="st"><span class="lbl">${t('record')}</span><b class="num">${best}</b></div><div class="st"><span class="lbl">${t('last_set')}</span><b class="num">${setTxt(e.tracking, { w: pv.at(-1)[0], r: pv.at(-1)[1] })}</b></div></div>` : `<p class="mut">${t('not_done_yet')}</p>`}</div>
+    <div class="sec"><h2>${t('your_results')}</h2>${e.tracking === 'cardio' ? (lastSetsOf(e.id) ? `<div class="g2"><div class="st"><span class="lbl">${t('record')}</span><b class="num" style="font-size:17px">${best || '—'}</b></div><div class="st"><span class="lbl">${t('last_set')}</span><b class="num" style="font-size:15px">${cardioTxt(lastSetsOf(e.id).at(-1), e, S.body.at(-1)?.w, { full: false })}</b></div></div>` : `<p class="mut">${t('not_done_yet')}</p>`)
+      : pv ? `<div class="g2"><div class="st"><span class="lbl">${t('record')}</span><b class="num">${best}</b></div><div class="st"><span class="lbl">${t('last_set')}</span><b class="num">${setTxt(e.tracking, { w: pv.at(-1)[0], r: pv.at(-1)[1] })}</b></div></div>` : `<p class="mut">${t('not_done_yet')}</p>`}
+    ${e.calc === 'acsm' ? `<p class="note">${t('acsm_note')}</p>` : ''}
+    <p class="note">${kcalPerMin(e) ? t('kcal_per_min', { n: kcalPerMin(e).toFixed(1), met: metOf(e) }) : t('kcal_per_min_need')}</p></div>
     <button class="btn p w big sec" data-act="${S.w ? 'pick' : 'startEx'}" data-id="${esc(e.id)}">${S.w ? t('add_to_workout') : t('start_with_ex')}</button>`;
   },
 
@@ -185,6 +210,21 @@ export const V = {
     <div class="g2"><label class="fl">${t('group')}${sel('ng', 'groups')}</label><label class="fl">${t('equipment')}${sel('ne', 'equipment')}</label>
     <label class="fl">${t('mechanics')}${sel('nm', 'mechanics')}</label><label class="fl">${t('level')}${sel('nl', 'level')}</label></div>
     <label class="fl">${t('tracking')}${sel('ntr', 'tracking')}</label>
+
+    <div class="fl" id="nbwrow" hidden>${t('bw_factor')}
+      <div class="chips">${[[1, 'bw_f_full'], [0.9, 'bw_f_dips'], [0.65, 'bw_f_push']].map(([v, k]) => `<button class="chip" data-act="nbwc" data-v="${v}">${t(k)}</button>`).join('')}</div>
+      <input class="f num" id="nbw" inputmode="decimal" placeholder="1.0">
+      <span class="note" style="margin:0">${t('bw_factor_hint')}</span></div>
+
+    <div class="fl" id="ncardio" hidden>${t('cardio_fields')}
+      <div class="chips wr">${Object.keys(FIELDS).map(k => `<button class="chip on" data-act="ncf" data-k="${k}" aria-pressed="true">${t('f_' + k)}</button>`).join('')}</div>
+      <div class="srow" style="border:0;padding:4px 0"><span><b>${t('acsm_toggle')}</b><br><span class="mut" style="font-size:14px">${t('acsm_toggle_sub')}</span></span><button class="tg" id="nacsm" data-act="nacsm" aria-pressed="true" aria-label="${t('acsm_toggle')}"></button></div></div>
+
+    <div class="fl">${t('met_label')}
+      <div class="chips wr">${[[3.5, 'met_light'], [5, 'met_moderate'], [6, 'met_heavy'], [8, 'met_intense']].map(([v, k]) => `<button class="chip ${v === 5 ? 'on' : ''}" data-act="nmetc" data-v="${v}">${t(k)} · ${v}</button>`).join('')}</div>
+      <input class="f num" id="nmet" inputmode="decimal" value="5">
+      <span class="note" style="margin:0">${t('met_hint')}</span></div>
+
     <div class="fl">${t('primary_muscles')}<div class="chips wr">${ch('p')}</div></div>
     <div class="fl">${t('secondary_muscles')}<div class="chips wr">${ch('s')}</div></div>
     <label class="fl">${t('technique_hint')}<textarea class="f" id="nt"></textarea></label>
@@ -197,20 +237,43 @@ export const V = {
     const map = `<div class="sec"><div class="row sp"><h2>${t('muscle_map')}</h2><div class="chips"><button class="chip ${S.side === 'f' ? 'on' : ''}" data-act="side" data-s="f">${t('front')}</button><button class="chip ${S.side === 'b' ? 'on' : ''}" data-act="side" data-s="b">${t('backside')}</button></div></div>
     <div class="bmap"><p class="mut">${t('tap_muscle')}</p>${fig(S.side, {}, true)}</div>
     <p class="note">${t('model3d_later')}</p></div>`;
-    const head = `<div class="row sp"><h1>${t('tab_body')}</h1><button class="btn p" data-act="bnew">+ ${t('measurements')}</button></div>`;
-    if (!S.body.length) return head + empty(t('empty_body_title'), t('empty_body_text'), `<button class="btn p" data-act="bnew">${t('add_first_meas')}</button>`) + map;
-    const L = S.body.at(-1), F = S.body[0], dw = (Number(fmtW(L.w)) - Number(fmtW(F.w))).toFixed(1), M = ['waist', 'chest', 'arm', 'hip'];
+    const p = S.profile, age = p?.birth_year ? new Date().getFullYear() - p.birth_year : null;
+    const prof = `<button class="pcard" data-act="profile">${p?.sex || p?.height
+      ? `<span><span class="lbl">${t('profile')}</span><b>${[p.sex ? t('sex_' + p.sex) : null, p.height ? p.height + ' ' + t('cm') : null, age ? t('age_y', { n: age }) : null].filter(Boolean).join(' · ')}</b></span><span class="lnk">${t('edit')}</span>`
+      : `<span><b>${t('profile_empty')}</b><span class="mut">${t('profile_why')}</span></span><span class="lnk">${t('fill')}</span>`}</button>`;
+    const head = `<div class="row sp"><h1>${t('tab_body')}</h1><button class="btn p" data-act="bnew">+ ${t('measurements')}</button></div>${prof}`;
+    if (!S.body.length) return head + `<div class="sec">` + empty(t('empty_body_title'), t('empty_body_text'), `<button class="btn p" data-act="bnew">${t('add_first_meas')}</button>`) + `</div>` + map;
+
+    // параметри, для яких є хоч одне значення
+    const avail = METRICS.filter(m => S.body.some(b => metricVal(b, m.k) != null));
+    if (!avail.find(m => m.k === S.bm)) S.bm = avail[0]?.k || 'w';
+    const m = METRICS.find(x => x.k === S.bm), pts = S.body.filter(b => metricVal(b, m.k) != null);
+    const L = pts.at(-1), F = pts[0], lv = metricVal(L, m.k), dv = (lv - metricVal(F, m.k)).toFixed(1);
+    const fe = fatEst(filled(S.body.at(-1))), miss = fatMissing(), manual = S.body.at(-1)?.fat;
+    const latest = k => { const r = [...S.body].reverse().find(b => b[k] != null); return r ? r[k] : null; };
     return `${head}
-    <div class="card"><div class="lbl">${t('weight')} · ${fmtD(L.d)}</div><div class="row" style="align-items:baseline;flex-wrap:wrap"><span class="big-n num">${fmtW(L.w)}</span><span class="mut">${unit()}</span>${S.body.length > 1 ? `<span class="chg num">${dw > 0 ? '+' : ''}${dw} ${unit()} ${t('since')} ${fmtD(F.d)}</span>` : ''}</div>${S.body.length > 1 ? `<svg id="wch" role="img" aria-label="${t('weight')}"></svg>` : `<p class="note">${t('chart_need_two')}</p>`}</div>
-    <div class="ms sec">${M.filter(k => L[k] != null).map(k => { const f = S.body.find(b => b[k] != null), d = (L[k] - f[k]).toFixed(1); return `<div class="st"><span class="lbl">${t('m_' + k)}, ${t('cm')}</span><b class="num">${(+L[k]).toFixed(1)}</b><small class="num">${d > 0 ? '+' : ''}${d} ${t('for_period')}</small></div>`; }).join('')}</div>
+    <div class="card sec">
+      <div class="chips bmc">${avail.map(x => `<button class="chip ${x.k === m.k ? 'on' : ''}" data-act="bm" data-k="${x.k}">${metricName(x.k)}</button>`).join('')}</div>
+      <div class="lbl" style="margin-top:12px">${metricName(m.k)} · ${fmtD(L.d)}</div>
+      <div class="row" style="align-items:baseline;flex-wrap:wrap"><span class="big-n num">${m.k === 'fat_est' ? '≈' : ''}${lv}</span><span class="mut">${metricUnit(m)}</span>${pts.length > 1 ? `<span class="chg num">${dv > 0 ? '+' : ''}${dv} ${metricUnit(m)} ${t('since')} ${fmtD(F.d)}</span>` : ''}</div>
+      ${pts.length > 1 ? `<svg id="wch" role="img" aria-label="${metricName(m.k)}"></svg>` : `<p class="note">${t('chart_need_two')}</p>`}
+    </div>
+    <div class="card sec"><div class="row sp" style="align-items:flex-start"><div><h2>${t('fat_title')}</h2>
+      ${fe ? `<div class="row" style="align-items:baseline"><span class="big-n num">≈${fe.v}</span><span class="mut">%</span></div><p class="note" style="margin-top:4px">${t('fat_method_' + fe.m)}</p>`
+           : `<p class="mut">${t('fat_need', { list: miss.join(', ') })}</p>`}
+      ${manual != null ? `<p class="note">${t('fat_manual', { n: manual })}</p>` : ''}</div></div>
+      <p class="note">${t('fat_trend_note')}</p>
+      ${fe && fe.m === 'rfm' && miss.length ? `<p class="note">${t('fat_better', { list: miss.join(', ') })}</p>` : ''}</div>
+    <div class="ms sec">${['waist', 'chest', 'arm', 'hip', 'hips', 'neck'].filter(k => latest(k) != null).map(k => { const f = S.body.find(b => b[k] != null)[k], l = latest(k), d = (l - f).toFixed(1); return `<div class="st"><span class="lbl">${t('m_' + k)}, ${t('cm')}</span><b class="num">${(+l).toFixed(1)}</b><small class="num">${d > 0 ? '+' : ''}${d} ${t('for_period')}</small></div>`; }).join('')}</div>
     ${map}`;
   },
 
   bnew() {
     const L = S.body.at(-1) || {}, v = x => x == null ? '' : (+x).toFixed(1);
-    const F = [['bw', t('weight') + ', ' + unit(), L.w != null ? fmtW(L.w) : ''], ['bwa', t('m_waist') + ', ' + t('cm'), v(L.waist)], ['bch', t('m_chest') + ', ' + t('cm'), v(L.chest)], ['bar', t('m_arm') + ', ' + t('cm'), v(L.arm)], ['bhi', t('m_hip') + ', ' + t('cm'), v(L.hip)], ['bfat', t('fat'), '']];
+    const F = [['bw', t('weight') + ', ' + unit(), L.w != null ? fmtW(L.w) : ''], ['bwa', t('m_waist') + ', ' + t('cm'), v(L.waist)], ['bch', t('m_chest') + ', ' + t('cm'), v(L.chest)], ['bar', t('m_arm') + ', ' + t('cm'), v(L.arm)], ['bhi', t('m_hip') + ', ' + t('cm'), v(L.hip)], ['bhs', t('m_hips') + ', ' + t('cm'), v(L.hips)], ['bnk', t('m_neck') + ', ' + t('cm'), v(L.neck)], ['bfat', t('fat'), '']];
     return `${bk()}<h1>${t('new_measurements')}</h1><p class="mut">${fmtLong(today())}. ${t('fill_what')}</p>
     <div class="g2 sec">${F.map(([id, n, val]) => `<label class="fl">${n}<input class="f num" id="${id}" inputmode="decimal" value="${val}"></label>`).join('')}</div>
+    <p class="note">${t('meas_hint')}</p>
     <button class="btn p w big" data-act="bsave">${t('save')}</button>`;
   },
 
@@ -232,6 +295,7 @@ export const V = {
       <div class="g2" style="margin-top:8px"><button class="btn" data-act="demo">${t('load_demo')}</button><button class="btn danger" data-act="reset">${t('reset_all')}</button></div></div>
     <div class="card sec"><h2>${t('storage')}</h2>
       <div class="srow"><span><b>${t('address')}</b><br><span class="mut" style="font-size:14px;overflow-wrap:anywhere">${esc(location.origin)}</span></span></div>
+      <div class="srow"><span><b>${t('offline_mode')}</b><br><span class="mut" style="font-size:14px">${navigator.serviceWorker?.controller ? t('offline_on') : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? t('offline_dev') : t('offline_off')}</span></span></div>
       ${secure ? `<p class="mut" style="margin-top:8px">${t('secure_ok')}</p>` : `<div class="warn">${t('insecure_warn')}</div>`}</div>
     <div class="card sec"><h2>${t('sync')}</h2><p class="mut">${t('sync_local')}</p>
       <label class="fl">${t('access_key')}<input class="f" id="akey" autocomplete="off" placeholder="${t('access_key_ph')}"></label>
@@ -270,9 +334,9 @@ export const SHEETS = {
   },
   hist(h) {
     return `<h2>${nameOf(h)}</h2><p class="mut">${fmtLong(h.start)}</p>
-    <div class="stats"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${h.dur} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(h))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(h).length}</b></div></div>
+    <div class="stats s4"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${h.dur} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(h))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(h).length}</b></div><div class="st"><span class="lbl">${t('calories')}</span><b class="num">${kcalTxt(h)}</b></div></div>
     ${h.pre ? `<p class="note">${t('pre_summary', { w: h.pre.weight ? fmtW(h.pre.weight) + ' ' + unit() : '—', s: h.pre.sleep || '—', f: h.pre.feel || '—' })}${h.pre.note ? ' · ' + esc(h.pre.note) : ''}</p>` : ''}
-    <div class="sec">${h.items.map(it => `<div class="hs"><b>${esc(itemName(it))}</b><small class="mut num">${it.sets.filter(s => s.done).map(s => setTxt(it.tracking, s)).join(' · ')}</small></div>`).join('')}</div>
+    <div class="sec">${h.items.map(it => `<div class="hs"><b>${esc(itemName(it))}</b><small class="mut num">${itemSetsTxt(it, h)}</small></div>`).join('')}</div>
     <button class="btn p w big sec" data-act="repeat" data-id="${esc(h.id)}">${t('repeat')}</button>`;
   },
   pick() {
@@ -297,6 +361,15 @@ export const SHEETS = {
     <button class="btn p w big sec" data-act="impMerge">${t('imp_merge')}</button>
     <button class="btn w" style="margin-top:8px" data-act="impReplaceAsk">${t('imp_replace')}</button>
     <p class="note">${t('imp_merge_hint')}</p>`;
+  },
+  profile() {
+    const p = S.profile || {};
+    return `<h2>${t('profile')}</h2><p class="mut">${t('profile_why')}</p>
+    <div class="fl" style="margin-top:12px">${t('pf_sex')}<div class="chips">${['m', 'f'].map(x => `<button class="chip ${(S.pfSex ?? p.sex) === x ? 'on' : ''}" data-act="pfSex" data-v="${x}" aria-pressed="${(S.pfSex ?? p.sex) === x}">${t('sex_' + x)}</button>`).join('')}</div></div>
+    <div class="g2"><label class="fl">${t('pf_height')}, ${t('cm')}<input class="f num" id="pfh" inputmode="decimal" value="${p.height ?? ''}"></label>
+    <label class="fl">${t('pf_birth')}<input class="f num" id="pfb" inputmode="numeric" placeholder="1995" value="${p.birth_year ?? ''}"></label></div>
+    <button class="btn p w big" data-act="pfSave">${t('save')}</button>
+    <p class="note">${t('profile_export_note')}</p>`;
   },
   confirmReplace: () => confirmBox(t('imp_replace_q'), t('imp_replace_text'), 'impReplace', t('imp_replace')),
   confirmReset: () => confirmBox(t('reset_q'), t('reset_text'), 'resetYes', t('reset_all')),

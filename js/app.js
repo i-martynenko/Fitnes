@@ -4,17 +4,23 @@ import { t, tx, loadLang } from './i18n.js';
 import {
   S, DB, ACCENTS, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets,
   saveActive, saveWorkout, discardWorkout, setDayPlan, addCustomExercise, addBody, toU, fromU,
-  exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll
+  exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll, saveProfile
 } from './store.js';
 import { V, SHEETS, tabsHTML, exList } from './views.js';
+import { METRICS, metricVal } from './body.js';
+import { FIELDS, cardioTxt } from './cardio.js';
+import { kgOf } from './store.js';
+
+let UPD = null;   // service worker з новою версією, що чекає на «Оновити»
 
 // ---------- Малювання ----------
 function render() {
   const v = S.view || S.tab;
   $('#scr').innerHTML = V[v]();
   $('#tabs').innerHTML = tabsHTML();
-  $('#mb').innerHTML = S.w && !['active', 'summary', 'pre'].includes(v)
-    ? `<button class="mini" data-act="toW"><span>${t('workout')} · <b id="mt" class="num">${hms((now() - S.w.start) / 1000)}</b></span><span>${t('return')} ›</span></button>` : '';
+  $('#mb').innerHTML = (UPD ? `<button class="mini upd" data-act="update"><span>${t('update_ready')}</span><span>${t('update_now')} ›</span></button>` : '')
+    + (S.w && !['active', 'summary', 'pre'].includes(v)
+    ? `<button class="mini" data-act="toW"><span>${t('workout')} · <b id="mt" class="num">${hms((now() - S.w.start) / 1000)}</b></span><span>${t('return')} ›</span></button>` : '');
   if (v === 'body') drawW();
 }
 function nav(v, back = null) { S.view = v; S.back = back; render(); $('#scr').scrollTop = 0; }
@@ -28,15 +34,19 @@ function applyLook() {
   r.style.setProperty('--acc', ACCENTS[S.set.accent] || ACCENTS.coral);
 }
 
-// Графік ваги (у вибраних одиницях)
+// Графік вибраного параметра тіла. Вісь X — за датами (нерівні проміжки між вимірами видно чесно)
 function drawW() {
   const sv = $('#wch'); if (!sv) return;
-  const W = sv.clientWidth || 320, H = 150, p = 16, v = S.body.map(b => toU(b.w)), mn = Math.min(...v) - .4, mx = Math.max(...v) + .4;
-  const x = i => p + i * (W - 2 * p) / Math.max(1, v.length - 1), y = a => 8 + (mx - a) / (mx - mn) * (H - 36);
+  const pts = S.body.map(b => ({ d: b.d, v: metricVal(b, S.bm) })).filter(p => p.v != null);
+  if (pts.length < 2) return;
+  const W = sv.clientWidth || 320, H = 150, p = 18, vs = pts.map(q => q.v), pad = Math.max(.4, (Math.max(...vs) - Math.min(...vs)) * .12);
+  const mn = Math.min(...vs) - pad, mx = Math.max(...vs) + pad, d0 = pts[0].d, d1 = pts.at(-1).d || d0 + 1;
+  const x = d => p + (d - d0) / Math.max(1, d1 - d0) * (W - 2 * p), y = a => 8 + (mx - a) / (mx - mn) * (H - 36);
+  const lab = new Set([0, pts.length - 1, Math.round((pts.length - 1) / 3), Math.round(2 * (pts.length - 1) / 3)].filter(i => pts.length < 4 ? i === 0 || i === pts.length - 1 : true));
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  sv.innerHTML = `<polyline points="${v.map((a, i) => x(i) + ',' + y(a)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>`
-    + v.map((a, i) => `<circle cx="${x(i)}" cy="${y(a)}" r="${i === v.length - 1 ? 5.5 : 3.5}" fill="${i === v.length - 1 ? 'var(--acc)' : 'var(--card)'}" stroke="var(--acc)" stroke-width="2"/>`).join('')
-    + S.body.map((b, i) => (v.length - 1 - i) % 2 ? '' : `<text x="${x(i)}" y="${H - 4}" text-anchor="middle" fill="var(--mut)" font-size="13">${fmtD(b.d)}</text>`).join('');
+  sv.innerHTML = `<polyline points="${pts.map(q => x(q.d) + ',' + y(q.v)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>`
+    + pts.map((q, i) => `<circle cx="${x(q.d)}" cy="${y(q.v)}" r="${i === pts.length - 1 ? 5.5 : 3.5}" fill="${i === pts.length - 1 ? 'var(--acc)' : 'var(--card)'}" stroke="var(--acc)" stroke-width="2"><title>${fmtD(q.d)}: ${q.v}</title></circle>`).join('')
+    + [...lab].map(i => `<text x="${x(pts[i].d)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" fill="var(--mut)" font-size="13">${fmtD(pts[i].d)}</text>`).join('');
 }
 
 // ---------- Тренування ----------
@@ -85,6 +95,7 @@ const A = {
   fin() {
     const w = S.w, s = w.items[w.cur.i].sets[w.cur.j];
     s.done = true; s.dur = Math.round((now() - w.t0) / 1000);
+    if (EXM(w.items[w.cur.i].ex).tracking === 'cardio' && !s.t) s.t = s.dur;   // кардіо: час відрізка = таймер
     w.cur = nextSet();
     if (w.cur) { w.ph = 'rest'; w.restTotal = S.set.rest; w.restEnd = now() + S.set.rest * 1000; }
     else { w.ph = 'idle'; toast(t('all_sets_done')); }
@@ -93,7 +104,9 @@ const A = {
   skip() { S.w.ph = 'idle'; S.w.cur = nextSet(); changed(); render(); },
   adj(b) { const d = +b.dataset.d; S.w.restEnd += d * 1000; S.w.restTotal = Math.max(1, S.w.restTotal + d); changed(); },
   tog(b) { const w = S.w, s = w.items[+b.dataset.i].sets[+b.dataset.j]; s.done = !s.done; if (w.ph !== 'set') w.cur = nextSet(); changed(); render(); },
-  addSet(b) { const it = S.w.items[+b.dataset.i], l = it.sets.at(-1) || { w: 20, r: 10 }; it.sets.push({ w: l.w, r: l.r, done: false }); if (S.w.ph === 'idle') S.w.cur = nextSet(); changed(); render(); },
+  addSet(b) {
+    const it = S.w.items[+b.dataset.i], l = it.sets.at(-1) || { w: 20, r: 10 };
+    it.sets.push(EXM(it.ex).tracking === 'cardio' ? { dist: l.dist ?? null, t: null, incl: l.incl ?? null, kcal: null, done: false } : { w: l.w, r: l.r, done: false }); if (S.w.ph === 'idle') S.w.cur = nextSet(); changed(); render(); },
   addEx() { sheet(SHEETS.pick()); },
   pick(b) { S.w.items.push(mkItem(b.dataset.id, mkSets(b.dataset.id))); if (S.w.ph === 'idle') S.w.cur = nextSet(); changed(); close(); nav('active'); toast(t('ex_added')); },
   end() { if (!doneSets(S.w).length) { sheet(SHEETS.confirmEnd()); return; } S.w.endT = now(); S.w.ph = 'idle'; changed(); nav('summary'); },
@@ -105,15 +118,26 @@ const A = {
   grp(b) { S.exG = b.dataset.g; render(); },
   exd(b) { const from = S.view; S.exSel = b.dataset.id; close(); nav('exd', from === 'exd' ? S.back : from); },
   exnew() { nav('exnew'); },
+  // форма нової вправи: MET, частка ваги тіла, поля кардіо
+  nmetc(b) { $('#nmet').value = b.dataset.v; $('#nmet').dataset.touched = '1'; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', c === b)); },
+  nbwc(b) { $('#nbw').value = b.dataset.v; $$('[data-act=nbwc]').forEach(c => c.classList.toggle('on', c === b)); },
+  ncf(b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); },
+  nacsm(b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); },
   nxm(b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); },
   async nxsave() {
     const n = $('#nn').value.trim(); if (!n) { toast(t('need_name')); $('#nn').focus(); return; }
     const sel = k => $$(`[data-act=nxm][data-k=${k}][aria-pressed=true]`).map(x => x.dataset.m);
     const p = sel('p'); if (!p.length) { toast(t('need_muscle')); return; }
+    const tr = $('#ntr').value, met = num($('#nmet').value), bw = num($('#nbw').value);
+    if (!(met > 0 && met < 20)) { toast(t('met_bad')); return; }
+    const fields = $$('[data-act=ncf][aria-pressed=true]').map(x => x.dataset.k);
+    if (tr === 'cardio' && !fields.length) { toast(t('cardio_need_field')); return; }
     await addCustomExercise({
       name: { uk: n, en: n }, group: $('#ng').value, primary: p, secondary: sel('s').filter(m => !p.includes(m)),
-      equipment: [$('#ne').value], mechanics: $('#nm').value, pattern: null, level: $('#nl').value, tracking: $('#ntr').value, unilateral: false,
-      defaults: { sets: 3, reps: 10, rest: S.set.rest },
+      equipment: [$('#ne').value], mechanics: $('#nm').value, pattern: tr === 'cardio' ? 'cardio' : null, level: $('#nl').value, tracking: tr, unilateral: false,
+      met, ...(tr === 'reps' && bw > 0 ? { bw_factor: Math.min(1.5, bw) } : {}),
+      ...(tr === 'cardio' ? { fields, ...($('#nacsm').getAttribute('aria-pressed') === 'true' ? { calc: 'acsm' } : {}) } : {}),
+      defaults: { sets: tr === 'cardio' ? 1 : 3, reps: 10, rest: S.set.rest },
       technique: { uk: $('#nt').value.split('\n').map(x => x.trim()).filter(Boolean), en: [] }, mistakes: { uk: [], en: [] }, media: { gif: null, video: null }, tags: []
     });
     S.tab = 'ex'; S.exG = 'all'; S.exQ = ''; nav(null); toast(t('ex_saved'));
@@ -123,10 +147,20 @@ const A = {
   mu(b) { sheet(SHEETS.mu(b.dataset.m)); },
   side(b) { S.side = b.dataset.s; render(); },
   bnew() { nav('bnew'); },
+  bm(b) { S.bm = b.dataset.k; render(); },
+  profile() { S.pfSex = null; sheet(SHEETS.profile()); },
+  pfSex(b) { S.pfSex = b.dataset.v; $$('[data-act=pfSex]').forEach(c => { const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); },
+  async pfSave() {
+    const h = num($('#pfh').value), y = Math.round(num($('#pfb').value)), yr = new Date().getFullYear();
+    if (h && (h < 100 || h > 250)) { toast(t('pf_bad_height')); return; }
+    if (y && (y < yr - 100 || y > yr - 8)) { toast(t('pf_bad_year')); return; }
+    await saveProfile({ sex: S.pfSex ?? S.profile?.sex ?? null, height: h || null, birth_year: y || null });
+    close(); render(); toast(t('profile_saved'));
+  },
   async bsave() {
     const g = id => { const v = $('#' + id).value.trim(); return v === '' ? null : num(v); }, w = g('bw');
     if (!w) { toast(t('need_weight')); return; }
-    await addBody({ d: today(), w: fromU(w), waist: g('bwa'), chest: g('bch'), arm: g('bar'), hip: g('bhi'), fat: g('bfat') });
+    await addBody({ d: today(), w: fromU(w), waist: g('bwa'), chest: g('bch'), arm: g('bar'), hip: g('bhi'), hips: g('bhs'), neck: g('bnk'), fat: g('bfat') });
     S.tab = 'body'; nav(null); toast(t('measurements_saved'));
   },
 
@@ -171,6 +205,7 @@ const A = {
   rest(b) { S.set.rest = +b.dataset.v; saveSettings(); render(); },
   unit(b) { S.set.unit = b.dataset.v; saveSettings(); render(); },
   sw(b) { const k = b.dataset.k; S.set[k] = !S.set[k]; saveSettings(); b.setAttribute('aria-pressed', S.set[k]); },
+  update() { if (UPD) UPD.postMessage('skip'); },
   conn() { toast($('#akey').value.trim() ? t('no_server') : t('need_key')); },
   tpl() { toast(t('templates_soon')); }
 };
@@ -184,14 +219,28 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.dataset.k && S.w) {
-    const v = num(el.value);
-    S.w.items[+el.dataset.i].sets[+el.dataset.j][el.dataset.k] = el.dataset.k === 'w' ? fromU(v) : v;   // вага → кг
+  if (el.dataset.k && S.w && el.dataset.i != null) {
+    const k = el.dataset.k, i = +el.dataset.i, j = +el.dataset.j, it = S.w.items[i], set = it.sets[j];
+    if (FIELDS[k]) {   // кардіо: розібрати поле і оновити рядок «темп · швидкість · ккал»
+      set[k] = FIELDS[k].parse(el.value);
+      const cm = $(`#cm${i}_${j}`); if (cm) cm.textContent = cardioTxt(set, EXM(it.ex), kgOf(S.w));
+    } else { const v = num(el.value); set[k] = k === 'w' ? fromU(v) : v; }   // вага → кг
     saveActive(true);
   }
   if (el.id === 'q') { S.exQ = el.value; $('#exl').innerHTML = exList(); }
 });
 document.addEventListener('change', async e => {
+  // форма нової вправи: показати потрібні поля для типу і підставити MET за замовчуванням
+  if (e.target.id === 'ntr' || e.target.id === 'nm') {
+    const tr = $('#ntr').value, m = $('#nmet');
+    $('#nbwrow').hidden = tr !== 'reps'; $('#ncardio').hidden = tr !== 'cardio';
+    if (m && !m.dataset.touched) {
+      const v = tr === 'cardio' ? 7 : tr === 'reps' ? 8 : $('#nm').value === 'compound' ? 5 : 3.5;
+      m.value = v; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', +c.dataset.v === v));
+    }
+    return;
+  }
+  if (e.target.id === 'nmet') { e.target.dataset.touched = '1'; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', +c.dataset.v === num(e.target.value))); return; }
   if (e.target.id !== 'imf') return;
   const f = e.target.files[0]; if (!f) return;
   try {
@@ -238,6 +287,24 @@ setInterval(() => {
 const ro = new ResizeObserver(() => { if ((S.view || S.tab) === 'body') drawW(); });
 ro.observe($('#scr'));
 
+// ---------- Service worker (офлайн і оновлення) ----------
+// Працює лише на HTTPS. На localhost вимкнений, щоб під час розробки не бачити старі файли з кешу
+// (увімкнути для тесту: http://localhost:8000/?sw=1).
+function setupSW() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes('sw=1');
+  if (dev) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { }); return; }
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const check = () => { if (reg.waiting && navigator.serviceWorker.controller) { UPD = reg.waiting; render(); } };
+    check();
+    reg.addEventListener('updatefound', () => { const n = reg.installing; n?.addEventListener('statechange', () => { if (n.state === 'installed') check(); }); });
+    // перевіряти оновлення, коли повертаєшся в програму
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); });
+  }).catch(e => console.warn('SW:', e));
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+
 // ---------- Запуск ----------
 async function start() {
   loadSettings(); applyLook();
@@ -260,6 +327,7 @@ async function start() {
     S.view = ['summary'].includes(S.view) ? S.view : (S.w.endT ? 'summary' : 'active');
   }
   render();
+  try { setupSW(); } catch (e) { console.warn(e); }
   if (S.w) toast(t('restored'));
   const bad = validate();
   if (bad) toast(t('json_errors', { n: bad }));

@@ -1,50 +1,170 @@
 {
   "groups": {
-    "chest":     { "uk": "Груди", "en": "Chest" },
-    "back":      { "uk": "Спина", "en": "Back" },
-    "legs":      { "uk": "Ноги", "en": "Legs" },
-    "shoulders": { "uk": "Плечі", "en": "Shoulders" },
-    "arms":      { "uk": "Руки", "en": "Arms" },
-    "core":      { "uk": "Прес", "en": "Core" },
-    "cardio":    { "uk": "Кардіо", "en": "Cardio" }
+    "chest": {
+      "uk": "Груди",
+      "en": "Chest"
+    },
+    "back": {
+      "uk": "Спина",
+      "en": "Back"
+    },
+    "legs": {
+      "uk": "Ноги",
+      "en": "Legs"
+    },
+    "shoulders": {
+      "uk": "Плечі",
+      "en": "Shoulders"
+    },
+    "arms": {
+      "uk": "Руки",
+      "en": "Arms"
+    },
+    "core": {
+      "uk": "Прес",
+      "en": "Core"
+    },
+    "cardio": {
+      "uk": "Кардіо",
+      "en": "Cardio"
+    }
   },
   "equipment": {
-    "barbell":    { "uk": "Штанга", "en": "Barbell" },
-    "dumbbell":   { "uk": "Гантелі", "en": "Dumbbells" },
-    "kettlebell": { "uk": "Гиря", "en": "Kettlebell" },
-    "machine":    { "uk": "Тренажер", "en": "Machine" },
-    "cable":      { "uk": "Блок", "en": "Cable" },
-    "bench":      { "uk": "Лава", "en": "Bench" },
-    "pullup_bar": { "uk": "Турнік", "en": "Pull-up bar" },
-    "dip_bars":   { "uk": "Бруси", "en": "Dip bars" },
-    "bands":      { "uk": "Резинки", "en": "Bands" },
-    "bodyweight": { "uk": "Власна вага", "en": "Bodyweight" }
+    "barbell": {
+      "uk": "Штанга",
+      "en": "Barbell"
+    },
+    "dumbbell": {
+      "uk": "Гантелі",
+      "en": "Dumbbells"
+    },
+    "kettlebell": {
+      "uk": "Гиря",
+      "en": "Kettlebell"
+    },
+    "machine": {
+      "uk": "Тренажер",
+      "en": "Machine"
+    },
+    "cable": {
+      "uk": "Блок",
+      "en": "Cable"
+    },
+    "bench": {
+      "uk": "Лава",
+      "en": "Bench"
+    },
+    "pullup_bar": {
+      "uk": "Турнік",
+      "en": "Pull-up bar"
+    },
+    "dip_bars": {
+      "uk": "Бруси",
+      "en": "Dip bars"
+    },
+    "bands": {
+      "uk": "Резинки",
+      "en": "Bands"
+    },
+    "bodyweight": {
+      "uk": "Власна вага",
+      "en": "Bodyweight"
+    },
+    "treadmill": {
+      "uk": "Бігова доріжка",
+      "en": "Treadmill"
+    },
+    "rower": {
+      "uk": "Гребний тренажер",
+      "en": "Rower"
+    }
   },
   "mechanics": {
-    "compound":  { "uk": "Базова", "en": "Compound" },
-    "isolation": { "uk": "Ізолююча", "en": "Isolation" }
+    "compound": {
+      "uk": "Базова",
+      "en": "Compound"
+    },
+    "isolation": {
+      "uk": "Ізолююча",
+      "en": "Isolation"
+    }
   },
   "pattern": {
-    "push_h":    { "uk": "Горизонтальний жим", "en": "Horizontal push" },
-    "push_v":    { "uk": "Вертикальний жим", "en": "Vertical push" },
-    "pull_h":    { "uk": "Горизонтальна тяга", "en": "Horizontal pull" },
-    "pull_v":    { "uk": "Вертикальна тяга", "en": "Vertical pull" },
-    "squat":     { "uk": "Присід", "en": "Squat" },
-    "hinge":     { "uk": "Нахил від стегна", "en": "Hip hinge" },
-    "lunge":     { "uk": "Випад", "en": "Lunge" },
-    "isolation": { "uk": "Ізоляція", "en": "Isolation" },
-    "core":      { "uk": "Стабілізація корпусу", "en": "Core stability" },
-    "carry":     { "uk": "Перенесення", "en": "Carry" },
-    "cardio":    { "uk": "Кардіо", "en": "Cardio" }
+    "push_h": {
+      "uk": "Горизонтальний жим",
+      "en": "Horizontal push"
+    },
+    "push_v": {
+      "uk": "Вертикальний жим",
+      "en": "Vertical push"
+    },
+    "pull_h": {
+      "uk": "Горизонтальна тяга",
+      "en": "Horizontal pull"
+    },
+    "pull_v": {
+      "uk": "Вертикальна тяга",
+      "en": "Vertical pull"
+    },
+    "squat": {
+      "uk": "Присід",
+      "en": "Squat"
+    },
+    "hinge": {
+      "uk": "Нахил від стегна",
+      "en": "Hip hinge"
+    },
+    "lunge": {
+      "uk": "Випад",
+      "en": "Lunge"
+    },
+    "isolation": {
+      "uk": "Ізоляція",
+      "en": "Isolation"
+    },
+    "core": {
+      "uk": "Стабілізація корпусу",
+      "en": "Core stability"
+    },
+    "carry": {
+      "uk": "Перенесення",
+      "en": "Carry"
+    },
+    "cardio": {
+      "uk": "Кардіо",
+      "en": "Cardio"
+    }
   },
   "level": {
-    "beginner":     { "uk": "Новачок", "en": "Beginner" },
-    "intermediate": { "uk": "Середній", "en": "Intermediate" },
-    "advanced":     { "uk": "Досвідчений", "en": "Advanced" }
+    "beginner": {
+      "uk": "Новачок",
+      "en": "Beginner"
+    },
+    "intermediate": {
+      "uk": "Середній",
+      "en": "Intermediate"
+    },
+    "advanced": {
+      "uk": "Досвідчений",
+      "en": "Advanced"
+    }
   },
   "tracking": {
-    "weight_reps": { "uk": "Вага × повторення", "en": "Weight × reps" },
-    "reps":        { "uk": "Повторення (власна вага)", "en": "Reps (bodyweight)" },
-    "time":        { "uk": "Час", "en": "Time" }
+    "weight_reps": {
+      "uk": "Вага × повторення",
+      "en": "Weight × reps"
+    },
+    "reps": {
+      "uk": "Повторення (власна вага)",
+      "en": "Reps (bodyweight)"
+    },
+    "time": {
+      "uk": "Час",
+      "en": "Time"
+    },
+    "cardio": {
+      "uk": "Кардіо (відстань, час, нахил)",
+      "en": "Cardio (distance, time, incline)"
+    }
   }
 }

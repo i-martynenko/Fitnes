@@ -6,8 +6,10 @@ import { today, monthStart, dkey, wd, same, now, newId, DAY } from './util.js';
 import { t, tx, fmtN } from './i18n.js';
 import { DEFAULT_TEMPLATES, DEFAULT_WEEK } from './defaults.js';
 import { demoWorkouts, demoBody } from './sample.js';
+import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
+import { mmss } from './util.js';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.1';   // міняй разом з VERSION у sw.js
 
 // Довідники: вправи (каталог + свої), м'язи, каталог тегів
 export const DB = { ex: [], mu: {}, cat: {} };
@@ -27,6 +29,8 @@ export const S = {
   week: {},      // тижневий план {0..6: id шаблону}
   dplan: {},     // план на дати {'YYYY-MM-DD': id шаблону | null}
   meta: { lastBackup: null, device: null },
+  profile: null, // {sex: 'm'|'f', height: см, birth_year}
+  bm: 'w',       // який параметр тіла показує графік
   set: { theme: 'dark', accent: 'coral', lang: 'uk', rest: 90, unit: 'kg', sound: true, backup: true }
 };
 
@@ -53,6 +57,10 @@ export function validate() {
     (e.equipment || []).forEach(q => chk(e, 'equipment', q));
     [...(e.primary || []), ...(e.secondary || [])].forEach(m => { if (!DB.mu[m]) bad.push(`${e.id}: м'яз "${m}"`); });
     if (!(e.primary || []).length) bad.push(`${e.id}: немає основних м'язів`);
+    if (e.met != null && !(typeof e.met === 'number' && e.met > 0 && e.met < 20)) bad.push(`${e.id}: met має бути числом (напр. 5.0)`);
+    if (e.bw_factor != null && !(typeof e.bw_factor === 'number' && e.bw_factor >= 0 && e.bw_factor <= 1.5)) bad.push(`${e.id}: bw_factor має бути числом 0…1.5`);
+    if (e.fields && (!Array.isArray(e.fields) || e.fields.some(f => !['dist', 't', 'incl', 'kcal'].includes(f)))) bad.push(`${e.id}: fields — лише dist, t, incl, kcal`);
+    if (e.calc != null && e.calc !== 'acsm') bad.push(`${e.id}: calc може бути лише "acsm"`);
   });
   if (bad.length) console.warn('exercises.json — проблеми:\n' + bad.join('\n'));
   return bad.length;
@@ -92,6 +100,7 @@ export async function reload() {
   S.week = pl.find(p => p.id === 'week')?.week || {};
   S.dplan = {}; pl.filter(p => p.id.startsWith('day:')).forEach(p => { S.dplan[p.date] = p.template_id; });
   DB.ex = [...BASE_EX, ...cx.map(e => ({ ...e, custom: true }))];
+  const pr = await db.get('profile', 'me'); S.profile = pr && !pr.deleted ? pr : null;
   S.meta.lastBackup = await db.getMeta('last_backup');
   S.meta.device = await db.getMeta('device');
 }
@@ -139,10 +148,27 @@ export async function setDayPlan(ts, v) {   // v: id шаблону | null (ви
 export const histOn = ts => S.hist.filter(h => same(h.start, ts));
 export const mark = ts => histOn(ts).length ? 'dn' : (ts >= today() && planFor(ts)) ? 'pl' : '';
 export const doneSets = w => w.items.flatMap(it => it.sets.filter(s => s.done));
-export const volOf = w => doneSets(w).reduce((a, s) => a + (s.w || 0) * (s.r || 0), 0);
+// Вага тіла для тренування: з «Перед тренуванням» або останній вимір на ту дату
+export const kgOf = w => w.pre?.weight || bodyWeightAt(w.start);
+// Тоннаж: Σ (додаткова вага + вага тіла × bw_factor) × повторення.
+// Кардіо і вправи на час (планка) у тоннаж не входять.
+export function volOf(w) {
+  const kg = kgOf(w) || 0;
+  return w.items.reduce((a, it) => {
+    const e = EXM(it.ex), tr = e.missing ? it.tracking : e.tracking;
+    if (tr === 'cardio' || tr === 'time') return a;
+    const bw = (e.bw_factor || 0) * kg;
+    return a + it.sets.filter(s => s.done).reduce((b, s) => b + ((s.w || 0) + bw) * (s.r || 0), 0);
+  }, 0);
+}
 export const hasData = () => S.hist.length > 0 || S.body.length > 0;
 
 // Підходи з останнього тренування з цією вправою: [[кг, повт], …]
+// Сирі підходи з останнього тренування з цією вправою (для кардіо)
+export function lastSetsOf(id) {
+  for (const h of S.hist) { const it = h.items.find(i => i.ex === id && i.sets.length); if (it) return it.sets; }
+  return null;
+}
 export function lastOf(id) {
   for (const h of S.hist) { const it = h.items.find(i => i.ex === id && i.sets.length); if (it) return it.sets.map(s => [s.w, s.r]); }
   return null;
@@ -152,12 +178,22 @@ export function bestOf(e) {
   const all = S.hist.flatMap(h => h.items.filter(i => i.ex === e.id).flatMap(i => i.sets));
   if (!all.length) return null;
   if (e.tracking === 'time') return Math.max(...all.map(s => s.r)) + ' ' + t('sec');
-  if (e.tracking === 'reps') return Math.max(...all.map(s => s.r)) + ' ' + t('reps');
+  if (e.tracking === 'cardio') {
+    const d = Math.max(...all.map(s => s.dist || 0)), p = Math.min(...all.map(s => paceOf(s) || Infinity));
+    return [d ? `${d} ${t('km')}` : null, isFinite(p) ? `${mmss(p)}${t('per_km')}` : null].filter(Boolean).join(' · ') || null;
+  }
+  if (e.tracking === 'reps') {   // з додатковою вагою — рекорд ваги, без неї — повторень
+    const mw = Math.max(...all.map(s => s.w || 0));
+    return mw > 0 ? '+' + fmtW(mw) + ' ' + unit() : Math.max(...all.map(s => s.r)) + ' ' + t('reps');
+  }
   return fmtW(Math.max(...all.map(s => s.w))) + ' ' + unit();
 }
 
 // ---------- Активне тренування ----------
-export const mkSets = id => { const e = EXM(id), l = lastOf(id); return (l || Array(e.defaults?.sets || 3).fill([e.tracking === 'weight_reps' ? 20 : 0, e.defaults?.reps || 10])).map(([w, r]) => ({ w, r, done: false })); };
+export const mkSets = id => {
+  const e = EXM(id);
+  if (e.tracking === 'cardio') { const l = lastSetsOf(id); return (l || [{}]).map(x => ({ dist: x.dist ?? null, t: x.t ?? null, incl: x.incl ?? null, kcal: null, done: false })); }
+  const l = lastOf(id); return (l || Array(e.defaults?.sets || 3).fill([e.tracking === 'weight_reps' ? 20 : 0, e.defaults?.reps || 10])).map(([w, r]) => ({ w, r, done: false })); };
 export function nextSet() { const it = S.w.items; for (let i = 0; i < it.length; i++) for (let j = 0; j < it[i].sets.length; j++) if (!it[i].sets[j].done) return { i, j }; return null; }
 
 // Зберігати після кожної дії. soon=true — з затримкою (для введення з клавіатури)
@@ -173,15 +209,39 @@ export async function saveWorkout() {
   const rec = await db.put('workouts', {
     start: w.start, end: w.endT, dur: Math.max(1, Math.round((w.endT - w.start) / 6e4)),
     name: w.name, template_id: w.template_id || null, pre: w.pre || null,
-    items: w.items.map(it => ({ ...mkItem(it.ex, []), sets: it.sets.filter(s => s.done).map(({ w, r, dur }) => ({ w, r, dur: dur ?? null, done: true })) })).filter(it => it.sets.length)
+    items: w.items.map(it => ({ ...mkItem(it.ex, []), sets: it.sets.filter(s => s.done).map(s => ({ ...s, dur: s.dur ?? null, done: true })) })).filter(it => it.sets.length)
   });
   S.hist.unshift(rec); S.hist.sort((a, b) => b.start - a.start);
   S.w = null; await saveActive();
 }
 export async function discardWorkout() { S.w = null; await saveActive(); }
 
-// ---------- Тіло ----------
+// ---------- Тіло і профіль ----------
 export async function addBody(r) { await db.put('body', r); await reload(); }
+export async function saveProfile(p) { S.profile = await db.put('profile', { ...(S.profile || {}), ...p, id: 'me', deleted: false }); }
+// Вага тіла (кг) на дату: останній вимір не пізніше цього дня, інакше найближчий
+export function bodyWeightAt(ts) { let w = null; for (const b of S.body) if (b.d <= ts) w = b.w; return w ?? S.body.find(b => b.w)?.w ?? null; }
+
+// ---------- Калорії (оцінка через MET) ----------
+// ккал ≈ MET × вага тіла (кг) × час (год). MET вправи — поле "met" в exercises.json.
+export const metOf = e => e.met ?? (e.tracking === 'cardio' ? 7 : e.mechanics === 'compound' ? 5 : 3.5);
+// Кардіо-відрізки рахуються окремо (cardio.js), решта часу — середній MET силових підходів
+export function kcalOf(w) {
+  const kg = kgOf(w); if (!kg) return null;
+  let cardio = 0, cardioSec = 0; const mets = [];
+  for (const it of w.items) {
+    const e = EXM(it.ex);
+    for (const s of it.sets.filter(s => s.done)) {
+      if ((e.missing ? it.tracking : e.tracking) === 'cardio') { cardio += cardioKcal(s, e, kg) || 0; cardioSec += s.t || s.dur || 0; }
+      else mets.push(metOf(e));
+    }
+  }
+  if (!mets.length && !cardio) return null;
+  const total = w.dur != null ? w.dur * 60 : ((w.endT || now()) - w.start) / 1000;
+  const rest = Math.max(0, total - cardioSec) / 3600;
+  return Math.round(cardio + (mets.length ? mets.reduce((a, b) => a + b, 0) / mets.length * kg * rest : 0));
+}
+export const kcalPerMin = e => { const kg = S.body.at(-1)?.w; return kg ? metOf(e) * kg / 60 : null; };
 
 // ---------- Бекап ----------
 export async function exportBackup() { return db.exportAll(APP_VERSION); }
