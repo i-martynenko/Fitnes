@@ -231,3 +231,28 @@ i.pl{border:1.5px solid var(--mut)}
 .gchip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:700;min-height:38px}
 .gchip.acc{border-style:dashed;color:var(--mut)}
 button.gchip::after{content:" ›";color:var(--acc)}
+
+/* ---------- Шаблони і зали ---------- */
+.item.na b{color:var(--mut)}
+.miss{display:block;font-size:13px;color:#f5b82e;font-weight:600;margin:2px 0 0}
+.tnote{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-top:2px}
+.gymline{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--mut);font-size:14px;font-weight:600;padding:0 2px 10px;margin-top:-6px;text-align:left}
+.gymline .lnk{padding:0;min-height:0;font-size:14px}
+.ingym{display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--acc);margin-right:8px;vertical-align:2px}
+.tpi{background:var(--card);border-radius:16px;padding:12px;margin-top:10px}
+.tpi b{font-size:16px}
+.tpbtns{display:flex;gap:4px;flex:none}
+.ib.sm{width:36px;height:36px;border-radius:10px;font-size:16px;background:var(--card2)}
+.ib.sm:disabled{opacity:.3}
+.cg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpnote{margin-top:8px;min-height:42px;font-size:15px}
+.wprow{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;font-weight:700}
+.wprow .f{min-height:44px}
+.gcard{margin-top:10px}
+.gcard.act{outline:1.5px solid var(--acc)}
+.badge{display:inline-block;font-size:12px;font-weight:800;background:var(--acc);color:var(--on);border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.chk{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-align:left;padding:10px 2px;min-height:50px;font-weight:600}
+.chk i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center}
+.chk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc)}
+.chk[aria-pressed=true] i::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--on);border-bottom:2.5px solid var(--on);transform:rotate(-45deg) translate(1px,-1px)}
+.gymrow{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}

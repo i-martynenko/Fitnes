@@ -4,12 +4,12 @@
 import * as db from './db.js';
 import { today, monthStart, dkey, wd, same, now, newId, DAY } from './util.js';
 import { t, tx, fmtN } from './i18n.js';
-import { DEFAULT_TEMPLATES, DEFAULT_WEEK } from './defaults.js';
+import { DEFAULT_TEMPLATES, DEFAULT_WEEK, GYM_PRESETS } from './defaults.js';
 import { demoWorkouts, demoBody } from './sample.js';
 import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
 import { mmss } from './util.js';
 
-export const APP_VERSION = '0.5.0';   // міняй разом з VERSION у sw.js
+export const APP_VERSION = '0.6.0';   // міняй разом з VERSION у sw.js
 
 // Довідники: вправи (каталог + свої), м'язи, каталог тегів, обладнання
 export const DB = { ex: [], mu: {}, cat: {}, eqCats: [], eq: [], att: [] };
@@ -31,6 +31,11 @@ export const S = {
   tpl: [],       // шаблони
   week: {},      // тижневий план {0..6: id шаблону}
   dplan: {},     // план на дати {'YYYY-MM-DD': id шаблону | null}
+  gyms: [],      // мої зали {id, name, equipment[], attachments[], active}
+  tdraft: null,  // шаблон, що редагується
+  gdraft: null,  // зал, що редагується
+  exAvail: false, // у списку вправ — лише доступні в активному залі
+  pkQ: '', pkAvail: true, pkMode: 'w', // вибір вправи: пошук, лише доступні, куди додаємо ('w' — тренування, 't' — шаблон)
   meta: { lastBackup: null, device: null },
   profile: null, // {sex: 'm'|'f', height: см, birth_year}
   bm: 'w',       // який параметр тіла показує графік
@@ -85,7 +90,7 @@ export function validate() {
 // ---------- Запуск: відкрити базу, перший запуск, кеш ----------
 export async function loadUser() {
   await db.open();
-  await db.migrateData();
+  await db.migrateData({ normTpl });
   if (!(await db.getMeta('device'))) await db.setMeta('device', newId());
   if (!(await db.getMeta('seeded'))) await seed(true);
   await reload();
@@ -109,10 +114,11 @@ async function seed(first) {
 
 // Перечитати весь кеш з бази
 export async function reload() {
-  const [w, b, tp, pl, cx] = await Promise.all(['workouts', 'body', 'templates', 'plan', 'exercises_custom'].map(n => db.getAll(n)));
+  const [w, b, tp, pl, cx, gy] = await Promise.all(['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'gyms'].map(n => db.getAll(n)));
+  S.gyms = gy.sort((a, b) => (a.created_at || 0) - (b.created_at || 0));
   S.hist = w.sort((a, b) => b.start - a.start);
   S.body = b.sort((a, b) => a.d - b.d);
-  S.tpl = tp.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  S.tpl = tp.map(normTpl).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));   // normTpl — на випадок імпорту старого бекапу
   S.week = pl.find(p => p.id === 'week')?.week || {};
   S.dplan = {}; pl.filter(p => p.id.startsWith('day:')).forEach(p => { S.dplan[p.date] = p.template_id; });
   DB.ex = [...BASE_EX, ...cx.map(e => ({ ...e, custom: true }))];
@@ -164,6 +170,84 @@ export const fmtVolBig = kg => `${(toU(kg) / 1000).toFixed(1)} ${S.set.unit === 
 export const TPL = id => S.tpl.find(x => x.id === id);
 export const templates = () => S.tpl;
 export const weekPlan = () => S.week;
+export const tplEx = tp => (tp?.items || []).map(i => i.ex);   // ID вправ шаблону
+
+// Старий формат {ex: [id…]} → новий {items: [{ex, sets, reps, rest, note}]}. Цілі — з defaults вправи.
+export function normTpl(tp) {
+  if (tp.items || !Array.isArray(tp.ex)) return tp;
+  const { ex, ...rest } = tp;
+  return { ...rest, items: ex.map(id => { const d = EXM(id).defaults || {}; return { ex: id, sets: d.sets || 3, reps: d.reps || 10, rest: d.rest ?? null, note: '' }; }) };
+}
+export const tplItem = id => { const e = EXM(id), d = e.defaults || {}; return { ex: id, sets: d.sets || 3, reps: e.tracking === 'cardio' ? null : (d.reps || 10), rest: d.rest ?? null, note: '' }; };
+
+export async function saveTemplate(d, days) {
+  const rec = await db.put('templates', { ...d, order: d.order ?? S.tpl.length, items: d.items.map(i => ({ ex: i.ex, sets: Math.max(1, Math.round(i.sets || 1)), reps: i.reps ?? null, rest: i.rest || null, note: (i.note || '').trim() })) });
+  if (days) {   // дні тижня, на які призначено цей шаблон
+    const week = { ...S.week };
+    for (let k = 0; k < 7; k++) { if (days.includes(k)) week[k] = rec.id; else if (week[k] === rec.id) delete week[k]; }
+    await saveWeek(week);
+  }
+  await reload(); return rec;
+}
+export async function deleteTemplate(id) {
+  await db.softDelete('templates', id);
+  const week = { ...S.week }; let ch = false;
+  for (const k of Object.keys(week)) if (week[k] === id) { delete week[k]; ch = true; }
+  if (ch) await saveWeek(week);
+  await reload();
+}
+export async function saveWeek(week) {
+  const old = await db.get('plan', 'week');
+  await db.put('plan', { ...(old || {}), id: 'week', week, deleted: false }); S.week = week;
+}
+export const setWeekDay = (d, id) => { const w = { ...S.week }; if (id) w[d] = id; else delete w[d]; return saveWeek(w); };
+// Шаблон із тренування (з підсумку або історії): кількість виконаних підходів, повтори останнього підходу
+export function draftFromWorkout(w) {
+  return { name: { ...(typeof w.name === 'object' && w.name ? w.name : { uk: tx(w.name) || t('free_workout'), en: tx(w.name) || t('free_workout') }) },
+    items: w.items.filter(it => it.sets.some(s => s.done)).map(it => { const d = it.sets.filter(s => s.done); return { ex: it.ex, sets: d.length, reps: it.tracking === 'cardio' ? null : d.at(-1).r ?? null, rest: it.rest ?? null, note: it.note || '' }; }) };
+}
+
+// ---------- Мої зали ----------
+export const activeGym = () => S.gyms.find(g => g.active) || null;
+// Чи є в залі обладнання/аксесуар. «Без обладнання» є завжди; необов'язкові аксесуари (пояс, лямки) не блокують;
+// загальні записи («Блоковий тренажер») — є, якщо в залі є щось із їхньої категорії; невідомий старий ID не блокує.
+export function gymHas(g, id) {
+  if (!g || id === 'bodyweight') return true;
+  const x = eqItem(id); if (!x) return true;
+  if (x.kind === 'attachment') return !!x.optional || (g.attachments || []).includes(id);
+  if (x.generic) return (g.equipment || []).some(q => eqItem(q)?.category === x.category);
+  return (g.equipment || []).includes(id);
+}
+// Чого бракує для вправи в залі ([] — усе є; без активного залу — завжди [])
+export const exMissing = (e, g = activeGym()) => g ? [...(e.equipment || []), ...(e.accessories || [])].filter(id => !gymHas(g, id)) : [];
+// Схожі вправи, які можна зробити в залі: той самий основний м'яз, спершу той самий тип руху
+export function alternatives(e, g = activeGym(), n = 5) {
+  const p = new Set(e.primary || []);
+  return DB.ex.filter(x => x.id !== e.id && (x.primary || []).some(m => p.has(m)) && !exMissing(x, g).length)
+    .map(x => ({ x, sc: (x.pattern && x.pattern === e.pattern ? 2 : 0) + (x.group === e.group ? 1 : 0) + (x.primary || []).filter(m => p.has(m)).length }))
+    .sort((a, b) => b.sc - a.sc).slice(0, n).map(a => a.x);
+}
+export function gymFromPreset(key, name) {
+  const pr = GYM_PRESETS[key] || GYM_PRESETS.empty;
+  return { name, equipment: pr.equipment === 'all' ? DB.eq.filter(x => !x.hidden && !x.generic).map(x => x.id) : [...pr.equipment],
+    attachments: pr.attachments === 'all' ? DB.att.map(x => x.id) : [...pr.attachments], active: false };
+}
+export async function saveGym(d) {
+  const first = !S.gyms.length;
+  const rec = await db.put('gyms', { ...d, name: (d.name || '').trim() || t('gym_default_name'), active: d.active || first });
+  await reload(); return rec;
+}
+export async function deleteGym(id) { await db.softDelete('gyms', id); await reload(); }
+export async function setActiveGym(id) {   // id = null — без залу (усе доступно)
+  for (const g of S.gyms) if (!!g.active !== (g.id === id)) await db.put('gyms', { ...g, active: g.id === id });
+  await reload();
+}
+export async function toggleGymItem(id) {   // швидко з картки обладнання
+  const g = activeGym(); if (!g) return;
+  const x = eqItem(id), key = x?.kind === 'attachment' ? 'attachments' : 'equipment', list = new Set(g[key] || []);
+  list.has(id) ? list.delete(id) : list.add(id);
+  await db.put('gyms', { ...g, [key]: [...list] }); await reload();
+}
 export const planFor = ts => { const k = dkey(ts); return k in S.dplan ? S.dplan[k] : (S.week[wd(ts)] || null); };
 
 export async function setDayPlan(ts, v) {   // v: id шаблону | null (вихідний) | '*' (як у тижневому плані)

@@ -23,7 +23,7 @@ export function demoWorkouts(templates, week, item) {
     const prog = 1 - i / 200, start = d + 18 * 36e5, dur = durs[k % durs.length];
     out.push({
       start, end: start + dur * 6e4, dur, name: tp.name, template_id: tp.id, pre: null,
-      items: tp.ex.map(id => item(id, (SETS[id] || [[20, 10]]).map(([w, r]) => ({ w: Math.round(w * prog * 2) / 2, r, done: true }))))
+      items: (tp.items || []).map(i => i.ex).map(id => item(id, (SETS[id] || [[20, 10]]).map(([w, r]) => ({ w: Math.round(w * prog * 2) / 2, r, done: true }))))
     });
   }
   return out;

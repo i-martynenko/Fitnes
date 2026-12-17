@@ -237,6 +237,7 @@
       "en": "Help hold the weight when grip fatigues."
     },
     "image": null,
+    "optional": true,
     "variants": [],
     "compatible": {
       "categories": [
@@ -260,6 +261,7 @@
       "en": "Supports intra-abdominal pressure in heavy squats and pulls."
     },
     "image": null,
+    "optional": true,
     "variants": [],
     "compatible": {
       "categories": [],
@@ -283,6 +285,7 @@
       "en": "Belt with a chain for extra weight in pull-ups and dips."
     },
     "image": null,
+    "optional": true,
     "variants": [],
     "compatible": {
       "categories": [],
@@ -304,6 +307,7 @@
       "en": "Stabilise the wrists in heavy presses."
     },
     "image": null,
+    "optional": true,
     "variants": [],
     "compatible": {
       "categories": [

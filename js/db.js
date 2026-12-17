@@ -6,7 +6,7 @@ import { newId, now } from './util.js';
 const NAME = 'fitnes';
 
 // Сховища з даними користувача (йдуть в експорт / імпорт)
-export const DATA_STORES = ['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'profile'];
+export const DATA_STORES = ['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'profile', 'gyms'];
 // + службові: active (незавершене тренування) і meta (id пристрою, бекап, версія даних)
 const ALL = [...DATA_STORES, 'active', 'meta'];
 
@@ -16,15 +16,18 @@ const ALL = [...DATA_STORES, 'active', 'meta'];
 // Кожен крок перелічує сховища ЯВНО (не через ALL), бо ALL з часом росте.
 const SCHEMA = [
   /* 0 → 1 */ db => ['workouts', 'body', 'templates', 'plan', 'exercises_custom', 'active', 'meta'].forEach(s => db.createObjectStore(s, { keyPath: 'id' })),
-  /* 1 → 2 */ db => db.createObjectStore('profile', { keyPath: 'id' })   // профіль: стать, зріст, рік народження
+  /* 1 → 2 */ db => db.createObjectStore('profile', { keyPath: 'id' }),  // профіль: стать, зріст, рік народження
+  /* 2 → 3 */ db => db.createObjectStore('gyms', { keyPath: 'id' })      // мої зали: наявне обладнання й аксесуари
   // /* 2 → 3 */ (db, tx) => tx.objectStore('workouts').createIndex('start', 'start')
 ];
 
 // ---------- МІГРАЦІЇ ДАНИХ ----------
 // Виконуються по черзі після відкриття бази; номер виконаної зберігається в meta.data_version.
-// Приклад на майбутнє:
-//   async () => { for (const w of await getAll('workouts', { all: true })) { w.rpe ??= null; await putRaw('workouts', w); } }
-const DATA = [];
+// ctx — помічники з store.js (напр. перетворення старого шаблону), бо db.js не знає про вправи.
+const DATA = [
+  /* 0 → 1: шаблон {ex: [id…]} → {items: [{ex, sets, reps, rest, note}]} */
+  async ctx => { for (const t of await getAll('templates', { all: true })) if (!t.items && Array.isArray(t.ex)) await putRaw('templates', ctx.normTpl(t)); }
+];
 
 // ---------- Відкриття ----------
 let dbp = null;
@@ -68,9 +71,9 @@ export async function clearAll() { const d = await open(); const tx = d.transact
 export const getMeta = async k => (await get('meta', k))?.value;
 export const setMeta = (k, value) => putRaw('meta', { id: k, value });
 
-export async function migrateData() {
+export async function migrateData(ctx) {
   let v = (await getMeta('data_version')) || 0;
-  while (v < DATA.length) { await DATA[v](); v++; await setMeta('data_version', v); }
+  while (v < DATA.length) { await DATA[v](ctx); v++; await setMeta('data_version', v); }
 }
 
 // ---------- Експорт / імпорт ----------

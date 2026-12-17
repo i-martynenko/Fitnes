@@ -3,14 +3,14 @@
 // ВАЖЛИВО: при кожному релізі змінюй VERSION (і APP_VERSION у js/store.js на те саме).
 // Новий VERSION → браузер бачить, що sw.js змінився → завантажує нову версію у фоні →
 // програма показує плашку «Доступна нова версія».
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const CACHE = 'fitnes-' + VERSION;
 
 // Файли, які завантажуються одразу при встановленні (каркас програми)
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/fonts.css',
   'fonts/manrope-cyrillic-wght-normal.woff2', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/manrope-latin-ext-wght-normal.woff2',
-  'js/app.js', 'js/views.js', 'js/store.js', 'js/db.js', 'js/defaults.js', 'js/sample.js', 'js/util.js', 'js/i18n.js', 'js/figure.js', 'js/body.js', 'js/cardio.js',
+  'js/app.js', 'js/views.js', 'js/store.js', 'js/db.js', 'js/defaults.js', 'js/sample.js', 'js/util.js', 'js/i18n.js', 'js/figure.js', 'js/body.js', 'js/cardio.js', 'js/views-plan.js',
   'lang/uk.json', 'lang/en.json', 'data/exercises.json', 'data/muscles.json', 'data/catalog.json',
   'data/equipment_categories.json', 'data/equipment.json', 'data/attachments.json',
   'icons/icon-192.png', 'icons/apple-touch-icon.png'

@@ -1,12 +1,15 @@
 // ГОЛОВНИЙ ФАЙЛ: запуск, малювання екранів, обробка кнопок і таймери.
 import { $, $$, esc, now, today, addDays, addMonths, monthStart, dkey, fmtD, mmss, hms, num } from './util.js';
-import { t, tx, loadLang } from './i18n.js';
+import { t, tx, lang, loadLang } from './i18n.js';
 import {
-  S, DB, ACCENTS, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets,
+  S, DB, ACCENTS, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets, tplEx, draftFromWorkout,
   saveActive, saveWorkout, discardWorkout, setDayPlan, addCustomExercise, addBody, toU, fromU,
+  tplItem, saveTemplate, deleteTemplate, setWeekDay, gymFromPreset, saveGym, deleteGym, setActiveGym, toggleGymItem,
   exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll, saveProfile
 } from './store.js';
-import { V, SHEETS, tabsHTML, exList, eqList } from './views.js';
+import { V, SHEETS, tabsHTML, exList, eqList, pickList } from './views.js';
+import { V_PLAN, SHEETS_PLAN } from './views-plan.js';
+Object.assign(V, V_PLAN); Object.assign(SHEETS, SHEETS_PLAN);
 import { METRICS, metricVal } from './body.js';
 import { FIELDS, cardioTxt } from './cardio.js';
 import { kgOf } from './store.js';
@@ -50,9 +53,16 @@ function drawW() {
 }
 
 // ---------- Тренування ----------
+// Нове тренування. З шаблону: кількість підходів, повтори і відпочинок — із цілей шаблону,
+// вага — з минулого разу (як і раніше). Без шаблону — як у минулий раз.
 function newWorkout() {
   const p = S.pend || { name: null, ids: [] };
-  S.w = { id: null, name: p.name, template_id: p.tpl || null, start: now(), items: p.ids.map(id => mkItem(id, mkSets(id))), ph: 'idle', cur: null };
+  const items = (p.items || p.ids.map(id => ({ ex: id }))).map(ti => {
+    const base = mkSets(ti.ex), tr = EXM(ti.ex).tracking, n = ti.sets || base.length;
+    const sets = Array.from({ length: n }, (_, j) => { const src = { ...(base[j] || base.at(-1) || {}) }; if (ti.reps != null && tr !== 'cardio') src.r = ti.reps; src.done = false; return src; });
+    return { ...mkItem(ti.ex, sets), rest: ti.rest || null, note: ti.note || '' };
+  });
+  S.w = { id: null, name: p.name, template_id: p.tpl || null, start: now(), items, ph: 'idle', cur: null };
   S.w.cur = nextSet();
 }
 // Після кожної зміни тренування — зберегти в active
@@ -79,9 +89,9 @@ const A = {
 
   // старт тренування
   start() { sheet(SHEETS.start()); },
-  newW(b) { const tp = TPL(b.dataset.t); S.pend = tp ? { name: tp.name, ids: tp.ex, tpl: tp.id } : { name: null, ids: [] }; close(); nav('pre', S.view); },
+  newW(b) { const tp = TPL(b.dataset.t); S.pend = tp ? { name: tp.name, ids: tplEx(tp), items: tp.items, tpl: tp.id } : { name: null, ids: [] }; close(); nav('pre', S.view); },
   startEx(b) { const e = EXM(b.dataset.id); S.pend = { name: e.name, ids: [e.id] }; nav('pre', 'exd'); },
-  repeat(b) { const h = S.hist.find(x => x.id === b.dataset.id); S.pend = { name: h.name, ids: h.items.map(i => i.ex), tpl: h.template_id }; close(); nav('pre', S.view); },
+  repeat(b) { const h = S.hist.find(x => x.id === b.dataset.id), d = draftFromWorkout(h); S.pend = { name: h.name, ids: d.items.map(i => i.ex), items: d.items, tpl: h.template_id }; close(); nav('pre', S.view); },
   feel(b) { S.feel = +b.dataset.n; $$('[data-act=feel]').forEach(c => { const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); },
   go(b) {
     newWorkout();
@@ -96,8 +106,9 @@ const A = {
     const w = S.w, s = w.items[w.cur.i].sets[w.cur.j];
     s.done = true; s.dur = Math.round((now() - w.t0) / 1000);
     if (EXM(w.items[w.cur.i].ex).tracking === 'cardio' && !s.t) s.t = s.dur;   // кардіо: час відрізка = таймер
+    const rest = w.items[w.cur.i].rest || S.set.rest;   // відпочинок з шаблону або з налаштувань
     w.cur = nextSet();
-    if (w.cur) { w.ph = 'rest'; w.restTotal = S.set.rest; w.restEnd = now() + S.set.rest * 1000; }
+    if (w.cur) { w.ph = 'rest'; w.restTotal = rest; w.restEnd = now() + rest * 1000; }
     else { w.ph = 'idle'; toast(t('all_sets_done')); }
     changed(); render();
   },
@@ -107,12 +118,71 @@ const A = {
   addSet(b) {
     const it = S.w.items[+b.dataset.i], l = it.sets.at(-1) || { w: 20, r: 10 };
     it.sets.push(EXM(it.ex).tracking === 'cardio' ? { dist: l.dist ?? null, t: null, incl: l.incl ?? null, kcal: null, done: false } : { w: l.w, r: l.r, done: false }); if (S.w.ph === 'idle') S.w.cur = nextSet(); changed(); render(); },
-  addEx() { sheet(SHEETS.pick()); },
+  addEx() { S.pkMode = 'w'; S.pkQ = ''; sheet(SHEETS.pick()); },
+  pkAvail(b) { S.pkAvail = !S.pkAvail; b.setAttribute('aria-pressed', S.pkAvail); $('#pkl').innerHTML = pickList(); },
+  exAvail() { S.exAvail = !S.exAvail; render(); },
   pick(b) { S.w.items.push(mkItem(b.dataset.id, mkSets(b.dataset.id))); if (S.w.ph === 'idle') S.w.cur = nextSet(); changed(); close(); nav('active'); toast(t('ex_added')); },
   end() { if (!doneSets(S.w).length) { sheet(SHEETS.confirmEnd()); return; } S.w.endT = now(); S.w.ph = 'idle'; changed(); nav('summary'); },
   async discard() { await discardWorkout(); close(); S.tab = 'home'; nav(null); },
   async save() { await saveWorkout(); S.tab = 'home'; S.day = today(); nav(null); toast(t('saved_history')); },
   hist(b) { sheet(SHEETS.hist(S.hist.find(x => x.id === b.dataset.id))); },
+
+  // ---------- редактор шаблону (чернетка S.tdraft) ----------
+  tpled(b) { const tp = TPL(b.dataset.id); S.tdraft = structuredClone(tp); close(); nav('tpled', S.view); },
+  tplnew() { S.tdraft = { name: { uk: '', en: '' }, items: [] }; close(); nav('tpled', S.view); },
+  tplFromW() { S.tdraft = draftFromWorkout(S.w); nav('tpled', S.view); },
+  tplFromH(b) { S.tdraft = draftFromWorkout(S.hist.find(x => x.id === b.dataset.id)); close(); nav('tpled', S.view); },
+  tpDay(b) {
+    const d = S.tdraft, k = +b.dataset.d;
+    d.days ??= Object.keys(S.week).filter(x => S.week[x] === d.id).map(Number);
+    d.days = d.days.includes(k) ? d.days.filter(x => x !== k) : [...d.days, k];
+    const on = d.days.includes(k); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  },
+  tpMove(b) { const a = S.tdraft.items, i = +b.dataset.i, j = i + +b.dataset.d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; render(); },
+  tpDel(b) { S.tdraft.items.splice(+b.dataset.i, 1); render(); },
+  tpAdd() { S.pkMode = 't'; S.pkQ = ''; sheet(SHEETS.pick()); },
+  tpPick(b) { S.tdraft.items.push(tplItem(b.dataset.id)); close(); render(); toast(t('ex_added')); },
+  async tpSave() {
+    const d = S.tdraft, n = $('#tpn').value.trim();
+    if (!n) { toast(t('need_name')); $('#tpn').focus(); return; }
+    if (!d.items.length) { toast(t('tpl_need_ex')); return; }
+    const L = lang(), O = L === 'uk' ? 'en' : 'uk', old = tx(d.name);
+    d.name = { ...(d.name || {}) }; if (!d.name[O] || d.name[O] === old) d.name[O] = n; d.name[L] = n;
+    const { days, ...rec } = d;
+    await saveTemplate(rec, days);
+    S.tdraft = null; nav(S.back); toast(t('tpl_saved'));
+  },
+  async tpDup() {
+    const { id, created_at, updated_at, days, ...rest } = S.tdraft, n = ($('#tpn').value.trim() || tx(rest.name)) + ' ' + t('copy_suffix');
+    const rec = await saveTemplate({ ...rest, name: { uk: n, en: n }, order: undefined });
+    S.tdraft = structuredClone(TPL(rec.id)); render(); toast(t('tpl_duplicated'));
+  },
+  tpRemove() { sheet(SHEETS.confirmDelTpl()); },
+  async tpRemoveYes() { await deleteTemplate(S.tdraft.id); S.tdraft = null; close(); S.tab = 'more'; nav(null); toast(t('tpl_deleted')); },
+
+  // ---------- мої зали (чернетка S.gdraft) ----------
+  gyms() { close(); nav('gyms', S.view === 'gyms' ? S.back : S.view); },
+  gymNew() { sheet(SHEETS.gymNew()); },
+  gymCreate(b) { S.gdraft = gymFromPreset(b.dataset.v, $('#gnn').value.trim()); S.gyQ = ''; close(); nav('gymed', 'gyms'); },
+  gymEdit(b) { S.gdraft = structuredClone(S.gyms.find(g => g.id === b.dataset.id)); S.gyQ = ''; nav('gymed', 'gyms'); },
+  gyT(b) {
+    const k = b.dataset.key, set = new Set(S.gdraft[k]), id = b.dataset.id;
+    set.has(id) ? set.delete(id) : set.add(id); S.gdraft[k] = [...set];
+    b.setAttribute('aria-pressed', set.has(id));
+    const c = b.dataset.c, all = $$(`[data-act=gyT][data-c=${c}]`), cnt = $(`#gc_${c}`);
+    if (cnt && !(S.gyQ || '').trim()) cnt.textContent = `${all.filter(x => x.getAttribute('aria-pressed') === 'true').length}/${all.length}`;
+  },
+  gyAll(b) {
+    const c = b.dataset.c, isAtt = c === 'accessories', k = isAtt ? 'attachments' : 'equipment';
+    const ids = (isAtt ? DB.att : DB.eq.filter(x => x.category === c && !x.hidden && !x.generic)).map(x => x.id);
+    const set = new Set(S.gdraft[k]); ids.forEach(id => b.dataset.v === '1' ? set.add(id) : set.delete(id)); S.gdraft[k] = [...set];
+    const y = $('#scr').scrollTop; render(); $('#scr').scrollTop = y;
+  },
+  async gymSave() { S.gdraft.name = $('#gyn').value.trim(); await saveGym(S.gdraft); S.gdraft = null; nav('gyms', null); toast(t('gym_saved')); },
+  gymDel() { sheet(SHEETS.confirmDelGym()); },
+  async gymDelYes() { await deleteGym(S.gdraft.id); S.gdraft = null; close(); nav('gyms', null); toast(t('gym_deleted')); },
+  async gymAct(b) { await setActiveGym(b.dataset.id || null); render(); toast(b.dataset.id ? t('gym_activated') : t('gym_deactivated')); },
+  async eqGym(b) { await toggleGymItem(b.dataset.id); render(); },
 
   // вправи
   grp(b) { S.exG = b.dataset.g; render(); },
@@ -234,6 +304,12 @@ document.addEventListener('input', e => {
   }
   if (el.id === 'q') { S.exQ = el.value; $('#exl').innerHTML = exList(); }
   if (el.id === 'eqq') { S.eqQ = el.value; $('#eql').innerHTML = eqList(); }
+  if (el.id === 'pkq') { S.pkQ = el.value; $('#pkl').innerHTML = pickList(); }
+  if (el.id === 'gyq') { S.gyQ = el.value; const p = el.selectionStart; render(); const f = $('#gyq'); f.focus(); f.setSelectionRange(p, p); }
+  if (el.dataset.ti != null && S.tdraft) {   // поля редактора шаблону
+    const it = S.tdraft.items[+el.dataset.ti], k = el.dataset.tk;
+    it[k] = k === 'note' ? el.value : (el.value.trim() === '' ? null : Math.max(0, Math.round(num(el.value))));
+  }
 });
 document.addEventListener('change', async e => {
   // форма нової вправи: показати потрібні поля для типу і підставити MET за замовчуванням
@@ -246,6 +322,7 @@ document.addEventListener('change', async e => {
     }
     return;
   }
+  if (e.target.dataset.wp != null) { await setWeekDay(+e.target.dataset.wp, e.target.value || null); toast(t('plan_saved')); return; }
   if (e.target.id === 'nmet') { e.target.dataset.touched = '1'; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', +c.dataset.v === num(e.target.value))); return; }
   if (e.target.id !== 'imf') return;
   const f = e.target.files[0]; if (!f) return;

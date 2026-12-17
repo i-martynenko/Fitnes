@@ -6,7 +6,8 @@ import { t, tx, lang, LANGS, fmtLong, monthLabel, fmtN } from './i18n.js';
 import {
   S, DB, ACCENTS, APP_VERSION, EXM, exN, itemName, muN, catN, hlOf, unit, fmtW, fmtVol, fmtVolBig, TPL, templates, weekPlan,
   planFor, histOn, mark, lastOf, lastSetsOf, bestOf, doneSets, volOf, needBackup, hasData, counts, kcalOf, metOf, kcalPerMin, kgOf,
-  eqItem, eqN, eqCatN, exAccessories, exUsing, attachmentsFor, equipmentFor
+  eqItem, eqN, eqCatN, exAccessories, exUsing, attachmentsFor, equipmentFor,
+  tplEx, activeGym, gymHas, exMissing, alternatives
 } from './store.js';
 import { FIELDS, fieldsOf, cardioTxt } from './cardio.js';
 import { fig } from './figure.js';
@@ -26,7 +27,7 @@ export const ICON = {
 // ---- Дрібні шматки розмітки ----
 export const tabsHTML = () => ['home', 'ex', 'body', 'more'].map(k => `<button data-act="tab" data-t="${k}" class="${S.tab === k ? 'on' : ''}">${ICON[k]}${t('tab_' + k)}</button>`).join('');
 const bk = () => `<button class="bk" data-act="back">‹ ${t('back')}</button>`;
-export const exRow = e => `<button class="item" data-act="exd" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${esc(catN('groups', e.group))} · ${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small></span>${ICON.chev}</button>`;
+export const exRow = e => { const miss = exMissing(e); return `<button class="item ${miss.length ? 'na' : ''}" data-act="exd" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${esc(catN('groups', e.group))} · ${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small>${miss.length ? `<small class="miss">${t('missing', { list: miss.map(q => esc(eqN(q))).join(', ') })}</small>` : ''}</span>${ICON.chev}</button>`; };
 const repsLabel = e => e.tracking === 'time' ? t('sec') : t('reps');
 // Підхід текстом: «60×10», «12», «45 с». Вага в базі — кг, показ — у вибраних одиницях
 const setTxt = (tr, s) => tr === 'time' ? `${s.r} ${t('sec')}` : tr === 'reps' ? (s.w ? `+${fmtW(s.w)}×${s.r}` : `${s.r}`) : `${fmtW(s.w)}×${s.r}`;
@@ -58,7 +59,7 @@ function dayCard(d) {
   if (d >= T) {
     const btns = (isT ? `<button class="btn p big" data-act="start">${t('start_workout')}</button>` : '') + `<button class="btn big" data-act="plan" data-d="${d}">${tp ? t('change_plan') : t('plan_day')}</button>`;
     return tp
-      ? card(isT ? t('today_plan') : `${lab} · ${t('planned')}`, esc(tx(tp.name)), tp.ex.map(e => esc(exN(e))).join(' · '), hlOf(tp.ex), btns)
+      ? card(isT ? t('today_plan') : `${lab} · ${t('planned')}`, esc(tx(tp.name)), tplEx(tp).map(e => esc(exN(e))).join(' · '), hlOf(tplEx(tp)), btns)
       : card(lab, t('rest_day'), isT ? t('rest_day_sub') : t('nothing_planned'), {}, btns);
   }
   return card(lab, t('no_workout'), tp ? t('was_planned', { n: esc(tx(tp.name)) }) : t('rest_day'), {}, '');
@@ -140,7 +141,7 @@ export const V = {
     <div class="tc ${ph === 'set' ? 'set' : ''}"><div class="rw"><svg class="ring" viewBox="0 0 220 220"><circle class="rb" cx="110" cy="110" r="96"/><circle id="rg" class="rf" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="${off}"/></svg><div class="cc">${center}</div></div>${btns}</div>
     ${w.items.map((it, i) => {
       const e = EXM(it.ex), tr = trOf(it), lv = lastOf(it.ex) || [], kg = kgOf(w);
-      const head = `<div class="exh"><button class="lnk" data-act="exd" data-id="${esc(it.ex)}">${esc(itemName(it))}</button><span class="mut">${(e.primary || []).map(muN).join(', ')}</span>`
+      const head = `<div class="exh"><button class="lnk" data-act="exd" data-id="${esc(it.ex)}">${esc(itemName(it))}</button><span class="mut">${(e.primary || []).map(muN).join(', ')}${it.rest ? ` · ${t('rest')} ${it.rest} ${t('sec')}` : ''}</span>${it.note ? `<span class="tnote">${esc(it.note)}</span>` : ''}`
         + (tr === 'reps' && e.bw_factor ? `<span class="note" style="margin:2px 0 0">${t('bw_hint', { f: e.bw_factor, kg: kg ? fmtW(kg * e.bw_factor) + ' ' + unit() : '—' })}</span>` : '') + `</div>`;
       if (tr === 'cardio') {
         const ls = lastSetsOf(it.ex);
@@ -174,7 +175,8 @@ export const V = {
     <div class="stats s4"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${Math.max(1, Math.round((w.endT - w.start) / 60000))} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(w))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(w).length}</b></div><div class="st"><span class="lbl">${t('calories')}</span><b class="num">${kcalTxt(w)}</b></div></div>
     ${kcalOf(w) != null ? `<p class="note">${t('kcal_note')}</p>` : `<p class="note">${t('kcal_need_weight')}</p>`}
     <div class="sec"><h2>${t('muscles_worked')}</h2><div class="figs">${fig('f', hl)}${fig('b', hl)}</div></div>
-    <div class="g2 sec"><button class="btn big" data-act="discard">${t('dont_save')}</button><button class="btn p big" data-act="save">${t('save')}</button></div>`;
+    <div class="g2 sec"><button class="btn big" data-act="discard">${t('dont_save')}</button><button class="btn p big" data-act="save">${t('save')}</button></div>
+    ${w.template_id ? '' : `<button class="lnk" data-act="tplFromW">+ ${t('save_as_template')}</button>`}`;
   },
 
   // ============ БАЗА ВПРАВ ============
@@ -182,8 +184,9 @@ export const V = {
     if (S.exMode === 'eq') return equipmentList();
     return `<div class="row sp"><h1>${t('tab_ex')}</h1><button class="btn p" data-act="exnew">+ ${t('new')}</button></div>
     ${segHTML()}
+    ${gymLine()}
     <input class="f" id="q" type="search" placeholder="${t('search_ex')}" value="${esc(S.exQ)}" autocomplete="off">
-    <div class="chips" style="margin:12px 0 4px">${['all', ...Object.keys(DB.cat.groups)].map(g => `<button class="chip ${S.exG === g ? 'on' : ''}" data-act="grp" data-g="${g}">${g === 'all' ? t('all') : esc(catN('groups', g))}</button>`).join('')}</div>
+    <div class="chips" style="margin:12px 0 4px">${activeGym() ? `<button class="chip ${S.exAvail ? 'on' : ''}" data-act="exAvail">${t('only_available')}</button>` : ''}${['all', ...Object.keys(DB.cat.groups)].map(g => `<button class="chip ${S.exG === g ? 'on' : ''}" data-act="grp" data-g="${g}">${g === 'all' ? t('all') : esc(catN('groups', g))}</button>`).join('')}</div>
     <div id="exl">${exList()}</div>`;
   },
 
@@ -195,6 +198,8 @@ export const V = {
     const gear = [...(e.equipment || []).filter(q => q !== 'bodyweight').map(q => [q, 'eq']), ...exAccessories(e).map(q => [q, 'acc'])];
     return `${bk()}<h1>${esc(tx(e.name))}</h1><div class="tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
     ${gear.length ? `<div class="gear">${gear.map(([q, k]) => eqItem(q) ? `<button class="gchip ${k}" data-act="eqd" data-id="${esc(q)}">${esc(eqN(q))}</button>` : `<span class="gchip ${k}">${esc(q)}</span>`).join('')}</div>` : ''}
+    ${(() => { const miss = exMissing(e); if (!miss.length) return ''; const alt = alternatives(e);
+      return `<div class="warn" style="margin:0 0 16px">${t('ex_unavailable', { gym: esc(activeGym().name), list: miss.map(q => esc(eqN(q))).join(', ') })}</div>${alt.length ? `<h2>${t('alternatives')}</h2>${alt.map(exRow).join('')}<div style="height:16px"></div>` : ''}`; })()}
     <div class="media">${media}</div>
     <div class="sec"><h2>${t('muscles')}</h2><div class="figs">${fig('f', hl)}${fig('b', hl)}</div>
     <p style="margin-top:10px"><i class="dot"></i>${t('primary')}: ${(e.primary || []).map(muN).join(', ')}${(e.secondary || []).length ? `<br><i class="dot s"></i>${t('secondary')}: ${e.secondary.map(muN).join(', ')}` : ''}</p></div>
@@ -249,6 +254,7 @@ export const V = {
     <div class="tags"><span>${esc(eqCatN(x.category))}</span>${x.generic ? `<span>${t('eq_generic')}</span>` : ''}</div>
     ${x.image ? `<div class="media"><img src="${esc(x.image)}" alt="${esc(tx(x.name))}"></div>` : ''}
     <p>${esc(tx(x.description))}</p>
+    ${activeGym() && !x.generic ? `<div class="srow gymrow"><span><b>${t('in_my_gym')}</b><br><span class="mut" style="font-size:14px">${esc(activeGym().name)}${x.optional ? ' · ' + t('optional_acc') : ''}</span></span><button class="tg" data-act="eqGym" data-id="${esc(x.id)}" aria-pressed="${(activeGym()[isAtt ? 'attachments' : 'equipment'] || []).includes(x.id)}" aria-label="${t('in_my_gym')}"></button></div>` : ''}
     ${x.variants?.length ? `<div class="sec"><h2>${t('eq_variants')}</h2><div class="tags" style="margin:0">${x.variants.map(v => `<span>${esc(tx(v.name))}</span>`).join('')}</div></div>` : ''}
     <div class="sec"><h2>${isAtt ? t('eq_fits') : t('eq_compatible_acc')}</h2>
       ${relCats.length ? `<p class="mut">${t('eq_all_in', { list: relCats.map(c => esc(eqCatN(c))).join(', ') })}</p>` : ''}
@@ -329,24 +335,35 @@ export const V = {
       <div class="fl">${t('units')}${chips('unit', 'unit', [['kg', t('kg')], ['lb', t('lb')]])}</div>
       ${sw('sound', t('sound'), t('sound_sub'))}</div>
     <div class="card sec"><h2>${t('templates')}</h2>
-      ${templates().map(tp => `<button class="item" data-act="tpl"><span><b>${esc(tx(tp.name))}</b><small class="mut">${tp.ex.length} ${t('exercises_n')} · ${Object.keys(weekPlan()).filter(d => weekPlan()[d] === tp.id).map(d => t('wd' + d)).join(', ') || t('no_plan')}</small></span>${ICON.chev}</button>`).join('')}
-      <button class="lnk" data-act="tpl">+ ${t('new_template')}</button></div>
+      ${templates().map(tp => `<button class="item" data-act="tpled" data-id="${esc(tp.id)}"><span><b>${esc(tx(tp.name))}</b><small class="mut">${tp.items.length} ${t('exercises_n')} · ${Object.keys(weekPlan()).filter(d => weekPlan()[d] === tp.id).map(d => t('wd' + d)).join(', ') || t('no_plan')}</small></span>${ICON.chev}</button>`).join('')}
+      <button class="lnk" data-act="tplnew">+ ${t('new_template')}</button></div>
+    <div class="card sec"><h2>${t('week_plan')}</h2><p class="mut">${t('week_plan_hint')}</p>
+      ${[0, 1, 2, 3, 4, 5, 6].map(d => `<label class="wprow"><span>${t('wd' + d)}</span><select class="f" id="wp${d}" data-wp="${d}"><option value="">${t('rest_day')}</option>${templates().map(tp => `<option value="${esc(tp.id)}" ${weekPlan()[d] === tp.id ? 'selected' : ''}>${esc(tx(tp.name))}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="card sec"><h2>${t('my_gyms')}</h2>
+      ${S.gyms.length ? `<div class="chips wr" style="margin-top:8px">${S.gyms.map(g => `<button class="chip ${g.active ? 'on' : ''}" data-act="gymAct" data-id="${esc(g.id)}">${esc(g.name)}</button>`).join('')}<button class="chip ${activeGym() ? '' : 'on'}" data-act="gymAct" data-id="">${t('gym_off')}</button></div>
+        <p class="note">${t('gym_active_hint')}</p>` : `<p class="mut">${t('gym_intro')}</p>`}
+      <div class="g2" style="margin-top:8px"><button class="btn" data-act="gyms">${t('gym_manage')}</button><button class="btn" data-act="gymNew">+ ${t('gym_new')}</button></div></div>
     <input type="file" id="imf" accept=".json,application/json" hidden>
     <p class="note">${t('version', { v: APP_VERSION })}</p>`;
   }
 };
+
+// Рядок «Зал: …» над списками
+const gymLine = () => { const g = activeGym(); return `<button class="gymline" data-act="gyms"><span>${g ? t('gym_current', { name: esc(g.name) }) : t('gym_none')}</span><span class="lnk">${S.gyms.length ? t('change') : t('gym_setup')} ›</span></button>`; };
 
 // ---- Каталог обладнання ----
 const segHTML = () => `<div class="seg" role="tablist"><button class="${S.exMode !== 'eq' ? 'on' : ''}" data-act="exMode" data-v="ex" role="tab" aria-selected="${S.exMode !== 'eq'}">${t('tab_ex')}</button><button class="${S.exMode === 'eq' ? 'on' : ''}" data-act="exMode" data-v="eq" role="tab" aria-selected="${S.exMode === 'eq'}">${t('equipment_tab')}</button></div>`;
 const allGear = () => [...DB.eq.filter(x => !x.hidden), ...DB.att];
 export const eqRow = x => {
   const other = x.name?.[lang() === 'uk' ? 'en' : 'uk'], n = exUsing(x.id).length;
-  return `<button class="item" data-act="eqd" data-id="${esc(x.id)}"><span><b>${esc(tx(x.name))}</b><small class="mut">${esc(other || '')}${n ? ` · ${t('eq_ex_n', { n })}` : ''}${x.generic ? ` · ${t('eq_generic')}` : ''}</small></span>${ICON.chev}</button>`;
+  const g = activeGym(), has = g && !x.generic && (g[x.kind === 'attachment' ? 'attachments' : 'equipment'] || []).includes(x.id);
+  return `<button class="item" data-act="eqd" data-id="${esc(x.id)}"><span><b>${has ? '<i class="ingym" title="✓"></i>' : ''}${esc(tx(x.name))}</b><small class="mut">${esc(other || '')}${n ? ` · ${t('eq_ex_n', { n })}` : ''}${x.generic ? ` · ${t('eq_generic')}` : ''}</small></span>${ICON.chev}</button>`;
 };
 function equipmentList() {
   const counts = Object.fromEntries(DB.eqCats.map(c => [c.id, allGear().filter(x => x.category === c.id).length]));
   return `<div class="row sp"><h1>${t('equipment_tab')}</h1></div>
   ${segHTML()}
+  ${gymLine()}
   <input class="f" id="eqq" type="search" placeholder="${t('search_eq')}" value="${esc(S.eqQ)}" autocomplete="off">
   <div class="chips" style="margin:12px 0 4px">${['all', ...DB.eqCats.map(c => c.id)].map(c => `<button class="chip ${S.eqC === c ? 'on' : ''}" data-act="eqCat" data-c="${c}">${c === 'all' ? t('all') : esc(eqCatN(c))} <span class="cnt">${c === 'all' ? allGear().length : counts[c]}</span></button>`).join('')}</div>
   <div id="eql">${eqList()}</div>`;
@@ -366,9 +383,19 @@ export function eqList() {
 // Список обладнання для форми нової вправи: групи за категоріями, «Без обладнання» першим
 const eqSelect = () => `<select class="f" id="ne"><option value="bodyweight">${esc(eqN('bodyweight'))}</option>${DB.eqCats.filter(c => c.id !== 'accessories').map(c => `<optgroup label="${esc(tx(c.name))}">${DB.eq.filter(x => x.category === c.id && !x.hidden).map(x => `<option value="${esc(x.id)}">${esc(tx(x.name))}</option>`).join('')}</optgroup>`).join('')}</select>`;
 
+export function pickList() {
+  const q = S.pkQ.trim().toLowerCase(), act = S.pkMode === 't' ? 'tpPick' : 'pick';
+  const ok = e => (!q || Object.values(e.name || {}).some(n => String(n).toLowerCase().includes(q))) && (!S.pkAvail || !exMissing(e).length);
+  const html = Object.keys(DB.cat.groups).map(gr => {
+    const l = DB.ex.filter(e => e.group === gr && ok(e));
+    return l.length ? `<div class="lbl" style="margin-top:14px">${esc(catN('groups', gr))}</div>${l.map(e => { const miss = exMissing(e); return `<button class="item ${miss.length ? 'na' : ''}" data-act="${act}" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small>${miss.length ? `<small class="miss">${t('missing', { list: miss.map(q => esc(eqN(q))).join(', ') })}</small>` : ''}</span>+</button>`; }).join('')}` : '';
+  }).join('');
+  return html || `<p class="mut sec">${t('nothing_found')}</p>`;
+}
+
 export function exList() {
   const q = S.exQ.trim().toLowerCase();
-  const r = DB.ex.filter(e => (S.exG === 'all' || e.group === S.exG) && (!q || Object.values(e.name || {}).some(n => String(n).toLowerCase().includes(q)) || (e.tags || []).some(x => x.toLowerCase().includes(q))));
+  const r = DB.ex.filter(e => (S.exG === 'all' || e.group === S.exG) && (!S.exAvail || !exMissing(e).length) && (!q || Object.values(e.name || {}).some(n => String(n).toLowerCase().includes(q)) || (e.tags || []).some(x => x.toLowerCase().includes(q))));
   return r.length ? r.map(exRow).join('') : `<p class="mut sec">${t('nothing_found')}</p>`;
 }
 
@@ -377,12 +404,13 @@ const confirmBox = (title, text, act, label) => `<h2>${title}</h2><p class="mut"
 export const SHEETS = {
   start() {
     const p = planFor(today());
-    return `<h2>${t('start_workout')}</h2>${templates().map(tp => `<button class="opt ${tp.id === p ? 'p' : ''}" data-act="newW" data-t="${esc(tp.id)}"><span>${esc(tx(tp.name))}${tp.id === p ? `<em>${t('by_plan')}</em>` : ''}</span><small>${tp.ex.map(e => esc(exN(e))).join(' · ')}</small></button>`).join('')}
-    <button class="opt" data-act="newW" data-t=""><span>${t('empty_workout')}</span><small>${t('empty_sub')}</small></button>`;
+    return `<h2>${t('start_workout')}</h2>${templates().map(tp => `<button class="opt ${tp.id === p ? 'p' : ''}" data-act="newW" data-t="${esc(tp.id)}"><span>${esc(tx(tp.name))}${tp.id === p ? `<em>${t('by_plan')}</em>` : ''}</span><small>${tplEx(tp).map(e => esc(exN(e))).join(' · ')}</small></button>`).join('')}
+    <button class="opt" data-act="newW" data-t=""><span>${t('empty_workout')}</span><small>${t('empty_sub')}</small></button>
+    <button class="lnk" data-act="tplnew">+ ${t('new_template')}</button>`;
   },
   plan(d) {
     const cur = planFor(d), own = dkey(d) in S.dplan;
-    return `<h2>${t('plan_for', { d: fmtLong(d) })}</h2>${templates().map(tp => `<button class="opt ${cur === tp.id ? 'p' : ''}" data-act="setPlan" data-v="${esc(tp.id)}"><span>${esc(tx(tp.name))}</span><small>${tp.ex.map(e => esc(exN(e))).join(' · ')}</small></button>`).join('')}
+    return `<h2>${t('plan_for', { d: fmtLong(d) })}</h2>${templates().map(tp => `<button class="opt ${cur === tp.id ? 'p' : ''}" data-act="setPlan" data-v="${esc(tp.id)}"><span>${esc(tx(tp.name))}</span><small>${tplEx(tp).map(e => esc(exN(e))).join(' · ')}</small></button>`).join('')}
     <button class="opt ${!cur ? 'p' : ''}" data-act="setPlan" data-v="-"><span>${t('rest_day')}</span></button>
     ${own ? `<button class="lnk" data-act="setPlan" data-v="*">${t('reset_weekly')}</button>` : ''}`;
   },
@@ -391,10 +419,16 @@ export const SHEETS = {
     <div class="stats s4"><div class="st"><span class="lbl">${t('time')}</span><b class="num">${h.dur} ${t('min')}</b></div><div class="st"><span class="lbl">${t('volume')}</span><b class="num">${fmtVol(volOf(h))}</b></div><div class="st"><span class="lbl">${t('sets_cap')}</span><b class="num">${doneSets(h).length}</b></div><div class="st"><span class="lbl">${t('calories')}</span><b class="num">${kcalTxt(h)}</b></div></div>
     ${h.pre ? `<p class="note">${t('pre_summary', { w: h.pre.weight ? fmtW(h.pre.weight) + ' ' + unit() : '—', s: h.pre.sleep || '—', f: h.pre.feel || '—' })}${h.pre.note ? ' · ' + esc(h.pre.note) : ''}</p>` : ''}
     <div class="sec">${h.items.map(it => `<div class="hs"><b>${esc(itemName(it))}</b><small class="mut num">${itemSetsTxt(it, h)}</small></div>`).join('')}</div>
-    <button class="btn p w big sec" data-act="repeat" data-id="${esc(h.id)}">${t('repeat')}</button>`;
+    <button class="btn p w big sec" data-act="repeat" data-id="${esc(h.id)}">${t('repeat')}</button>
+    <button class="btn w" style="margin-top:8px" data-act="tplFromH" data-id="${esc(h.id)}">${t('save_as_template')}</button>`;
   },
+  // Вибір вправи: S.pkMode 'w' — у тренування, 't' — у шаблон. Пошук і фільтр «лише доступні в залі».
   pick() {
-    return `<h2>${t('add_exercise')}</h2>${Object.keys(DB.cat.groups).map(g => { const l = DB.ex.filter(e => e.group === g); return l.length ? `<div class="lbl" style="margin-top:14px">${esc(catN('groups', g))}</div>${l.map(e => `<button class="item" data-act="pick" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small></span>+</button>`).join('')}` : ''; }).join('')}`;
+    const g = activeGym();
+    return `<h2>${t('add_exercise')}</h2>
+    <input class="f" id="pkq" type="search" placeholder="${t('search_ex')}" value="${esc(S.pkQ)}" autocomplete="off">
+    ${g ? `<div class="srow" style="border:0;padding:8px 0 0"><span><b>${t('only_available')}</b><br><span class="mut" style="font-size:14px">${esc(g.name)}</span></span><button class="tg" data-act="pkAvail" aria-pressed="${S.pkAvail}" aria-label="${t('only_available')}"></button></div>` : ''}
+    <div id="pkl">${pickList()}</div>`;
   },
   mu(k) {
     const pr = DB.ex.filter(e => (e.primary || []).includes(k)), sc = DB.ex.filter(e => !(e.primary || []).includes(k) && (e.secondary || []).includes(k));
