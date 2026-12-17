@@ -29,56 +29,6 @@
       "en": "Cardio"
     }
   },
-  "equipment": {
-    "barbell": {
-      "uk": "Штанга",
-      "en": "Barbell"
-    },
-    "dumbbell": {
-      "uk": "Гантелі",
-      "en": "Dumbbells"
-    },
-    "kettlebell": {
-      "uk": "Гиря",
-      "en": "Kettlebell"
-    },
-    "machine": {
-      "uk": "Тренажер",
-      "en": "Machine"
-    },
-    "cable": {
-      "uk": "Блок",
-      "en": "Cable"
-    },
-    "bench": {
-      "uk": "Лава",
-      "en": "Bench"
-    },
-    "pullup_bar": {
-      "uk": "Турнік",
-      "en": "Pull-up bar"
-    },
-    "dip_bars": {
-      "uk": "Бруси",
-      "en": "Dip bars"
-    },
-    "bands": {
-      "uk": "Резинки",
-      "en": "Bands"
-    },
-    "bodyweight": {
-      "uk": "Власна вага",
-      "en": "Bodyweight"
-    },
-    "treadmill": {
-      "uk": "Бігова доріжка",
-      "en": "Treadmill"
-    },
-    "rower": {
-      "uk": "Гребний тренажер",
-      "en": "Rower"
-    }
-  },
   "mechanics": {
     "compound": {
       "uk": "Базова",

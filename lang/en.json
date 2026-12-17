@@ -343,5 +343,20 @@
  "met_intense": "Intense",
  "met_hint": "Light — 1–2 small muscles (curls, raises). Moderate — several groups (lunges, DB press). Heavy — heavy compounds (squat, deadlift). Intense — you're out of breath (pull-ups, burpees). Cardio: rowing ≈ 7, running ≈ 8–10, jump rope ≈ 11.",
  "met_bad": "MET must be a number from 1 to 20",
- "cardio_need_field": "Pick at least one cardio field"
+ "cardio_need_field": "Pick at least one cardio field",
+ "equipment_tab": "Equipment",
+ "search_eq": "Search equipment (UA / EN)",
+ "nothing_found_eq": "Nothing found. Try another name or language.",
+ "eq_ex_n": "exercises: {n}",
+ "eq_generic": "generic",
+ "eq_unknown": "This item isn't in the catalog.",
+ "eq_variants": "Variants",
+ "eq_compatible_acc": "Compatible accessories",
+ "eq_no_acc": "No accessories needed.",
+ "eq_fits": "Fits",
+ "eq_fits_none": "Used on its own.",
+ "eq_all_in": "Everything in: {list}",
+ "eq_exercises": "Exercises",
+ "eq_no_ex": "No exercises with this item yet.",
+ "accessories_opt": "Accessories (optional)"
 }

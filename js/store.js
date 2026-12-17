@@ -9,10 +9,11 @@ import { demoWorkouts, demoBody } from './sample.js';
 import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
 import { mmss } from './util.js';
 
-export const APP_VERSION = '0.4.1';   // міняй разом з VERSION у sw.js
+export const APP_VERSION = '0.5.0';   // міняй разом з VERSION у sw.js
 
-// Довідники: вправи (каталог + свої), м'язи, каталог тегів
-export const DB = { ex: [], mu: {}, cat: {} };
+// Довідники: вправи (каталог + свої), м'язи, каталог тегів, обладнання
+export const DB = { ex: [], mu: {}, cat: {}, eqCats: [], eq: [], att: [] };
+let EQMAP = new Map();   // id → запис обладнання або аксесуара (спільний простір ID)
 let BASE_EX = [];
 
 export const ACCENTS = { coral: '#ff5b37', blue: '#3d8bff', violet: '#9b6bff', teal: '#14b8a6', yellow: '#f5b82e', pink: '#ff4f8b' };
@@ -20,6 +21,8 @@ export const ACCENTS = { coral: '#ff5b37', blue: '#3d8bff', violet: '#9b6bff', t
 export const S = {
   tab: 'home', view: null, back: null,
   exQ: '', exG: 'all', exSel: null, side: 'f',
+  exMode: 'ex',              // вкладка «Вправи»: 'ex' — вправи, 'eq' — каталог обладнання
+  eqQ: '', eqC: 'all', eqSel: null,
   day: today(), cm: monthStart(today()), planDay: null,
   w: null, pend: null, feel: 4,
   // кеш бази
@@ -42,8 +45,9 @@ export function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify
 // ---------- Довідники з data/*.json ----------
 export async function loadData() {
   const j = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p); return r.json(); };
-  const [ex, mu, cat] = await Promise.all([j('data/exercises.json'), j('data/muscles.json'), j('data/catalog.json')]);
-  BASE_EX = ex; Object.assign(DB, { ex: [...ex], mu, cat });
+  const [ex, mu, cat, eqCats, eq, att] = await Promise.all(['exercises', 'muscles', 'catalog', 'equipment_categories', 'equipment', 'attachments'].map(n => j(`data/${n}.json`)));
+  BASE_EX = ex; Object.assign(DB, { ex: [...ex], mu, cat, eqCats: eqCats.sort((a, b) => a.order - b.order), eq, att });
+  EQMAP = new Map([...eq.map(x => [x.id, { ...x, kind: 'equipment' }]), ...att.map(x => [x.id, { ...x, kind: 'attachment' }])]);
 }
 
 export function validate() {
@@ -54,7 +58,8 @@ export function validate() {
     if (ids.has(e.id)) bad.push(`${e.id}: id повторюється`); ids.add(e.id);
     if (!e.name?.uk && !e.name?.en) bad.push(`${e.id}: немає назви`);
     chk(e, 'groups', e.group); chk(e, 'mechanics', e.mechanics); chk(e, 'pattern', e.pattern); chk(e, 'level', e.level); chk(e, 'tracking', e.tracking);
-    (e.equipment || []).forEach(q => chk(e, 'equipment', q));
+    (e.equipment || []).forEach(q => { const x = EQMAP.get(q); if (!x) bad.push(`${e.id}: обладнання "${q}"`); else if (x.kind !== 'equipment') bad.push(`${e.id}: "${q}" — це аксесуар, перенеси в "accessories"`); });
+    (e.accessories || []).forEach(q => { const x = EQMAP.get(q); if (!x) bad.push(`${e.id}: аксесуар "${q}"`); else if (x.kind !== 'attachment') bad.push(`${e.id}: "${q}" — це обладнання, перенеси в "equipment"`); });
     [...(e.primary || []), ...(e.secondary || [])].forEach(m => { if (!DB.mu[m]) bad.push(`${e.id}: м'яз "${m}"`); });
     if (!(e.primary || []).length) bad.push(`${e.id}: немає основних м'язів`);
     if (e.met != null && !(typeof e.met === 'number' && e.met > 0 && e.met < 20)) bad.push(`${e.id}: met має бути числом (напр. 5.0)`);
@@ -62,7 +67,18 @@ export function validate() {
     if (e.fields && (!Array.isArray(e.fields) || e.fields.some(f => !['dist', 't', 'incl', 'kcal'].includes(f)))) bad.push(`${e.id}: fields — лише dist, t, incl, kcal`);
     if (e.calc != null && e.calc !== 'acsm') bad.push(`${e.id}: calc може бути лише "acsm"`);
   });
-  if (bad.length) console.warn('exercises.json — проблеми:\n' + bad.join('\n'));
+  // каталог обладнання
+  const cats = new Set(DB.eqCats.map(c => c.id)), seen = new Set();
+  [...DB.eq, ...DB.att].forEach(x => {
+    if (seen.has(x.id)) bad.push(`обладнання: id "${x.id}" повторюється (equipment.json + attachments.json мають спільні ID)`); seen.add(x.id);
+    if (!cats.has(x.category)) bad.push(`обладнання ${x.id}: категорія "${x.category}"`);
+    if (!x.name?.uk || !x.name?.en) bad.push(`обладнання ${x.id}: потрібні назви uk і en`);
+  });
+  DB.att.forEach(a => {
+    (a.compatible?.categories || []).forEach(c => { if (!cats.has(c)) bad.push(`аксесуар ${a.id}: категорія сумісності "${c}"`); });
+    (a.compatible?.equipment || []).forEach(q => { if (EQMAP.get(q)?.kind !== 'equipment') bad.push(`аксесуар ${a.id}: обладнання сумісності "${q}"`); });
+  });
+  if (bad.length) console.warn('exercises.json / обладнання — проблеми:\n' + bad.join('\n'));
   return bad.length;
 }
 
@@ -112,6 +128,18 @@ export const exN = id => tx(EXM(id).name);
 export const itemName = it => { const e = EXM(it.ex); return e.missing ? (tx(it.name) || it.ex) : tx(e.name); };
 export const muN = k => tx(DB.mu[k]?.name) || k;
 export const catN = (kind, k) => tx(DB.cat[kind]?.[k]) || k;
+
+// ---------- Обладнання і аксесуари ----------
+export const eqItem = id => EQMAP.get(id) || null;
+export const eqN = id => tx(EQMAP.get(id)?.name) || id;                    // назва за ID (невідомий ID — показуємо як є)
+export const eqCatN = id => tx(DB.eqCats.find(c => c.id === id)?.name) || id;
+export const exAccessories = e => e.accessories || [];
+// Вправи, що використовують обладнання або аксесуар
+export const exUsing = id => DB.ex.filter(e => (e.equipment || []).includes(id) || exAccessories(e).includes(id));
+// Аксесуари, сумісні з обладнанням (за його ID або категорією)
+export const attachmentsFor = id => { const x = EQMAP.get(id); return x ? DB.att.filter(a => (a.compatible?.equipment || []).includes(id) || (a.compatible?.categories || []).includes(x.category)) : []; };
+// Обладнання, до якого підходить аксесуар
+export const equipmentFor = attId => { const a = EQMAP.get(attId); if (!a) return []; const c = a.compatible || {}; return DB.eq.filter(x => !x.hidden && ((c.equipment || []).includes(x.id) || (c.categories || []).includes(x.category))); };
 export const hlOf = ids => { const h = {}; ids.forEach(id => { const e = EXM(id); (e.secondary || []).forEach(m => h[m] = h[m] || 2); (e.primary || []).forEach(m => h[m] = 1); }); return h; };
 
 // Запис вправи в тренуванні + знімок назви і типу

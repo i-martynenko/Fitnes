@@ -1,0 +1,414 @@
+[
+  {
+    "id": "rope",
+    "category": "accessories",
+    "name": {
+      "uk": "Канатна рукоять",
+      "en": "Rope Attachment"
+    },
+    "description": {
+      "uk": "Канат з двома кінцями для розгинань рук, тяг до обличчя.",
+      "en": "Two-ended rope for pushdowns and face pulls."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "cable_machines"
+      ],
+      "equipment": []
+    }
+  },
+  {
+    "id": "straight_bar",
+    "category": "accessories",
+    "name": {
+      "uk": "Пряма рукоять",
+      "en": "Straight Bar Attachment"
+    },
+    "description": {
+      "uk": "Короткий прямий гриф для блока.",
+      "en": "Short straight bar for cables."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "cable_machines"
+      ],
+      "equipment": []
+    }
+  },
+  {
+    "id": "v_bar",
+    "category": "accessories",
+    "name": {
+      "uk": "V-подібна рукоять",
+      "en": "V-Bar Attachment"
+    },
+    "description": {
+      "uk": "Вузький паралельний хват для тяг і розгинань.",
+      "en": "Close neutral grip for rows and pushdowns."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "cable_machines"
+      ],
+      "equipment": []
+    }
+  },
+  {
+    "id": "d_handle",
+    "category": "accessories",
+    "name": {
+      "uk": "Одинарна рукоять (D)",
+      "en": "D-Handle"
+    },
+    "description": {
+      "uk": "Ручка для вправ однією рукою.",
+      "en": "Handle for single-arm work."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "cable_machines"
+      ],
+      "equipment": []
+    }
+  },
+  {
+    "id": "ankle_strap",
+    "category": "accessories",
+    "name": {
+      "uk": "Манжета на щиколотку",
+      "en": "Ankle Strap"
+    },
+    "description": {
+      "uk": "Кріплення тросу до ноги для відведень і махів.",
+      "en": "Cuff attaching the cable to the ankle for kickbacks and raises."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "cable_machines"
+      ],
+      "equipment": []
+    }
+  },
+  {
+    "id": "lat_pulldown_bar",
+    "category": "accessories",
+    "name": {
+      "uk": "Гриф для тяги верхнього блока",
+      "en": "Lat Pulldown Bar"
+    },
+    "description": {
+      "uk": "Довгий гриф для широкого хвату.",
+      "en": "Long bar for a wide grip."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "straight",
+        "name": {
+          "uk": "Прямий",
+          "en": "Straight"
+        }
+      },
+      {
+        "id": "angled",
+        "name": {
+          "uk": "З вигином",
+          "en": "Angled"
+        }
+      }
+    ],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "lat_pulldown_station",
+        "high_pulley",
+        "cable",
+        "cable_crossover",
+        "functional_trainer",
+        "adjustable_pulley",
+        "dual_cable_station"
+      ]
+    }
+  },
+  {
+    "id": "rowing_handle",
+    "category": "accessories",
+    "name": {
+      "uk": "Рукоять для тяги",
+      "en": "Rowing Handle"
+    },
+    "description": {
+      "uk": "Паралельний хват для тяги нижнього блока.",
+      "en": "Neutral-grip handle for seated rows."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "narrow",
+        "name": {
+          "uk": "Вузька",
+          "en": "Narrow"
+        }
+      },
+      {
+        "id": "wide",
+        "name": {
+          "uk": "Широка",
+          "en": "Wide"
+        }
+      }
+    ],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "seated_row_station",
+        "low_pulley",
+        "cable",
+        "functional_trainer",
+        "adjustable_pulley",
+        "dual_cable_station"
+      ]
+    }
+  },
+  {
+    "id": "bands",
+    "category": "accessories",
+    "name": {
+      "uk": "Резинки",
+      "en": "Resistance Bands"
+    },
+    "description": {
+      "uk": "Еластичний опір або допомога в підтягуваннях.",
+      "en": "Elastic resistance or pull-up assistance."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "loop",
+        "name": {
+          "uk": "Петля",
+          "en": "Loop"
+        }
+      },
+      {
+        "id": "tube",
+        "name": {
+          "uk": "З ручками",
+          "en": "Tube with handles"
+        }
+      },
+      {
+        "id": "mini",
+        "name": {
+          "uk": "Міні-бенд",
+          "en": "Mini band"
+        }
+      }
+    ],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "pullup_bar",
+        "dip_bars",
+        "barbell",
+        "bodyweight"
+      ]
+    }
+  },
+  {
+    "id": "lifting_straps",
+    "category": "accessories",
+    "name": {
+      "uk": "Лямки для тяги",
+      "en": "Lifting Straps"
+    },
+    "description": {
+      "uk": "Допомагають утримати вагу, коли хват втомлюється.",
+      "en": "Help hold the weight when grip fatigues."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "free_weights",
+        "cable_machines"
+      ],
+      "equipment": [
+        "pullup_bar"
+      ]
+    }
+  },
+  {
+    "id": "belt",
+    "category": "accessories",
+    "name": {
+      "uk": "Атлетичний пояс",
+      "en": "Weightlifting Belt"
+    },
+    "description": {
+      "uk": "Підтримує внутрішньочеревний тиск у важких присіданнях і тягах.",
+      "en": "Supports intra-abdominal pressure in heavy squats and pulls."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "barbell",
+        "smith_machine",
+        "hack_squat",
+        "leg_press"
+      ]
+    }
+  },
+  {
+    "id": "dip_belt",
+    "category": "accessories",
+    "name": {
+      "uk": "Пояс для обтяження",
+      "en": "Dip Belt"
+    },
+    "description": {
+      "uk": "Пояс з ланцюгом для додаткової ваги в підтягуваннях і брусах.",
+      "en": "Belt with a chain for extra weight in pull-ups and dips."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "pullup_bar",
+        "dip_bars"
+      ]
+    }
+  },
+  {
+    "id": "wrist_wraps",
+    "category": "accessories",
+    "name": {
+      "uk": "Бинти на зап'ястя",
+      "en": "Wrist Wraps"
+    },
+    "description": {
+      "uk": "Фіксують зап'ястя у важких жимах.",
+      "en": "Stabilise the wrists in heavy presses."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "free_weights"
+      ],
+      "equipment": [
+        "smith_machine",
+        "dip_bars"
+      ]
+    }
+  },
+  {
+    "id": "bench",
+    "category": "accessories",
+    "name": {
+      "uk": "Лава (пряма)",
+      "en": "Exercise Bench"
+    },
+    "description": {
+      "uk": "Горизонтальна лава для жимів і тяг.",
+      "en": "Flat bench for presses and rows."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [
+        "free_weights"
+      ],
+      "equipment": [
+        "smith_machine",
+        "cable",
+        "cable_crossover",
+        "functional_trainer"
+      ]
+    }
+  },
+  {
+    "id": "adjustable_bench",
+    "category": "accessories",
+    "name": {
+      "uk": "Регульована лава",
+      "en": "Adjustable Bench"
+    },
+    "description": {
+      "uk": "Лава зі змінним кутом: похила, горизонтальна, зворотна.",
+      "en": "Bench with adjustable angle: incline, flat, decline."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "incline",
+        "name": {
+          "uk": "Похила",
+          "en": "Incline"
+        }
+      },
+      {
+        "id": "flat",
+        "name": {
+          "uk": "Горизонтальна",
+          "en": "Flat"
+        }
+      },
+      {
+        "id": "decline",
+        "name": {
+          "uk": "Зворотна",
+          "en": "Decline"
+        }
+      }
+    ],
+    "compatible": {
+      "categories": [
+        "free_weights"
+      ],
+      "equipment": [
+        "smith_machine",
+        "cable",
+        "cable_crossover",
+        "functional_trainer"
+      ]
+    }
+  },
+  {
+    "id": "preacher_pad",
+    "category": "accessories",
+    "name": {
+      "uk": "Пюпітр Скотта",
+      "en": "Preacher Curl Pad"
+    },
+    "description": {
+      "uk": "Опора для рук у згинаннях — ізоляція біцепса.",
+      "en": "Arm pad for curls — biceps isolation."
+    },
+    "image": null,
+    "variants": [],
+    "compatible": {
+      "categories": [],
+      "equipment": [
+        "ez_bar",
+        "barbell",
+        "dumbbell",
+        "cable",
+        "low_pulley"
+      ]
+    }
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "free_weights",
+    "order": 0,
+    "name": {
+      "uk": "Вільні ваги",
+      "en": "Free Weights"
+    },
+    "description": {
+      "uk": "Штанги, гантелі, гирі та диски — вага, яку тримаєш сам.",
+      "en": "Barbells, dumbbells, kettlebells and plates — weight you hold yourself."
+    }
+  },
+  {
+    "id": "strength_machines",
+    "order": 1,
+    "name": {
+      "uk": "Силові тренажери",
+      "en": "Strength Machines"
+    },
+    "description": {
+      "uk": "Тренажери з фіксованою траєкторією руху: блок з плитами або завантаження дисками.",
+      "en": "Machines with a fixed movement path: weight stack or plate-loaded."
+    }
+  },
+  {
+    "id": "cable_machines",
+    "order": 2,
+    "name": {
+      "uk": "Блокові тренажери",
+      "en": "Cable Machines"
+    },
+    "description": {
+      "uk": "Тросові системи: вага передається через блок, напрям тяги можна міняти.",
+      "en": "Cable systems: load is transferred via pulleys, line of pull is adjustable."
+    }
+  },
+  {
+    "id": "cardio",
+    "order": 3,
+    "name": {
+      "uk": "Кардіотренажери",
+      "en": "Cardio Equipment"
+    },
+    "description": {
+      "uk": "Обладнання для витривалості й спалювання калорій.",
+      "en": "Equipment for endurance and calorie burn."
+    }
+  },
+  {
+    "id": "functional_training",
+    "order": 4,
+    "name": {
+      "uk": "Функціональне обладнання",
+      "en": "Functional Training"
+    },
+    "description": {
+      "uk": "Обладнання для роботи з власною вагою, вибуховості, стабільності й кондиції.",
+      "en": "Gear for bodyweight work, power, stability and conditioning."
+    }
+  },
+  {
+    "id": "accessories",
+    "order": 5,
+    "name": {
+      "uk": "Аксесуари",
+      "en": "Accessories"
+    },
+    "description": {
+      "uk": "Рукояті, насадки, лави та екіпірування, що доповнюють основне обладнання.",
+      "en": "Handles, attachments, benches and gear that complement the main equipment."
+    }
+  }
+]

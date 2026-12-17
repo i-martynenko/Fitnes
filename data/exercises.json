@@ -14,7 +14,9 @@
       "delts"
     ],
     "equipment": [
-      "barbell",
+      "barbell"
+    ],
+    "accessories": [
       "bench"
     ],
     "mechanics": "compound",
@@ -74,8 +76,10 @@
       "triceps"
     ],
     "equipment": [
-      "dumbbell",
-      "bench"
+      "dumbbell"
+    ],
+    "accessories": [
+      "adjustable_bench"
     ],
     "mechanics": "compound",
     "pattern": "push_h",
@@ -116,7 +120,9 @@
       "delts"
     ],
     "equipment": [
-      "dumbbell",
+      "dumbbell"
+    ],
+    "accessories": [
       "bench"
     ],
     "mechanics": "isolation",
@@ -161,6 +167,7 @@
     "equipment": [
       "pullup_bar"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "pull_v",
     "level": "intermediate",
@@ -221,6 +228,7 @@
     "equipment": [
       "barbell"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "pull_h",
     "level": "intermediate",
@@ -268,6 +276,7 @@
     "equipment": [
       "barbell"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "hinge",
     "level": "intermediate",
@@ -325,6 +334,7 @@
     "equipment": [
       "barbell"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "squat",
     "level": "intermediate",
@@ -383,6 +393,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "lunge",
     "level": "beginner",
@@ -420,8 +431,9 @@
     ],
     "secondary": [],
     "equipment": [
-      "machine"
+      "calf_raise_machine"
     ],
+    "accessories": [],
     "mechanics": "isolation",
     "pattern": "isolation",
     "level": "beginner",
@@ -464,6 +476,7 @@
     "equipment": [
       "barbell"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "push_v",
     "level": "intermediate",
@@ -507,6 +520,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "accessories": [],
     "mechanics": "isolation",
     "pattern": "isolation",
     "level": "beginner",
@@ -548,6 +562,7 @@
     "equipment": [
       "barbell"
     ],
+    "accessories": [],
     "mechanics": "isolation",
     "pattern": "isolation",
     "level": "beginner",
@@ -590,6 +605,7 @@
     "equipment": [
       "dip_bars"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "push_v",
     "level": "intermediate",
@@ -628,7 +644,9 @@
     ],
     "secondary": [],
     "equipment": [
-      "barbell",
+      "ez_bar"
+    ],
+    "accessories": [
       "bench"
     ],
     "mechanics": "isolation",
@@ -672,6 +690,7 @@
     "equipment": [
       "bodyweight"
     ],
+    "accessories": [],
     "mechanics": "isolation",
     "pattern": "core",
     "level": "beginner",
@@ -721,6 +740,7 @@
     "equipment": [
       "bodyweight"
     ],
+    "accessories": [],
     "mechanics": "isolation",
     "pattern": "core",
     "level": "beginner",
@@ -764,6 +784,7 @@
     "equipment": [
       "treadmill"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "cardio",
     "level": "beginner",
@@ -825,6 +846,7 @@
     "equipment": [
       "bodyweight"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "cardio",
     "level": "beginner",
@@ -878,6 +900,7 @@
     "equipment": [
       "rower"
     ],
+    "accessories": [],
     "mechanics": "compound",
     "pattern": "cardio",
     "level": "beginner",
@@ -915,5 +938,162 @@
     "tags": [
       "кардіо"
     ]
+  },
+  {
+    "id": "triceps_pushdown",
+    "name": {
+      "uk": "Розгинання рук на блоці з канатом",
+      "en": "Rope triceps pushdown"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "accessories": [
+      "rope"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 3.5,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Лікті притиснуті до корпусу",
+        "Розгинай руки донизу, внизу розведи кінці каната",
+        "Повертай повільно, лікті не рухаються"
+      ],
+      "en": [
+        "Elbows pinned to your sides",
+        "Push down and spread the rope ends at the bottom",
+        "Return slowly, elbows stay still"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
+  },
+  {
+    "id": "lat_pulldown",
+    "name": {
+      "uk": "Тяга верхнього блока",
+      "en": "Lat pulldown"
+    },
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms"
+    ],
+    "equipment": [
+      "lat_pulldown_station"
+    ],
+    "accessories": [
+      "lat_pulldown_bar"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_v",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 5.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Хват ширше плечей, стегна під валиками",
+        "Тягни гриф до верху грудей, зводячи лопатки",
+        "Повертай угору під контролем"
+      ],
+      "en": [
+        "Grip wider than shoulders, thighs under the pads",
+        "Pull the bar to the upper chest, squeezing the shoulder blades",
+        "Return up under control"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
+  },
+  {
+    "id": "seated_cable_row",
+    "name": {
+      "uk": "Тяга нижнього блока сидячи",
+      "en": "Seated cable row"
+    },
+    "group": "back",
+    "primary": [
+      "lats",
+      "traps"
+    ],
+    "secondary": [
+      "biceps",
+      "lowerback"
+    ],
+    "equipment": [
+      "seated_row_station"
+    ],
+    "accessories": [
+      "rowing_handle"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "met": 5.0,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Спина рівна, ноги злегка зігнуті",
+        "Тягни рукоять до живота, лопатки назад",
+        "Не розгойдуй корпус"
+      ],
+      "en": [
+        "Back straight, knees slightly bent",
+        "Pull the handle to your belly, shoulder blades back",
+        "Don't swing your torso"
+      ]
+    },
+    "mistakes": {
+      "uk": [],
+      "en": []
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": []
   }
 ]

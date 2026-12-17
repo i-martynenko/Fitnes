@@ -1,0 +1,1156 @@
+[
+  {
+    "id": "barbell",
+    "category": "free_weights",
+    "name": {
+      "uk": "Штанга (пряма)",
+      "en": "Barbell"
+    },
+    "description": {
+      "uk": "Прямий гриф для базових вправ: присідання, жими, тяги.",
+      "en": "Straight bar for compound lifts: squats, presses, pulls."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "olympic",
+        "name": {
+          "uk": "Олімпійський 20 кг",
+          "en": "Olympic 20 kg"
+        }
+      },
+      {
+        "id": "womens",
+        "name": {
+          "uk": "Жіночий 15 кг",
+          "en": "Women's 15 kg"
+        }
+      },
+      {
+        "id": "fixed",
+        "name": {
+          "uk": "Фіксованої ваги",
+          "en": "Fixed-weight"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ez_bar",
+    "category": "free_weights",
+    "name": {
+      "uk": "EZ-гриф",
+      "en": "EZ Bar"
+    },
+    "description": {
+      "uk": "Вигнутий гриф, що знімає навантаження із зап'ясть у вправах на руки.",
+      "en": "Cambered bar that eases wrist strain in arm exercises."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "dumbbell",
+    "category": "free_weights",
+    "name": {
+      "uk": "Гантелі",
+      "en": "Dumbbells"
+    },
+    "description": {
+      "uk": "Парні гантелі фіксованої ваги для одно- і двосторонніх вправ.",
+      "en": "Fixed-weight dumbbells for unilateral and bilateral work."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "hex",
+        "name": {
+          "uk": "Шестигранні",
+          "en": "Hex"
+        }
+      },
+      {
+        "id": "round",
+        "name": {
+          "uk": "Круглі",
+          "en": "Round"
+        }
+      }
+    ]
+  },
+  {
+    "id": "adjustable_dumbbell",
+    "category": "free_weights",
+    "name": {
+      "uk": "Регульовані гантелі",
+      "en": "Adjustable Dumbbells"
+    },
+    "description": {
+      "uk": "Гантелі зі змінною вагою: замки або селектор.",
+      "en": "Dumbbells with changeable weight: collars or selector dial."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "spin_lock",
+        "name": {
+          "uk": "Зі змінними дисками",
+          "en": "Spin-lock"
+        }
+      },
+      {
+        "id": "selector",
+        "name": {
+          "uk": "Із селектором",
+          "en": "Selector"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kettlebell",
+    "category": "free_weights",
+    "name": {
+      "uk": "Гиря",
+      "en": "Kettlebell"
+    },
+    "description": {
+      "uk": "Ядро з ручкою для махів, ривків і функціональних вправ.",
+      "en": "Ball with a handle for swings, snatches and functional work."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "competition",
+        "name": {
+          "uk": "Змагальна",
+          "en": "Competition"
+        }
+      },
+      {
+        "id": "cast_iron",
+        "name": {
+          "uk": "Чавунна",
+          "en": "Cast iron"
+        }
+      }
+    ]
+  },
+  {
+    "id": "weight_plates",
+    "category": "free_weights",
+    "name": {
+      "uk": "Диски",
+      "en": "Weight Plates"
+    },
+    "description": {
+      "uk": "Диски для штанг, тренажерів з навантаженням дисками та обтяження.",
+      "en": "Plates for barbells, plate-loaded machines and extra load."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "iron",
+        "name": {
+          "uk": "Металеві",
+          "en": "Iron"
+        }
+      },
+      {
+        "id": "bumper",
+        "name": {
+          "uk": "Бамперні",
+          "en": "Bumper"
+        }
+      },
+      {
+        "id": "fractional",
+        "name": {
+          "uk": "Малі (0.5–1.25 кг)",
+          "en": "Fractional"
+        }
+      }
+    ]
+  },
+  {
+    "id": "weight_vest",
+    "category": "free_weights",
+    "name": {
+      "uk": "Жилет з обтяженням",
+      "en": "Weight Vest"
+    },
+    "description": {
+      "uk": "Додаткова вага на корпус для вправ з власною вагою й ходьби.",
+      "en": "Extra torso load for bodyweight exercises and walking."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "fixed",
+        "name": {
+          "uk": "Фіксованої ваги",
+          "en": "Fixed"
+        }
+      },
+      {
+        "id": "adjustable",
+        "name": {
+          "uk": "Регульований",
+          "en": "Adjustable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Силовий тренажер (інший)",
+      "en": "Strength Machine (other)"
+    },
+    "description": {
+      "uk": "Загальний запис для тренажера, якого немає в списку.",
+      "en": "Generic entry for a machine not in the list."
+    },
+    "image": null,
+    "variants": [],
+    "generic": true
+  },
+  {
+    "id": "smith_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Машина Сміта",
+      "en": "Smith Machine"
+    },
+    "description": {
+      "uk": "Гриф на напрямних: присідання, жими, випади з фіксованою траєкторією.",
+      "en": "Bar on guide rails: squats, presses and lunges on a fixed path."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "chest_press",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Жим від грудей (тренажер)",
+      "en": "Chest Press"
+    },
+    "description": {
+      "uk": "Горизонтальний жим сидячи.",
+      "en": "Seated horizontal press."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      },
+      {
+        "id": "plate_loaded",
+        "name": {
+          "uk": "Із завантаженням дисками",
+          "en": "Plate-loaded"
+        }
+      }
+    ]
+  },
+  {
+    "id": "incline_chest_press",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Жим під кутом (тренажер)",
+      "en": "Incline Chest Press"
+    },
+    "description": {
+      "uk": "Жим сидячи під кутом догори — акцент на верх грудей.",
+      "en": "Seated incline press — upper-chest focus."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      },
+      {
+        "id": "plate_loaded",
+        "name": {
+          "uk": "Із завантаженням дисками",
+          "en": "Plate-loaded"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pec_deck",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Батерфляй",
+      "en": "Pec Deck"
+    },
+    "description": {
+      "uk": "Зведення рук перед собою для грудних м'язів.",
+      "en": "Bringing the arms together in front for the chest."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "reverse_pec_deck",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Зворотний батерфляй",
+      "en": "Reverse Pec Deck"
+    },
+    "description": {
+      "uk": "Розведення рук назад для задніх дельт і верху спини.",
+      "en": "Rear fly for rear delts and upper back."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "shoulder_press",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Жим угору (тренажер)",
+      "en": "Shoulder Press"
+    },
+    "description": {
+      "uk": "Вертикальний жим сидячи для дельт.",
+      "en": "Seated vertical press for the shoulders."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      },
+      {
+        "id": "plate_loaded",
+        "name": {
+          "uk": "Із завантаженням дисками",
+          "en": "Plate-loaded"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lateral_raise_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Махи в сторони (тренажер)",
+      "en": "Lateral Raise Machine"
+    },
+    "description": {
+      "uk": "Відведення рук у сторони для середніх дельт.",
+      "en": "Arm abduction for the side delts."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "leg_press",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Жим ногами",
+      "en": "Leg Press"
+    },
+    "description": {
+      "uk": "Жим платформи ногами — квадрицепс і сідниці без навантаження на хребет.",
+      "en": "Pressing a sled with the legs — quads and glutes with less spinal load."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "angled_45",
+        "name": {
+          "uk": "Під 45°",
+          "en": "45° sled"
+        }
+      },
+      {
+        "id": "horizontal",
+        "name": {
+          "uk": "Горизонтальний",
+          "en": "Horizontal"
+        }
+      },
+      {
+        "id": "vertical",
+        "name": {
+          "uk": "Вертикальний",
+          "en": "Vertical"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hack_squat",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Гак-присід",
+      "en": "Hack Squat"
+    },
+    "description": {
+      "uk": "Присідання на похилій платформі зі спиною на опорі.",
+      "en": "Squat on an angled sled with back support."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      },
+      {
+        "id": "plate_loaded",
+        "name": {
+          "uk": "Із завантаженням дисками",
+          "en": "Plate-loaded"
+        }
+      }
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Розгинання ніг",
+      "en": "Leg Extension"
+    },
+    "description": {
+      "uk": "Ізольоване розгинання в коліні для квадрицепса.",
+      "en": "Isolated knee extension for the quads."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "seated_leg_curl",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Згинання ніг сидячи",
+      "en": "Seated Leg Curl"
+    },
+    "description": {
+      "uk": "Згинання в коліні сидячи для біцепса стегна.",
+      "en": "Seated knee flexion for the hamstrings."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "lying_leg_curl",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Згинання ніг лежачи",
+      "en": "Lying Leg Curl"
+    },
+    "description": {
+      "uk": "Згинання в коліні лежачи на животі.",
+      "en": "Prone knee flexion."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "standing_leg_curl",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Згинання ноги стоячи",
+      "en": "Standing Leg Curl"
+    },
+    "description": {
+      "uk": "Почергове згинання ноги стоячи.",
+      "en": "Single-leg standing knee flexion."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "hip_thrust_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Ягодичний міст (тренажер)",
+      "en": "Hip Thrust Machine"
+    },
+    "description": {
+      "uk": "Розгинання стегна з опорою спини — сідниці.",
+      "en": "Hip extension with back support — glutes."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      },
+      {
+        "id": "plate_loaded",
+        "name": {
+          "uk": "Із завантаженням дисками",
+          "en": "Plate-loaded"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glute_kickback_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Відведення ноги назад",
+      "en": "Glute Kickback Machine"
+    },
+    "description": {
+      "uk": "Відведення ноги назад для сідниць.",
+      "en": "Leg kickback for the glutes."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "hip_abductor",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Розведення ніг",
+      "en": "Hip Abductor"
+    },
+    "description": {
+      "uk": "Розведення ніг сидячи — зовнішня поверхня стегна, сідниці.",
+      "en": "Seated leg spreading — outer hip, glutes."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "hip_adductor",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Зведення ніг",
+      "en": "Hip Adductor"
+    },
+    "description": {
+      "uk": "Зведення ніг сидячи — привідні м'язи стегна.",
+      "en": "Seated leg squeezing — inner thigh."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "calf_raise_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Тренажер для литок",
+      "en": "Calf Raise"
+    },
+    "description": {
+      "uk": "Підйоми на носки стоячи або сидячи.",
+      "en": "Standing or seated calf raises."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "standing",
+        "name": {
+          "uk": "Стоячи",
+          "en": "Standing"
+        }
+      },
+      {
+        "id": "seated",
+        "name": {
+          "uk": "Сидячи",
+          "en": "Seated"
+        }
+      }
+    ]
+  },
+  {
+    "id": "biceps_curl_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Згинання рук (тренажер)",
+      "en": "Biceps Curl Machine"
+    },
+    "description": {
+      "uk": "Згинання рук з опорою — ізоляція біцепса.",
+      "en": "Supported arm curl — biceps isolation."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "triceps_extension_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Розгинання рук (тренажер)",
+      "en": "Triceps Extension Machine"
+    },
+    "description": {
+      "uk": "Розгинання рук з опорою — ізоляція трицепса.",
+      "en": "Supported arm extension — triceps isolation."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "ab_crunch_machine",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Тренажер для преса",
+      "en": "Abdominal Crunch Machine"
+    },
+    "description": {
+      "uk": "Скручування з обтяженням сидячи.",
+      "en": "Weighted seated crunch."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "back_extension",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Гіперекстензія",
+      "en": "Back Extension Machine"
+    },
+    "description": {
+      "uk": "Розгинання корпусу для попереку, сідниць і біцепса стегна.",
+      "en": "Trunk extension for lower back, glutes and hamstrings."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "roman_chair_45",
+        "name": {
+          "uk": "Під 45°",
+          "en": "45° bench"
+        }
+      },
+      {
+        "id": "horizontal",
+        "name": {
+          "uk": "Горизонтальна",
+          "en": "Horizontal"
+        }
+      },
+      {
+        "id": "selectorized",
+        "name": {
+          "uk": "Зі стеком плит",
+          "en": "Selectorized"
+        }
+      }
+    ]
+  },
+  {
+    "id": "assisted_pullup_dip",
+    "category": "strength_machines",
+    "name": {
+      "uk": "Гравітрон",
+      "en": "Assisted Pull-up / Dip Machine"
+    },
+    "description": {
+      "uk": "Підтягування й бруси з противагою — для навчання техніки.",
+      "en": "Pull-ups and dips with counterweight — for learning the movement."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "cable",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Блоковий тренажер",
+      "en": "Cable Machine"
+    },
+    "description": {
+      "uk": "Загальний запис: будь-яка станція з тросом і блоком.",
+      "en": "Generic entry: any station with a cable and pulley."
+    },
+    "image": null,
+    "variants": [],
+    "generic": true
+  },
+  {
+    "id": "high_pulley",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Верхній блок",
+      "en": "High Pulley"
+    },
+    "description": {
+      "uk": "Трос зверху: тяги вниз, розгинання рук.",
+      "en": "Cable from above: pulldowns, pushdowns."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "low_pulley",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Нижній блок",
+      "en": "Low Pulley"
+    },
+    "description": {
+      "uk": "Трос знизу: тяги, згинання рук, відведення ніг.",
+      "en": "Cable from below: rows, curls, kickbacks."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "lat_pulldown_station",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Станція тяги верхнього блока",
+      "en": "Lat Pulldown Station"
+    },
+    "description": {
+      "uk": "Сидіння з упором для ніг і верхній блок для тяг до грудей.",
+      "en": "Seat with knee pad and high pulley for pulldowns."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "seated_row_station",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Станція тяги нижнього блока",
+      "en": "Seated Cable Row Station"
+    },
+    "description": {
+      "uk": "Сидіння з упором для ніг і горизонтальний трос для тяг.",
+      "en": "Seat with foot plate and horizontal cable for rows."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "cable_crossover",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Кросовер",
+      "en": "Cable Crossover"
+    },
+    "description": {
+      "uk": "Дві високі стійки з регульованими блоками для зведень і тяг.",
+      "en": "Two tall towers with adjustable pulleys for flyes and pulls."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "functional_trainer",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Функціональна рама з блоками",
+      "en": "Functional Trainer"
+    },
+    "description": {
+      "uk": "Компактна станція з двома регульованими блоками.",
+      "en": "Compact station with two adjustable pulleys."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "adjustable_pulley",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Регульований блок",
+      "en": "Adjustable Pulley"
+    },
+    "description": {
+      "uk": "Один блок, висоту якого можна змінювати.",
+      "en": "Single pulley with adjustable height."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "dual_cable_station",
+    "category": "cable_machines",
+    "name": {
+      "uk": "Подвійна блокова станція",
+      "en": "Dual Cable Station"
+    },
+    "description": {
+      "uk": "Багатофункціональна станція з кількома блоками.",
+      "en": "Multi-station with several pulleys."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "treadmill",
+    "category": "cardio",
+    "name": {
+      "uk": "Бігова доріжка",
+      "en": "Treadmill"
+    },
+    "description": {
+      "uk": "Біг і ходьба з регульованими швидкістю й нахилом.",
+      "en": "Running and walking with adjustable speed and incline."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "upright_bike",
+    "category": "cardio",
+    "name": {
+      "uk": "Велотренажер вертикальний",
+      "en": "Upright Exercise Bike"
+    },
+    "description": {
+      "uk": "Класичний велотренажер з посадкою як на велосипеді.",
+      "en": "Classic bike with an upright seating position."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "recumbent_bike",
+    "category": "cardio",
+    "name": {
+      "uk": "Горизонтальний велотренажер",
+      "en": "Recumbent Bike"
+    },
+    "description": {
+      "uk": "Велотренажер з опорою для спини — менше навантаження на поперек.",
+      "en": "Bike with back support — less lower-back strain."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "spin_bike",
+    "category": "cardio",
+    "name": {
+      "uk": "Спін-байк",
+      "en": "Spin Bike"
+    },
+    "description": {
+      "uk": "Велотренажер з маховиком для інтенсивних заїздів.",
+      "en": "Flywheel bike for high-intensity rides."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "elliptical",
+    "category": "cardio",
+    "name": {
+      "uk": "Еліптичний тренажер",
+      "en": "Elliptical Trainer"
+    },
+    "description": {
+      "uk": "Біг без ударного навантаження на суглоби.",
+      "en": "Low-impact running motion."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "stair_climber",
+    "category": "cardio",
+    "name": {
+      "uk": "Сходи / StepMill",
+      "en": "Stair Climber / StepMill"
+    },
+    "description": {
+      "uk": "Нескінченні сходи — підйом з власною вагою.",
+      "en": "Revolving stairs — bodyweight climbing."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "stepper",
+    "category": "cardio",
+    "name": {
+      "uk": "Степер",
+      "en": "Stepper"
+    },
+    "description": {
+      "uk": "Компактний тренажер, що імітує ходьбу сходами.",
+      "en": "Compact machine mimicking stair stepping."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "rower",
+    "category": "cardio",
+    "name": {
+      "uk": "Гребний тренажер",
+      "en": "Rowing Machine"
+    },
+    "description": {
+      "uk": "Гребля: ноги, спина й руки разом.",
+      "en": "Rowing: legs, back and arms together."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "air",
+        "name": {
+          "uk": "Повітряний",
+          "en": "Air"
+        }
+      },
+      {
+        "id": "magnetic",
+        "name": {
+          "uk": "Магнітний",
+          "en": "Magnetic"
+        }
+      },
+      {
+        "id": "water",
+        "name": {
+          "uk": "Водяний",
+          "en": "Water"
+        }
+      }
+    ]
+  },
+  {
+    "id": "air_bike",
+    "category": "cardio",
+    "name": {
+      "uk": "Ейр-байк",
+      "en": "Air Bike"
+    },
+    "description": {
+      "uk": "Велотренажер з вентилятором і рухомими ручками — опір росте зі швидкістю.",
+      "en": "Fan bike with moving handles — resistance grows with speed."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "ski_erg",
+    "category": "cardio",
+    "name": {
+      "uk": "Лижний тренажер (SkiErg)",
+      "en": "SkiErg"
+    },
+    "description": {
+      "uk": "Імітація лижного ходу — руки, спина, прес.",
+      "en": "Nordic skiing motion — arms, back, core."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "pullup_bar",
+    "category": "functional_training",
+    "name": {
+      "uk": "Турнік",
+      "en": "Pull-up Bar"
+    },
+    "description": {
+      "uk": "Перекладина для підтягувань і висів (окремо або на рамі).",
+      "en": "Bar for pull-ups and hangs (standalone or on a rack)."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "dip_bars",
+    "category": "functional_training",
+    "name": {
+      "uk": "Бруси",
+      "en": "Dip Bars"
+    },
+    "description": {
+      "uk": "Паралельні бруси для віджимань і підйомів ніг.",
+      "en": "Parallel bars for dips and leg raises."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "battle_ropes",
+    "category": "functional_training",
+    "name": {
+      "uk": "Канати (battle ropes)",
+      "en": "Battle Ropes"
+    },
+    "description": {
+      "uk": "Важкі канати для хвиль і ударів — кондиція й плечі.",
+      "en": "Heavy ropes for waves and slams — conditioning and shoulders."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "sled",
+    "category": "functional_training",
+    "name": {
+      "uk": "Сани / Prowler",
+      "en": "Sled / Prowler"
+    },
+    "description": {
+      "uk": "Штовхання й тяга саней з дисками.",
+      "en": "Pushing and pulling a loaded sled."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "trx",
+    "category": "functional_training",
+    "name": {
+      "uk": "TRX-петлі",
+      "en": "TRX Suspension Trainer"
+    },
+    "description": {
+      "uk": "Підвісні петлі для вправ з власною вагою.",
+      "en": "Suspension straps for bodyweight exercises."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "medicine_ball",
+    "category": "functional_training",
+    "name": {
+      "uk": "Медбол",
+      "en": "Medicine Ball"
+    },
+    "description": {
+      "uk": "Обважнений м'яч для кидків і вправ на прес.",
+      "en": "Weighted ball for throws and core work."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "hard",
+        "name": {
+          "uk": "Твердий",
+          "en": "Hard"
+        }
+      },
+      {
+        "id": "slam",
+        "name": {
+          "uk": "Слембол",
+          "en": "Slam ball"
+        }
+      },
+      {
+        "id": "wall",
+        "name": {
+          "uk": "Волбол",
+          "en": "Wall ball"
+        }
+      }
+    ]
+  },
+  {
+    "id": "swiss_ball",
+    "category": "functional_training",
+    "name": {
+      "uk": "Фітбол",
+      "en": "Swiss Ball"
+    },
+    "description": {
+      "uk": "Великий надувний м'яч для стабілізації й розтяжки.",
+      "en": "Large inflatable ball for stability and stretching."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "plyo_box",
+    "category": "functional_training",
+    "name": {
+      "uk": "Плайо-бокс",
+      "en": "Plyometric Box"
+    },
+    "description": {
+      "uk": "Тумба для стрибків і степ-апів.",
+      "en": "Box for jumps and step-ups."
+    },
+    "image": null,
+    "variants": [
+      {
+        "id": "wood",
+        "name": {
+          "uk": "Дерев'яний",
+          "en": "Wood"
+        }
+      },
+      {
+        "id": "soft",
+        "name": {
+          "uk": "М'який",
+          "en": "Soft"
+        }
+      }
+    ]
+  },
+  {
+    "id": "balance_trainer",
+    "category": "functional_training",
+    "name": {
+      "uk": "Балансувальна платформа",
+      "en": "Balance Trainer"
+    },
+    "description": {
+      "uk": "Нестабільна опора (BOSU, диск) для балансу.",
+      "en": "Unstable surface (BOSU, disc) for balance."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "sandbag",
+    "category": "functional_training",
+    "name": {
+      "uk": "Сендбег",
+      "en": "Sandbag"
+    },
+    "description": {
+      "uk": "Мішок з піском з ручками — нестабільна вага.",
+      "en": "Sand-filled bag with handles — shifting load."
+    },
+    "image": null,
+    "variants": []
+  },
+  {
+    "id": "bodyweight",
+    "category": "functional_training",
+    "name": {
+      "uk": "Без обладнання",
+      "en": "No equipment"
+    },
+    "description": {
+      "uk": "Вправи лише з власною вагою.",
+      "en": "Bodyweight-only exercises."
+    },
+    "image": null,
+    "variants": [],
+    "hidden": true
+  }
+]

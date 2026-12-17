@@ -6,7 +6,7 @@ import {
   saveActive, saveWorkout, discardWorkout, setDayPlan, addCustomExercise, addBody, toU, fromU,
   exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll, saveProfile
 } from './store.js';
-import { V, SHEETS, tabsHTML, exList } from './views.js';
+import { V, SHEETS, tabsHTML, exList, eqList } from './views.js';
 import { METRICS, metricVal } from './body.js';
 import { FIELDS, cardioTxt } from './cardio.js';
 import { kgOf } from './store.js';
@@ -118,6 +118,11 @@ const A = {
   grp(b) { S.exG = b.dataset.g; render(); },
   exd(b) { const from = S.view; S.exSel = b.dataset.id; close(); nav('exd', from === 'exd' ? S.back : from); },
   exnew() { nav('exnew'); },
+  // каталог обладнання
+  exMode(b) { S.exMode = b.dataset.v; render(); },
+  eqCat(b) { S.eqC = b.dataset.c; render(); },
+  eqd(b) { const from = S.view; S.eqSel = b.dataset.id; close(); nav('eqd', from === 'eqd' ? S.back : from); },
+  nacc(b) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); },
   // форма нової вправи: MET, частка ваги тіла, поля кардіо
   nmetc(b) { $('#nmet').value = b.dataset.v; $('#nmet').dataset.touched = '1'; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', c === b)); },
   nbwc(b) { $('#nbw').value = b.dataset.v; $$('[data-act=nbwc]').forEach(c => c.classList.toggle('on', c === b)); },
@@ -134,7 +139,7 @@ const A = {
     if (tr === 'cardio' && !fields.length) { toast(t('cardio_need_field')); return; }
     await addCustomExercise({
       name: { uk: n, en: n }, group: $('#ng').value, primary: p, secondary: sel('s').filter(m => !p.includes(m)),
-      equipment: [$('#ne').value], mechanics: $('#nm').value, pattern: tr === 'cardio' ? 'cardio' : null, level: $('#nl').value, tracking: tr, unilateral: false,
+      equipment: [$('#ne').value], accessories: $$('[data-act=nacc][aria-pressed=true]').map(x => x.dataset.id), mechanics: $('#nm').value, pattern: tr === 'cardio' ? 'cardio' : null, level: $('#nl').value, tracking: tr, unilateral: false,
       met, ...(tr === 'reps' && bw > 0 ? { bw_factor: Math.min(1.5, bw) } : {}),
       ...(tr === 'cardio' ? { fields, ...($('#nacsm').getAttribute('aria-pressed') === 'true' ? { calc: 'acsm' } : {}) } : {}),
       defaults: { sets: tr === 'cardio' ? 1 : 3, reps: 10, rest: S.set.rest },
@@ -228,6 +233,7 @@ document.addEventListener('input', e => {
     saveActive(true);
   }
   if (el.id === 'q') { S.exQ = el.value; $('#exl').innerHTML = exList(); }
+  if (el.id === 'eqq') { S.eqQ = el.value; $('#eql').innerHTML = eqList(); }
 });
 document.addEventListener('change', async e => {
   // форма нової вправи: показати потрібні поля для типу і підставити MET за замовчуванням

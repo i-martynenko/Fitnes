@@ -2,10 +2,11 @@
 // Хочеш змінити розмітку екрана — шукай його тут за назвою (home, cal, active…).
 // Дані тільки читаються з S; змінюються — через дії в app.js.
 import { esc, today, addDays, wd, same, fmtD, dkey, mmss, hms, now, daysIn } from './util.js';
-import { t, tx, LANGS, fmtLong, monthLabel, fmtN } from './i18n.js';
+import { t, tx, lang, LANGS, fmtLong, monthLabel, fmtN } from './i18n.js';
 import {
   S, DB, ACCENTS, APP_VERSION, EXM, exN, itemName, muN, catN, hlOf, unit, fmtW, fmtVol, fmtVolBig, TPL, templates, weekPlan,
-  planFor, histOn, mark, lastOf, lastSetsOf, bestOf, doneSets, volOf, needBackup, hasData, counts, kcalOf, metOf, kcalPerMin, kgOf
+  planFor, histOn, mark, lastOf, lastSetsOf, bestOf, doneSets, volOf, needBackup, hasData, counts, kcalOf, metOf, kcalPerMin, kgOf,
+  eqItem, eqN, eqCatN, exAccessories, exUsing, attachmentsFor, equipmentFor
 } from './store.js';
 import { FIELDS, fieldsOf, cardioTxt } from './cardio.js';
 import { fig } from './figure.js';
@@ -25,7 +26,7 @@ export const ICON = {
 // ---- Дрібні шматки розмітки ----
 export const tabsHTML = () => ['home', 'ex', 'body', 'more'].map(k => `<button data-act="tab" data-t="${k}" class="${S.tab === k ? 'on' : ''}">${ICON[k]}${t('tab_' + k)}</button>`).join('');
 const bk = () => `<button class="bk" data-act="back">‹ ${t('back')}</button>`;
-export const exRow = e => `<button class="item" data-act="exd" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${esc(catN('groups', e.group))} · ${(e.equipment || []).map(q => esc(catN('equipment', q))).join(', ')}</small></span>${ICON.chev}</button>`;
+export const exRow = e => `<button class="item" data-act="exd" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${esc(catN('groups', e.group))} · ${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small></span>${ICON.chev}</button>`;
 const repsLabel = e => e.tracking === 'time' ? t('sec') : t('reps');
 // Підхід текстом: «60×10», «12», «45 с». Вага в базі — кг, показ — у вибраних одиницях
 const setTxt = (tr, s) => tr === 'time' ? `${s.r} ${t('sec')}` : tr === 'reps' ? (s.w ? `+${fmtW(s.w)}×${s.r}` : `${s.r}`) : `${fmtW(s.w)}×${s.r}`;
@@ -178,7 +179,9 @@ export const V = {
 
   // ============ БАЗА ВПРАВ ============
   ex() {
+    if (S.exMode === 'eq') return equipmentList();
     return `<div class="row sp"><h1>${t('tab_ex')}</h1><button class="btn p" data-act="exnew">+ ${t('new')}</button></div>
+    ${segHTML()}
     <input class="f" id="q" type="search" placeholder="${t('search_ex')}" value="${esc(S.exQ)}" autocomplete="off">
     <div class="chips" style="margin:12px 0 4px">${['all', ...Object.keys(DB.cat.groups)].map(g => `<button class="chip ${S.exG === g ? 'on' : ''}" data-act="grp" data-g="${g}">${g === 'all' ? t('all') : esc(catN('groups', g))}</button>`).join('')}</div>
     <div id="exl">${exList()}</div>`;
@@ -188,8 +191,10 @@ export const V = {
     const e = EXM(S.exSel), hl = hlOf([e.id]), pv = lastOf(e.id), best = bestOf(e), tech = tx(e.technique) || [], mis = tx(e.mistakes) || [];
     const media = e.media?.gif ? `<img src="${esc(e.media.gif)}" alt="${esc(tx(e.name))}">` : e.media?.video ? `<video src="${esc(e.media.video)}" autoplay loop muted playsinline></video>`
       : `<svg width="130" height="60" viewBox="0 0 130 60"><rect x="8" y="27" width="114" height="6" rx="3" fill="var(--fm)"/><rect x="20" y="10" width="11" height="40" rx="3" fill="var(--acc)"/><rect x="34" y="16" width="7" height="28" rx="2" fill="var(--acc)" opacity=".6"/><rect x="99" y="10" width="11" height="40" rx="3" fill="var(--acc)"/><rect x="89" y="16" width="7" height="28" rx="2" fill="var(--acc)" opacity=".6"/></svg>${t('media_placeholder')}`;
-    const tags = [catN('groups', e.group), ...(e.equipment || []).map(q => catN('equipment', q)), e.mechanics && catN('mechanics', e.mechanics), e.pattern && catN('pattern', e.pattern), e.level && catN('level', e.level), e.unilateral && t('unilateral'), 'MET ' + metOf(e), e.bw_factor && t('bw_tag', { f: e.bw_factor }), e.custom && t('custom'), ...(e.tags || [])].filter(Boolean);
+    const tags = [catN('groups', e.group), e.mechanics && catN('mechanics', e.mechanics), e.pattern && catN('pattern', e.pattern), e.level && catN('level', e.level), e.unilateral && t('unilateral'), 'MET ' + metOf(e), e.bw_factor && t('bw_tag', { f: e.bw_factor }), e.custom && t('custom'), ...(e.tags || [])].filter(Boolean);
+    const gear = [...(e.equipment || []).filter(q => q !== 'bodyweight').map(q => [q, 'eq']), ...exAccessories(e).map(q => [q, 'acc'])];
     return `${bk()}<h1>${esc(tx(e.name))}</h1><div class="tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${gear.length ? `<div class="gear">${gear.map(([q, k]) => eqItem(q) ? `<button class="gchip ${k}" data-act="eqd" data-id="${esc(q)}">${esc(eqN(q))}</button>` : `<span class="gchip ${k}">${esc(q)}</span>`).join('')}</div>` : ''}
     <div class="media">${media}</div>
     <div class="sec"><h2>${t('muscles')}</h2><div class="figs">${fig('f', hl)}${fig('b', hl)}</div>
     <p style="margin-top:10px"><i class="dot"></i>${t('primary')}: ${(e.primary || []).map(muN).join(', ')}${(e.secondary || []).length ? `<br><i class="dot s"></i>${t('secondary')}: ${e.secondary.map(muN).join(', ')}` : ''}</p></div>
@@ -207,7 +212,7 @@ export const V = {
     const ch = k => Object.keys(DB.mu).map(m => `<button class="chip" data-act="nxm" data-k="${k}" data-m="${m}" aria-pressed="false">${esc(muN(m))}</button>`).join('');
     return `${bk()}<h1>${t('new_exercise')}</h1>
     <label class="fl">${t('name')}<input class="f" id="nn" placeholder="${t('name_ph')}"></label>
-    <div class="g2"><label class="fl">${t('group')}${sel('ng', 'groups')}</label><label class="fl">${t('equipment')}${sel('ne', 'equipment')}</label>
+    <div class="g2"><label class="fl">${t('group')}${sel('ng', 'groups')}</label><label class="fl">${t('equipment')}${eqSelect()}</label>
     <label class="fl">${t('mechanics')}${sel('nm', 'mechanics')}</label><label class="fl">${t('level')}${sel('nl', 'level')}</label></div>
     <label class="fl">${t('tracking')}${sel('ntr', 'tracking')}</label>
 
@@ -225,11 +230,30 @@ export const V = {
       <input class="f num" id="nmet" inputmode="decimal" value="5">
       <span class="note" style="margin:0">${t('met_hint')}</span></div>
 
+    <div class="fl">${t('accessories_opt')}<div class="chips wr">${DB.att.map(a => `<button class="chip" data-act="nacc" data-id="${esc(a.id)}" aria-pressed="false">${esc(tx(a.name))}</button>`).join('')}</div></div>
     <div class="fl">${t('primary_muscles')}<div class="chips wr">${ch('p')}</div></div>
     <div class="fl">${t('secondary_muscles')}<div class="chips wr">${ch('s')}</div></div>
     <label class="fl">${t('technique_hint')}<textarea class="f" id="nt"></textarea></label>
     <button class="btn p w big" data-act="nxsave">${t('save_exercise')}</button>
     <p class="note">${t('exnew_note')}</p>`;
+  },
+
+  // ============ КАРТКА ОБЛАДНАННЯ / АКСЕСУАРА ============
+  eqd() {
+    const x = eqItem(S.eqSel);
+    if (!x) return `${bk()}<h1>${esc(S.eqSel)}</h1><p class="mut">${t('eq_unknown')}</p>`;
+    const other = x.name?.[lang() === 'uk' ? 'en' : 'uk'], uses = exUsing(x.id), isAtt = x.kind === 'attachment';
+    const rel = isAtt ? equipmentFor(x.id) : attachmentsFor(x.id);
+    const relCats = isAtt ? (x.compatible?.categories || []) : [];
+    return `${bk()}<h1>${esc(tx(x.name))}</h1>${other && other !== tx(x.name) ? `<p class="mut" style="margin-top:-10px">${esc(other)}</p>` : ''}
+    <div class="tags"><span>${esc(eqCatN(x.category))}</span>${x.generic ? `<span>${t('eq_generic')}</span>` : ''}</div>
+    ${x.image ? `<div class="media"><img src="${esc(x.image)}" alt="${esc(tx(x.name))}"></div>` : ''}
+    <p>${esc(tx(x.description))}</p>
+    ${x.variants?.length ? `<div class="sec"><h2>${t('eq_variants')}</h2><div class="tags" style="margin:0">${x.variants.map(v => `<span>${esc(tx(v.name))}</span>`).join('')}</div></div>` : ''}
+    <div class="sec"><h2>${isAtt ? t('eq_fits') : t('eq_compatible_acc')}</h2>
+      ${relCats.length ? `<p class="mut">${t('eq_all_in', { list: relCats.map(c => esc(eqCatN(c))).join(', ') })}</p>` : ''}
+      ${rel.length ? rel.map(eqRow).join('') : `<p class="mut">${isAtt ? t('eq_fits_none') : t('eq_no_acc')}</p>`}</div>
+    <div class="sec"><h2>${t('eq_exercises')}</h2>${uses.length ? uses.map(exRow).join('') : `<p class="mut">${t('eq_no_ex')}</p>`}</div>`;
   },
 
   // ============ ТІЛО ============
@@ -312,6 +336,36 @@ export const V = {
   }
 };
 
+// ---- Каталог обладнання ----
+const segHTML = () => `<div class="seg" role="tablist"><button class="${S.exMode !== 'eq' ? 'on' : ''}" data-act="exMode" data-v="ex" role="tab" aria-selected="${S.exMode !== 'eq'}">${t('tab_ex')}</button><button class="${S.exMode === 'eq' ? 'on' : ''}" data-act="exMode" data-v="eq" role="tab" aria-selected="${S.exMode === 'eq'}">${t('equipment_tab')}</button></div>`;
+const allGear = () => [...DB.eq.filter(x => !x.hidden), ...DB.att];
+export const eqRow = x => {
+  const other = x.name?.[lang() === 'uk' ? 'en' : 'uk'], n = exUsing(x.id).length;
+  return `<button class="item" data-act="eqd" data-id="${esc(x.id)}"><span><b>${esc(tx(x.name))}</b><small class="mut">${esc(other || '')}${n ? ` · ${t('eq_ex_n', { n })}` : ''}${x.generic ? ` · ${t('eq_generic')}` : ''}</small></span>${ICON.chev}</button>`;
+};
+function equipmentList() {
+  const counts = Object.fromEntries(DB.eqCats.map(c => [c.id, allGear().filter(x => x.category === c.id).length]));
+  return `<div class="row sp"><h1>${t('equipment_tab')}</h1></div>
+  ${segHTML()}
+  <input class="f" id="eqq" type="search" placeholder="${t('search_eq')}" value="${esc(S.eqQ)}" autocomplete="off">
+  <div class="chips" style="margin:12px 0 4px">${['all', ...DB.eqCats.map(c => c.id)].map(c => `<button class="chip ${S.eqC === c ? 'on' : ''}" data-act="eqCat" data-c="${c}">${c === 'all' ? t('all') : esc(eqCatN(c))} <span class="cnt">${c === 'all' ? allGear().length : counts[c]}</span></button>`).join('')}</div>
+  <div id="eql">${eqList()}</div>`;
+}
+// Пошук за українською і англійською назвою, а також варіантами
+export function eqList() {
+  const q = S.eqQ.trim().toLowerCase();
+  const hit = x => !q || [x.name?.uk, x.name?.en, ...(x.variants || []).flatMap(v => [v.name?.uk, v.name?.en])].some(n => String(n || '').toLowerCase().includes(q));
+  const list = allGear().filter(x => (S.eqC === 'all' || x.category === S.eqC) && hit(x));
+  if (!list.length) return `<p class="mut sec">${t('nothing_found_eq')}</p>`;
+  if (S.eqC !== 'all' || q) {
+    const c = S.eqC !== 'all' && DB.eqCats.find(x => x.id === S.eqC);
+    return (c ? `<p class="note" style="margin:6px 0 4px">${esc(tx(c.description))}</p>` : '') + list.map(eqRow).join('');
+  }
+  return DB.eqCats.map(c => { const l = list.filter(x => x.category === c.id); return l.length ? `<div class="sec"><h2>${esc(tx(c.name))}</h2><p class="note" style="margin:-6px 0 4px">${esc(tx(c.description))}</p>${l.map(eqRow).join('')}</div>` : ''; }).join('');
+}
+// Список обладнання для форми нової вправи: групи за категоріями, «Без обладнання» першим
+const eqSelect = () => `<select class="f" id="ne"><option value="bodyweight">${esc(eqN('bodyweight'))}</option>${DB.eqCats.filter(c => c.id !== 'accessories').map(c => `<optgroup label="${esc(tx(c.name))}">${DB.eq.filter(x => x.category === c.id && !x.hidden).map(x => `<option value="${esc(x.id)}">${esc(tx(x.name))}</option>`).join('')}</optgroup>`).join('')}</select>`;
+
 export function exList() {
   const q = S.exQ.trim().toLowerCase();
   const r = DB.ex.filter(e => (S.exG === 'all' || e.group === S.exG) && (!q || Object.values(e.name || {}).some(n => String(n).toLowerCase().includes(q)) || (e.tags || []).some(x => x.toLowerCase().includes(q))));
@@ -340,7 +394,7 @@ export const SHEETS = {
     <button class="btn p w big sec" data-act="repeat" data-id="${esc(h.id)}">${t('repeat')}</button>`;
   },
   pick() {
-    return `<h2>${t('add_exercise')}</h2>${Object.keys(DB.cat.groups).map(g => { const l = DB.ex.filter(e => e.group === g); return l.length ? `<div class="lbl" style="margin-top:14px">${esc(catN('groups', g))}</div>${l.map(e => `<button class="item" data-act="pick" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${(e.equipment || []).map(q => esc(catN('equipment', q))).join(', ')}</small></span>+</button>`).join('')}` : ''; }).join('')}`;
+    return `<h2>${t('add_exercise')}</h2>${Object.keys(DB.cat.groups).map(g => { const l = DB.ex.filter(e => e.group === g); return l.length ? `<div class="lbl" style="margin-top:14px">${esc(catN('groups', g))}</div>${l.map(e => `<button class="item" data-act="pick" data-id="${esc(e.id)}"><span><b>${esc(tx(e.name))}</b><small class="mut">${(e.equipment || []).map(q => esc(eqN(q))).join(', ')}</small></span>+</button>`).join('')}` : ''; }).join('')}`;
   },
   mu(k) {
     const pr = DB.ex.filter(e => (e.primary || []).includes(k)), sc = DB.ex.filter(e => !(e.primary || []).includes(k) && (e.secondary || []).includes(k));
