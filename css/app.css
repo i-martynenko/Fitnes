@@ -87,7 +87,7 @@ label.fl,.fl{display:grid;gap:6px;margin-bottom:14px;font-size:14px;font-weight:
 #panel{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));max-height:86%;overflow-y:auto;animation:up .22s ease-out}
 #panel::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
-#toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:30}
+#toast{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;opacity:0;transform:translateY(-8px);transition:.2s;pointer-events:none;z-index:30}
 #toast.show{opacity:1;transform:none}
 .opt{display:grid;gap:2px;width:100%;text-align:left;background:var(--card2);border:0;border-radius:16px;padding:14px 16px;margin-bottom:8px;color:var(--ink);min-height:60px}
 .opt span{font-weight:800;font-size:17px}
@@ -191,3 +191,13 @@ i.pl{border:1.5px solid var(--mut)}
 .swt[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
 .err{background:var(--card);border-radius:18px;padding:18px;margin-top:20px}
 .err code{background:var(--card2);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+
+/* ---------- Ядро: порожні стани, плашки, небезпечні кнопки ---------- */
+.empty{background:var(--card);border-radius:20px;padding:22px 18px;text-align:center;display:grid;gap:4px;justify-items:center}
+.empty b{font-size:18px}
+.empty p{margin:0 0 8px;max-width:34ch}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accd);border:1px solid var(--acc);border-radius:16px;padding:12px 14px;margin:-4px 0 14px}
+.banner span{font-size:14px}
+.banner .btn{flex:none;min-height:42px}
+.warn{margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#f5b82e 16%,transparent);border:1px solid #f5b82e;font-size:14px;font-weight:600}
+.btn.danger{color:#ff5b5b}
