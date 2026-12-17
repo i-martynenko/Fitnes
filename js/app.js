@@ -342,6 +342,8 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') close();
+  // м'язи на карті (SVG-контури з role=button) натискаються і з клавіатури
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[role=button][data-act]:not(button)')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
   const v = S.view || S.tab; if (e.target.matches('input,textarea,select')) return;
   if (v === 'cal' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { S.cm = addMonths(S.cm, e.key === 'ArrowLeft' ? -1 : 1); render(); }
 });

@@ -160,7 +160,8 @@ i.pl{border:1.5px solid var(--mut)}
 /* ---------- Вправи, тіло ---------- */
 .fig{width:100%;height:auto;display:block}
 .hit{cursor:pointer}
-.hit:hover{filter:brightness(1.25)}
+.hit:hover,.hit:focus-visible{filter:brightness(1.25)}
+.fig .hit:focus-visible{outline:none;stroke:var(--acc);stroke-width:2.5}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--card);border-radius:18px;padding:14px 18px}
 .figs .fig{max-height:300px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;background:var(--acc)}
@@ -306,6 +307,6 @@ button.gchip::after{content:" ›";color:var(--acc)}
 [data-ui=neon] #tabs button.on{text-shadow:var(--glow-s)}
 [data-ui=neon] #tabs button.on svg{filter:drop-shadow(0 0 5px var(--acc))}
 /* карта м'язів: задіяні м'язи світяться (SVG-фільтр статичний) */
-[data-ui=neon] .fig ellipse[fill="var(--acc)"],[data-ui=neon] .fig rect[fill="var(--acc)"]{filter:drop-shadow(0 0 4px var(--acc))}
+[data-ui=neon] .fig .mr.on{filter:drop-shadow(0 0 4px var(--acc))}
 /* вибір палітри: кружок з двох кольорів */
 .swt.nsw{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%)}

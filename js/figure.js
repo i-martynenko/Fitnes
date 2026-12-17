@@ -1,28 +1,85 @@
-// Схематична карта м'язів (SVG). Пізніше тут з'явиться 3D-модель.
-// hl = {chest: 1, triceps: 2}: 1 — основний м'яз, 2 — допоміжний.
+// Карта м'язів 2D (SVG), стиль «contour»: блідий силует + контури м'язів.
+// Виклик: fig('f' | 'b', hl, clickable)
+//   hl = { chest: 1, triceps: 2 }: 1 — основний м'яз, 2 — допоміжний.
+//   clickable = true — м'язи натискаються (data-act="mu"), як і раніше.
+// Кожен м'яз — справжній SVG-контур. Парні м'язи малюються один раз і віддзеркалюються
+// відносно x=120, тож обидві сторони натискаються окремо, але мають один ID.
+// Пізніше тут з'явиться 3D-модель; ID м'язів ті самі, що в data/muscles.json.
 import { muN } from './store.js';
 
-// [м'яз, фігура (e — еліпс, r — прямокутник), x, y, ширина/радіус, висота/радіус]
-const SH = {
-  f: [['delts', 'e', 62, 88, 14, 12], ['delts', 'e', 138, 88, 14, 12], ['chest', 'e', 84, 104, 17, 13], ['chest', 'e', 116, 104, 17, 13],
-    ['biceps', 'e', 54, 128, 8, 19], ['biceps', 'e', 146, 128, 8, 19], ['forearms', 'e', 47, 176, 7, 22], ['forearms', 'e', 153, 176, 7, 22],
-    ['abs', 'r', 89, 122, 22, 58], ['obliques', 'e', 75, 154, 7, 20], ['obliques', 'e', 125, 154, 7, 20],
-    ['quads', 'e', 86, 252, 14, 40], ['quads', 'e', 114, 252, 14, 40], ['calves', 'e', 85, 330, 9, 26], ['calves', 'e', 115, 330, 9, 26]],
-  b: [['traps', 'e', 100, 86, 24, 12], ['delts', 'e', 62, 92, 13, 11], ['delts', 'e', 138, 92, 13, 11], ['lats', 'e', 82, 132, 14, 28], ['lats', 'e', 118, 132, 14, 28],
-    ['triceps', 'e', 54, 128, 8, 19], ['triceps', 'e', 146, 128, 8, 19], ['forearms', 'e', 47, 176, 7, 22], ['forearms', 'e', 153, 176, 7, 22],
-    ['lowerback', 'r', 90, 152, 20, 34], ['glutes', 'e', 88, 206, 14, 14], ['glutes', 'e', 112, 206, 14, 14],
-    ['hamstrings', 'e', 86, 262, 13, 34], ['hamstrings', 'e', 114, 262, 13, 34], ['calves', 'e', 85, 332, 10, 26], ['calves', 'e', 115, 332, 10, 26]]
+const MIRROR = 'translate(240 0) scale(-1 1)';
+
+// Силует тіла (ліва половина кінцівок; права — дзеркало)
+const BODY = {
+  head: 'M120 15 C106 15 97 27 97 43 C97 59 106 70 120 70 C134 70 143 59 143 43 C143 27 134 15 120 15 Z',
+  neck: 'M106 62 C109 72 108 82 101 91 L139 91 C132 82 131 72 134 62 C128 67 112 67 106 62 Z',
+  torso: 'M100 83 C91 84 82 88 73 94 C65 99 60 109 62 124 L69 167 C72 189 78 216 86 241 C90 254 101 262 120 264 C139 262 150 254 154 241 C162 216 168 189 171 167 L178 124 C180 109 175 99 167 94 C158 88 149 84 140 83 C134 88 128 91 120 91 C112 91 106 88 100 83 Z',
+  upperArm: 'M69 94 C59 96 53 104 51 117 C48 135 45 155 43 174 C42 184 46 192 53 193 C60 194 64 186 67 174 L81 128 C84 116 83 103 76 97 Z',
+  forearm: 'M44 185 C39 198 36 217 35 238 C34 252 34 269 37 282 C39 291 46 294 52 288 C57 283 57 272 57 260 L63 218 C65 202 64 190 57 185 C53 182 48 182 44 185 Z',
+  hand: 'M38 279 C32 282 29 291 30 301 C31 309 37 314 43 311 C50 309 54 300 52 291 C50 283 44 278 38 279 Z',
+  thigh: 'M101 247 C91 248 82 256 79 271 C75 290 78 314 81 337 C84 358 88 378 91 393 C94 405 102 409 110 403 C116 398 117 385 116 372 L119 283 C119 264 113 250 101 247 Z',
+  shin: 'M91 390 C85 400 83 415 84 433 L87 470 C88 482 94 489 102 488 C109 487 113 480 112 469 L111 432 C111 415 106 399 101 391 Z',
+  foot: 'M88 477 C82 483 78 492 78 499 C78 504 84 507 94 507 L111 507 C116 507 119 503 117 498 L110 484 C103 489 95 489 88 477 Z'
 };
 
+// М'язи: [ID з muscles.json, контур лівої сторони]. Усі парні — права сторона віддзеркалюється.
+const REGIONS = {
+  f: [
+    ['delts', 'M81 94 C70 89 58 95 55 107 C52 118 59 127 70 128 C78 128 85 120 90 109 L92 101 Z'],
+    ['chest', 'M118 116 C108 110 96 108 86 112 C78 115 75 123 78 133 C82 145 96 151 111 151 C116 150 118 143 118 135 Z'],
+    ['biceps', 'M57 128 C50 132 47 145 46 160 C45 174 48 182 55 183 C63 184 67 171 69 156 C71 142 66 131 57 128 Z'],
+    ['forearms', 'M44 190 C39 204 38 222 37 241 C36 253 39 260 45 260 C52 260 55 252 56 240 L62 211 C65 198 62 190 55 187 C50 185 46 186 44 190 Z'],
+    ['obliques', 'M80 151 C75 161 76 179 81 195 C85 204 93 209 101 208 L105 184 L98 157 C92 153 86 151 80 151 Z'],
+    ['abs', 'M108 153 C101 151 96 156 96 164 L96 177 C96 182 101 185 108 184 Z'],
+    ['abs', 'M108 188 C101 186 96 190 96 198 L97 211 C98 216 102 218 109 216 Z'],
+    ['abs', 'M109 220 C102 218 98 222 99 230 C100 237 105 241 112 239 L112 222 Z'],
+    ['quads', 'M104 252 C94 250 85 258 82 273 C79 292 82 314 85 333 C87 346 94 355 102 353 C110 351 113 337 114 320 L116 271 C116 260 111 253 104 252 Z'],
+    ['calves', 'M91 366 C84 373 82 389 84 407 L87 434 C89 445 95 451 102 447 C108 443 108 432 106 419 L103 388 C102 375 98 366 91 366 Z']
+  ],
+  b: [
+    ['traps', 'M120 94 C109 93 98 97 91 105 L80 121 C91 132 105 137 120 139 Z'],
+    ['delts', 'M81 96 C70 91 58 97 55 109 C53 120 60 128 71 128 C79 127 85 119 90 108 L91 101 Z'],
+    ['lats', 'M94 132 C84 136 80 148 82 166 L87 202 C90 219 101 229 111 220 L117 195 L117 146 C109 137 102 132 94 132 Z'],
+    ['triceps', 'M57 128 C50 132 47 146 46 162 C45 176 49 185 56 185 C63 184 67 170 69 155 C70 141 66 131 57 128 Z'],
+    ['forearms', 'M44 190 C39 204 38 222 37 241 C36 253 39 260 45 260 C52 260 55 252 56 240 L62 211 C65 198 62 190 55 187 C50 185 46 186 44 190 Z'],
+    ['lowerback', 'M109 184 C103 184 99 190 99 199 L100 231 C101 241 108 248 120 250 L120 184 Z'],
+    ['glutes', 'M120 251 C108 248 96 251 91 260 C86 270 91 283 102 290 C111 296 118 291 120 283 Z'],
+    ['hamstrings', 'M103 292 C93 293 86 301 85 316 C83 335 87 357 91 375 C94 388 102 395 109 389 C115 384 116 370 115 356 L117 317 C117 301 112 293 103 292 Z'],
+    ['calves', 'M93 388 C86 396 84 413 86 432 L89 464 C91 476 97 482 104 477 C110 473 111 462 108 448 L105 415 C104 400 100 390 93 388 Z']
+  ]
+};
+
+// Тонкі анатомічні лінії поверх (не натискаються)
+const LINES = {
+  f: ['M120 92 L120 247', 'M84 145 C93 151 105 154 118 153', 'M120 153 C133 154 145 151 156 145', 'M96 184 C103 188 111 188 118 185',
+    'M96 216 C103 219 111 219 118 216', 'M120 185 C127 188 135 188 144 184', 'M120 216 C127 219 135 219 144 216'],
+  b: ['M120 95 L120 247', 'M88 128 C98 137 109 142 120 142', 'M120 142 C131 142 142 137 152 128', 'M103 187 C109 191 114 193 120 193',
+    'M120 193 C126 193 131 191 137 187', 'M96 283 C103 291 112 294 120 293']
+};
+
+// Вигляд (кольори — CSS-змінні теми, тож працюють і світла тема, і «Неон»)
+const S = { body: 0.16, bodyStroke: 1.8, stroke: 1.65, idle: 0.84, primary: 1, secondary: 0.42 };
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+
+function region(id, d, transform, hl, clickable) {
+  const lvl = Number(hl?.[id] ?? 0), on = lvl === 1 || lvl === 2;
+  const op = on ? (lvl === 2 ? S.secondary : S.primary) : S.idle, label = esc(muN(id) || id);
+  const act = clickable ? ` data-act="mu" data-m="${esc(id)}" class="hit mr${on ? ' on' : ''}" tabindex="0" role="button" aria-label="${label}"` : ` class="mr${on ? ' on' : ''}"`;
+  return `<path d="${d}"${transform ? ` transform="${transform}"` : ''} fill="${on ? 'var(--acc)' : 'var(--fm)'}" fill-opacity="${op}" stroke="var(--bg)" stroke-width="${S.stroke}" stroke-linejoin="round"${act}><title>${label}</title></path>`;
+}
+
+function silhouette() {
+  const p = (d, m) => `<path d="${d}"${m ? ` transform="${MIRROR}"` : ''}/>`;
+  const limbs = ['upperArm', 'forearm', 'hand', 'thigh', 'shin', 'foot'].map(k => p(BODY[k]) + p(BODY[k], true)).join('');
+  return `<g fill="var(--fb)" fill-opacity="${S.body}" stroke="var(--fb)" stroke-width="${S.bodyStroke}" stroke-linejoin="round">${p(BODY.head)}${p(BODY.neck)}${p(BODY.torso)}${limbs}</g>`;
+}
+
 export function fig(side, hl = {}, clickable = false) {
-  const L = (pts, w) => `<polyline points="${pts}" fill="none" stroke="var(--fb)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const base = `<circle cx="100" cy="33" r="19" fill="var(--fb)"/><rect x="91" y="48" width="18" height="24" fill="var(--fb)"/><rect x="64" y="70" width="72" height="135" rx="26" fill="var(--fb)"/>`
-    + L('66,86 53,150 46,206', 20) + L('134,86 147,150 154,206', 20) + L('88,196 85,296 85,372', 26) + L('112,196 115,296 115,372', 26);
-  const mus = SH[side].map(([k, tp, x, y, a, b]) => {
-    const v = hl[k], fill = v ? 'var(--acc)' : 'var(--fm)', op = v === 2 ? ' fill-opacity=".42"' : '';
-    const at = `fill="${fill}"${op} stroke="var(--bg)" stroke-width="1.5"${clickable ? ` data-act="mu" data-m="${k}" class="hit"` : ''}`;
-    const title = `<title>${muN(k)}</title>`;
-    return tp === 'e' ? `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${at}>${title}</ellipse>` : `<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="7" ${at}>${title}</rect>`;
-  }).join('');
-  return `<svg class="fig" viewBox="0 0 200 390" role="img">${base}${mus}</svg>`;
+  const sd = side === 'b' || side === 'back' ? 'b' : 'f';
+  const muscles = REGIONS[sd].map(([id, d]) => region(id, d, '', hl, clickable) + region(id, d, MIRROR, hl, clickable)).join('');
+  const lines = LINES[sd].map(d => `<path d="${d}"/>`).join('');
+  return `<svg class="fig" viewBox="0 0 240 520" role="${clickable ? 'group' : 'img'}" aria-label="${sd === 'f' ? 'front' : 'back'}">`
+    + silhouette() + `<g>${muscles}</g>`
+    + `<g fill="none" stroke="var(--fb)" stroke-opacity=".5" stroke-width="1.15" stroke-linecap="round" pointer-events="none">${lines}</g></svg>`;
 }

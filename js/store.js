@@ -9,7 +9,7 @@ import { demoWorkouts, demoBody } from './sample.js';
 import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
 import { mmss } from './util.js';
 
-export const APP_VERSION = '0.6.1';   // міняй разом з VERSION у sw.js
+export const APP_VERSION = '0.6.2';   // міняй разом з VERSION у sw.js
 
 // Довідники: вправи (каталог + свої), м'язи, каталог тегів, обладнання
 export const DB = { ex: [], mu: {}, cat: {}, eqCats: [], eq: [], att: [] };
