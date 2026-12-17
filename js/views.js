@@ -4,7 +4,7 @@
 import { esc, today, addDays, wd, same, fmtD, dkey, mmss, hms, now, daysIn } from './util.js';
 import { t, tx, lang, LANGS, fmtLong, monthLabel, fmtN } from './i18n.js';
 import {
-  S, DB, ACCENTS, APP_VERSION, EXM, exN, itemName, muN, catN, hlOf, unit, fmtW, fmtVol, fmtVolBig, TPL, templates, weekPlan,
+  S, DB, ACCENTS, NEON, APP_VERSION, EXM, exN, itemName, muN, catN, hlOf, unit, fmtW, fmtVol, fmtVolBig, TPL, templates, weekPlan,
   planFor, histOn, mark, lastOf, lastSetsOf, bestOf, doneSets, volOf, needBackup, hasData, counts, kcalOf, metOf, kcalPerMin, kgOf,
   eqItem, eqN, eqCatN, exAccessories, exUsing, attachmentsFor, equipmentFor,
   tplEx, activeGym, gymHas, exMissing, alternatives
@@ -314,8 +314,9 @@ export const V = {
     const c = counts(), secure = window.isSecureContext;
     return `<h1>${t('tab_more')}</h1>
     <div class="card"><h2>${t('appearance')}</h2>
-      <div class="fl" style="margin-top:12px">${t('theme')}${chips('theme', 'theme', [['dark', t('th_dark')], ['light', t('th_light')], ['auto', t('th_auto')]])}</div>
-      <div class="fl">${t('accent')}<div class="sws">${Object.entries(ACCENTS).map(([k, col]) => `<button class="swt" style="--c:${col}" data-act="accent" data-v="${k}" aria-pressed="${S.set.accent === k}" aria-label="${t('col_' + k)}" title="${t('col_' + k)}"></button>`).join('')}</div></div>
+      <div class="fl" style="margin-top:12px">${t('theme')}${chips('theme', 'theme', [['dark', t('th_dark')], ['light', t('th_light')], ['auto', t('th_auto')], ['neon', t('th_neon')]])}</div>
+      ${S.set.theme === 'neon' ? `<div class="fl">${t('neon_palette')}<div class="sws">${Object.entries(NEON).map(([k, [c1, c2]]) => `<button class="swt nsw" style="--c:${c1};--c2:${c2}" data-act="neonPal" data-v="${k}" aria-pressed="${S.set.neon === k}" aria-label="${t('neon_' + k)}" title="${t('neon_' + k)}"></button>`).join('')}</div><span class="note" style="margin:0">${t('neon_' + S.set.neon)}</span></div>` : ''}
+      <div class="fl" ${S.set.theme === 'neon' ? 'hidden' : ''}>${t('accent')}<div class="sws">${Object.entries(ACCENTS).map(([k, col]) => `<button class="swt" style="--c:${col}" data-act="accent" data-v="${k}" aria-pressed="${S.set.accent === k}" aria-label="${t('col_' + k)}" title="${t('col_' + k)}"></button>`).join('')}</div></div>
       <div class="fl" style="margin-bottom:0">${t('language')}${chips('lang', 'lang', Object.entries(LANGS))}</div></div>
     <div class="card sec"><h2>${t('data')}</h2>
       <div class="srow"><span><b>${t('last_backup')}</b><br><span class="mut" style="font-size:14px">${S.meta.lastBackup ? fmtLong(S.meta.lastBackup) : t('never')}</span></span></div>

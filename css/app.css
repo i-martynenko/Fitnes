@@ -5,6 +5,7 @@
 :root{
   --acc:#ff5b37;            /* акцентний колір */
   --on:#140905;             /* текст поверх акценту */
+  --acc2:var(--acc);        /* другий колір (кільце таймера); у «Неоні» свій */
   --accd:color-mix(in srgb,var(--acc) 16%,transparent);
   --bg:#0e100f;             /* фон */
   --card:#181b1a;           /* картки */
@@ -135,7 +136,7 @@ i.pl{border:1.5px solid var(--mut)}
 .rw{position:relative;width:min(250px,72vw);aspect-ratio:1}
 .ring{width:100%;height:100%;transform:rotate(-90deg)}
 .rb{fill:none;stroke:var(--card2);stroke-width:13}
-.rf{fill:none;stroke:var(--acc);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.rf{fill:none;stroke:var(--acc2);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .set .rf{stroke:var(--ink)}
 .cc{position:absolute;inset:16%;display:grid;place-content:center;text-align:center;gap:4px}
 .cc small{color:var(--mut);font-weight:700;font-size:14px}
@@ -256,3 +257,55 @@ button.gchip::after{content:" ›";color:var(--acc)}
 .chk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc)}
 .chk[aria-pressed=true] i::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--on);border-bottom:2.5px solid var(--on);transform:rotate(-45deg) translate(1px,-1px)}
 .gymrow{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+
+/* ============================================================
+   ТЕМА «НЕОН». Вмикається в «Ще → Вигляд → Тема».
+   Палітра — атрибут data-neon на <html>: magenta / lime / cyan / synth.
+   --acc  — основний неон (кнопки, вибране), --acc2 — другий (кільце таймера),
+   --on   — текст на неоновій кнопці (темний відтінок того ж кольору).
+   Світіння лише статичне (box-shadow / text-shadow): анімоване гальмує телефон.
+   ============================================================ */
+:root[data-ui=neon]{color-scheme:dark;--radius:18px}
+:root[data-ui=neon][data-neon=magenta]{--acc:#ff2bd6;--acc2:#00f0ff;--on:#2a0021;--bg:#0a0614;--card:#140b24;--card2:#1e1233;--line:#2e2147;--ink:#f6eeff;--mut:#9b8ab8;--bar:#08040f;--fb:#24173a;--fm:#35264f}
+:root[data-ui=neon][data-neon=lime]{--acc:#b8ff1f;--acc2:#b8ff1f;--on:#1c2a00;--bg:#070a06;--card:#0f150c;--card2:#171f13;--line:#24301d;--ink:#f0f7e9;--mut:#8a9682;--bar:#050704;--fb:#1b2416;--fm:#2a3623}
+:root[data-ui=neon][data-neon=cyan]{--acc:#2ef2ff;--acc2:#3d7bff;--on:#002a2e;--bg:#050a14;--card:#0a1424;--card2:#111d33;--line:#1d2c47;--ink:#ebf4ff;--mut:#7f93ad;--bar:#03070e;--fb:#15223a;--fm:#22324f}
+:root[data-ui=neon][data-neon=synth]{--acc:#ff3c8e;--acc2:#ffb03b;--on:#33001a;--bg:#120824;--card:#1c0f35;--card2:#261644;--line:#38245c;--ink:#fff0f7;--mut:#a98fb8;--bar:#0c0518;--fb:#2a1a47;--fm:#3c2862}
+:root[data-ui=neon]{
+  --glow:0 0 10px color-mix(in srgb,var(--acc) 55%,transparent),0 0 26px color-mix(in srgb,var(--acc) 25%,transparent);
+  --glow-s:0 0 6px color-mix(in srgb,var(--acc) 60%,transparent);
+  --edge:1px solid color-mix(in srgb,var(--acc) 22%,transparent);
+}
+/* фон: пляма кольору зверху + ледь помітна сітка (статично, під прокруткою) */
+[data-ui=neon] #app{background:
+  radial-gradient(120% 50% at 50% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),
+  repeating-linear-gradient(0deg,color-mix(in srgb,var(--acc) 5%,transparent) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--acc) 5%,transparent) 0 1px,transparent 1px 34px),
+  var(--bg)}
+/* заголовки — легке сяйво; дрібний текст без нього, щоб не розмивався */
+[data-ui=neon] h1{text-shadow:0 0 18px color-mix(in srgb,var(--acc) 40%,transparent)}
+/* картки й поверхні — тонкий світний контур */
+[data-ui=neon] .card,[data-ui=neon] .st,[data-ui=neon] .exb,[data-ui=neon] .tc,[data-ui=neon] .tpi,[data-ui=neon] .bmap,[data-ui=neon] .figs,[data-ui=neon] .mg,[data-ui=neon] .pcard,[data-ui=neon] .empty{border:var(--edge)}
+[data-ui=neon] .hero{border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 18%,transparent)}
+[data-ui=neon] .dy{border:var(--edge)}
+/* головні кнопки, вибране — повне світіння */
+[data-ui=neon] .btn.p,[data-ui=neon] .chip.on,[data-ui=neon] .dy.sel,[data-ui=neon] .cd.sel b,[data-ui=neon] .mini:not(.upd),[data-ui=neon] .swt[aria-pressed=true]{box-shadow:var(--glow)}
+[data-ui=neon] .chip{border-color:color-mix(in srgb,var(--acc) 28%,transparent)}
+[data-ui=neon] .seg button.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+[data-ui=neon] .lnk,[data-ui=neon] .bk{text-shadow:var(--glow-s)}
+/* таймер: статичний ореол навколо кільця другим кольором */
+[data-ui=neon] .rw{border-radius:50%;box-shadow:0 0 34px color-mix(in srgb,var(--acc2) 22%,transparent),inset 0 0 26px color-mix(in srgb,var(--acc2) 14%,transparent)}
+[data-ui=neon] .cc b{text-shadow:0 0 16px color-mix(in srgb,var(--acc2) 45%,transparent)}
+[data-ui=neon] .set .rf{stroke:var(--ink)}
+/* відмітки виконання, точки тренувань, перемикачі */
+[data-ui=neon] .dn .ck,[data-ui=neon] .chk[aria-pressed=true] i,[data-ui=neon] .tg[aria-pressed=true]{box-shadow:var(--glow-s)}
+[data-ui=neon] i.dn,[data-ui=neon] .ingym{box-shadow:0 0 6px var(--acc)}
+/* поля вводу — фокус світиться */
+[data-ui=neon] .f:focus,[data-ui=neon] .si:focus{border-color:var(--acc);box-shadow:var(--glow-s);outline:none}
+/* нижня панель */
+[data-ui=neon] #tabs{border-top:1px solid color-mix(in srgb,var(--acc) 25%,transparent)}
+[data-ui=neon] #tabs button.on{text-shadow:var(--glow-s)}
+[data-ui=neon] #tabs button.on svg{filter:drop-shadow(0 0 5px var(--acc))}
+/* карта м'язів: задіяні м'язи світяться (SVG-фільтр статичний) */
+[data-ui=neon] .fig ellipse[fill="var(--acc)"],[data-ui=neon] .fig rect[fill="var(--acc)"]{filter:drop-shadow(0 0 4px var(--acc))}
+/* вибір палітри: кружок з двох кольорів */
+.swt.nsw{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%)}

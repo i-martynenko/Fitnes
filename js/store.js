@@ -9,7 +9,7 @@ import { demoWorkouts, demoBody } from './sample.js';
 import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
 import { mmss } from './util.js';
 
-export const APP_VERSION = '0.6.0';   // міняй разом з VERSION у sw.js
+export const APP_VERSION = '0.6.1';   // міняй разом з VERSION у sw.js
 
 // Довідники: вправи (каталог + свої), м'язи, каталог тегів, обладнання
 export const DB = { ex: [], mu: {}, cat: {}, eqCats: [], eq: [], att: [] };
@@ -17,6 +17,8 @@ let EQMAP = new Map();   // id → запис обладнання або акс
 let BASE_EX = [];
 
 export const ACCENTS = { coral: '#ff5b37', blue: '#3d8bff', violet: '#9b6bff', teal: '#14b8a6', yellow: '#f5b82e', pink: '#ff4f8b' };
+// Палітри теми «Неон»: [основний колір, другий колір]. Самі кольори фону й тексту — у css/app.css (data-neon).
+export const NEON = { magenta: ['#ff2bd6', '#00f0ff'], lime: ['#b8ff1f', '#b8ff1f'], cyan: ['#2ef2ff', '#3d7bff'], synth: ['#ff3c8e', '#ffb03b'] };
 
 export const S = {
   tab: 'home', view: null, back: null,
@@ -39,7 +41,7 @@ export const S = {
   meta: { lastBackup: null, device: null },
   profile: null, // {sex: 'm'|'f', height: см, birth_year}
   bm: 'w',       // який параметр тіла показує графік
-  set: { theme: 'dark', accent: 'coral', lang: 'uk', rest: 90, unit: 'kg', sound: true, backup: true }
+  set: { theme: 'dark', accent: 'coral', neon: 'magenta', lang: 'uk', rest: 90, unit: 'kg', sound: true, backup: true }
 };
 
 // ---------- Налаштування (localStorage) ----------

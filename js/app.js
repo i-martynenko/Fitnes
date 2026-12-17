@@ -2,7 +2,7 @@
 import { $, $$, esc, now, today, addDays, addMonths, monthStart, dkey, fmtD, mmss, hms, num } from './util.js';
 import { t, tx, lang, loadLang } from './i18n.js';
 import {
-  S, DB, ACCENTS, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets, tplEx, draftFromWorkout,
+  S, DB, ACCENTS, NEON, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets, tplEx, draftFromWorkout,
   saveActive, saveWorkout, discardWorkout, setDayPlan, addCustomExercise, addBody, toU, fromU,
   tplItem, saveTemplate, deleteTemplate, setWeekDay, gymFromPreset, saveGym, deleteGym, setActiveGym, toggleGymItem,
   exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll, saveProfile
@@ -31,10 +31,14 @@ function sheet(h) { $('#panel').innerHTML = h; $('#sheet').hidden = false; }
 function close() { $('#sheet').hidden = true; }
 let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2600); }
 
+// Тема і акцент. У темі «Неон» кольори задає CSS за атрибутом data-neon (палітра), а не --acc.
 function applyLook() {
   const r = document.documentElement;
   r.dataset.ui = S.set.theme;
-  r.style.setProperty('--acc', ACCENTS[S.set.accent] || ACCENTS.coral);
+  if (S.set.theme === 'neon') { r.style.removeProperty('--acc'); r.dataset.neon = NEON[S.set.neon] ? S.set.neon : 'magenta'; }
+  else { delete r.dataset.neon; r.style.setProperty('--acc', ACCENTS[S.set.accent] || ACCENTS.coral); }
+  const bg = getComputedStyle(r).getPropertyValue('--bg').trim(), m = document.querySelector('meta[name=theme-color]');
+  if (m && bg) m.content = bg;
 }
 
 // Графік вибраного параметра тіла. Вісь X — за датами (нерівні проміжки між вимірами видно чесно)
@@ -276,6 +280,7 @@ const A = {
   // налаштування (localStorage)
   theme(b) { S.set.theme = b.dataset.v; saveSettings(); applyLook(); render(); },
   accent(b) { S.set.accent = b.dataset.v; saveSettings(); applyLook(); render(); },
+  neonPal(b) { S.set.neon = b.dataset.v; saveSettings(); applyLook(); render(); },
   async lang(b) { try { await loadLang(b.dataset.v); S.set.lang = b.dataset.v; saveSettings(); render(); } catch (_) { toast('lang/' + b.dataset.v + '.json ?'); } },
   rest(b) { S.set.rest = +b.dataset.v; saveSettings(); render(); },
   unit(b) { S.set.unit = b.dataset.v; saveSettings(); render(); },

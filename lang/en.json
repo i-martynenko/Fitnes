@@ -421,5 +421,11 @@
  "tpl_duplicated": "Copy created",
  "tpl_deleted": "Template deleted",
  "tpl_del_q": "Delete template?",
- "tpl_del_text": "Workout history stays. Weekdays using this template become rest days."
+ "tpl_del_text": "Workout history stays. Weekdays using this template become rest days.",
+ "th_neon": "Neon",
+ "neon_palette": "Neon palette",
+ "neon_magenta": "Cyberpunk — magenta and cyan",
+ "neon_lime": "Toxic lime",
+ "neon_cyan": "Electric — cyan and blue",
+ "neon_synth": "Synthwave — pink and orange"
 }

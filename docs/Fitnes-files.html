@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitnes — файли проєкту</title>
+<style>
+:root{--bg:#0e100f;--card:#181b1a;--card2:#222624;--line:#2c312f;--ink:#f2f4f3;--mut:#8d9591;--acc:#ff5b37;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 28px}
+h2{font-size:22px;margin:36px 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 code{color:var(--acc);font-size:18px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.f{background:var(--card);border-radius:14px;padding:14px 16px}
+.f b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:15px;color:var(--ink);margin-bottom:4px;overflow-wrap:anywhere}
+.f p{margin:0;color:#c9cfcc;font-size:14.5px}
+.f.key{outline:1.5px solid var(--acc)}
+.tag{font-size:12px;font-weight:700;color:#140905;background:var(--acc);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;font-family:inherit}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:16px;margin:8px 0 0}
+.flow span{background:var(--card2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.flow span small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.flow i{color:var(--acc);font-style:normal;font-weight:800}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Fitnes — файли проєкту</h1>
+<p class="sub">Версія 0.6.0 · короткий опис кожного файлу. Обведені — ті, які ти найчастіше редагуватимеш.</p>
+
+<div class="flow">
+  <span>views.js / views-plan.js<small>що бачиш на екрані</small></span><i>→</i>
+  <span>app.js<small>натискання кнопок</small></span><i>→</i>
+  <span>store.js<small>логіка й кеш даних</small></span><i>→</i>
+  <span>db.js<small>IndexedDB на телефоні</small></span>
+</div>
+<p class="note">Довідники (вправи, м'язи, обладнання) — у <code>data/*.json</code>, тексти інтерфейсу — у <code>lang/*.json</code>.</p>
+
+<h2>Корінь проєкту</h2>
+<div class="grid">
+  <div class="f"><b>index.html</b><p>Каркас сторінки: підключає стилі, шрифт, іконки, manifest і запускає js/app.js. Сам вміст екранів малює JavaScript.</p></div>
+  <div class="f"><b>manifest.webmanifest</b><p>Опис PWA для телефона: назва під іконкою, кольори, іконки, відкриття без панелей браузера.</p></div>
+  <div class="f key"><b>sw.js<span class="tag">реліз</span></b><p>Service worker: кешує файли, щоб програма працювала офлайн, і показує «Доступна нова версія». При кожному релізі підвищуй тут VERSION.</p></div>
+  <div class="f"><b>README.md</b><p>Повна документація: запуск, публікація, формат даних, міграції, оцінки, каталог обладнання, шаблони й зали.</p></div>
+  <div class="f"><b>help.txt</b><p>Твої особисті нотатки (програма його не використовує).</p></div>
+  <div class="f"><b>.nojekyll</b><p>Порожній файл: каже GitHub Pages віддавати файли як є, без обробки Jekyll.</p></div>
+  <div class="f"><b>.gitignore</b><p>Що не потрапляє в git — зараз лише скріншоти тестів (tests/out/).</p></div>
+</div>
+
+<h2><code>js/</code> програма</h2>
+<p class="lead">ES-модулі без збірки й бібліотек.</p>
+<div class="grid">
+  <div class="f key"><b>app.js</b><p>Запуск програми, малювання екранів і всі дії кнопок (об'єкт A: data-act="назва" → функція). Тут же таймер, свайпи, експорт/імпорт і service worker.</p></div>
+  <div class="f key"><b>views.js</b><p>Розмітка основних екранів: головна, календар, тренування, підсумок, вправи, обладнання, тіло, «Ще» та шторки. Шукай екран за назвою функції.</p></div>
+  <div class="f key"><b>views-plan.js</b><p>Екрани планування: редактор шаблону, список залів і чекліст обладнання залу.</p></div>
+  <div class="f key"><b>store.js</b><p>Стан програми і вся логіка даних: шаблони, план, зали й доступність вправ, тоннаж, калорії, кг/lb, бекап, перевірка JSON. Містить APP_VERSION.</p></div>
+  <div class="f"><b>db.js</b><p>Тонка обгортка над IndexedDB: сховища, запис/м'яке видалення, міграції схеми й даних, експорт та імпорт зі злиттям.</p></div>
+  <div class="f"><b>util.js</b><p>Дрібні помічники: дати, формат часу, екранування тексту і генератор id newId() (UUID v7).</p></div>
+  <div class="f"><b>i18n.js</b><p>Переклад: t('ключ') бере текст з lang/*.json, tx() вибирає мову з об'єкта {uk, en}.</p></div>
+  <div class="f"><b>body.js</b><p>Параметри тіла для графіка і оцінка відсотка жиру (US Navy / RFM).</p></div>
+  <div class="f"><b>cardio.js</b><p>Кардіо: поля відрізка (відстань, час, нахил, калорії), темп, швидкість і калорії за ACSM або MET.</p></div>
+  <div class="f"><b>figure.js</b><p>Схематична SVG-карта м'язів спереду й ззаду з підсвіткою; місце для майбутньої 3D-моделі.</p></div>
+  <div class="f key"><b>defaults.js</b><p>Що створюється при першому запуску: стандартні шаблони, тижневий план і пресети нових залів.</p></div>
+  <div class="f"><b>sample.js</b><p>Генератор демо-даних (~6 тижнів тренувань і вимірів) для кнопки «Завантажити демо-дані».</p></div>
+</div>
+
+<h2><code>data/</code> довідники</h2>
+<p class="lead">Редагуються вручну; при запуску програма перевіряє їх і пише проблеми в консоль (F12).</p>
+<div class="grid">
+  <div class="f key"><b>exercises.json</b><p>База вправ: назви uk/en, м'язи, обладнання й аксесуари, тип, MET, техніка, помилки, медіа.</p></div>
+  <div class="f"><b>muscles.json</b><p>М'язи: назви, опис функції і з якого боку їх видно на схемі.</p></div>
+  <div class="f"><b>catalog.json</b><p>Словники тегів вправ: групи, тип (базова/ізолююча), тип руху, рівень, що записувати в підході.</p></div>
+  <div class="f"><b>equipment_categories.json</b><p>Шість категорій обладнання з назвами, описами й порядком показу.</p></div>
+  <div class="f key"><b>equipment.json</b><p>Обладнання: стабільні ID, назви uk/en, категорія, опис, фото (image) і варіанти.</p></div>
+  <div class="f key"><b>attachments.json</b><p>Аксесуари й насадки: ті самі поля плюс сумісність (з якими категоріями чи обладнанням) і позначка optional.</p></div>
+</div>
+
+<h2><code>lang/</code> тексти</h2>
+<div class="grid">
+  <div class="f key"><b>uk.json</b><p>Усі тексти інтерфейсу українською: ключ → рядок.</p></div>
+  <div class="f key"><b>en.json</b><p>Ті самі ключі англійською; новий текст завжди додавай в обидва файли.</p></div>
+</div>
+
+<h2><code>css/</code> · <code>fonts/</code> · <code>icons/</code> · <code>media/</code></h2>
+<div class="grid">
+  <div class="f key"><b>css/app.css</b><p>Увесь вигляд програми; кольори темної і світлої тем — змінні на самому початку файлу.</p></div>
+  <div class="f"><b>fonts/fonts.css</b><p>Підключає шрифт Manrope з локальних файлів, щоб він працював офлайн.</p></div>
+  <div class="f"><b>fonts/manrope-*.woff2</b><p>Три файли шрифту: кирилиця, латиниця і розширена латиниця.</p></div>
+  <div class="f"><b>fonts/OFL-Manrope.txt</b><p>Ліцензія шрифту (SIL OFL), яку треба зберігати разом із ним.</p></div>
+  <div class="f"><b>icons/icon.svg</b><p>Вихідник іконки програми (гантель); з нього зроблено всі PNG.</p></div>
+  <div class="f"><b>icons/*.png</b><p>Іконки 192 і 512 px для manifest, maskable-версія для Android і apple-touch-icon 180 px для iPhone.</p></div>
+  <div class="f"><b>media/.gitkeep</b><p>Порожній файл, щоб git зберігав папку media/ — сюди класти GIF вправ і фото обладнання.</p></div>
+</div>
+
+<h2><code>tests/</code> перевірки</h2>
+<p class="lead">Браузерні сценарії на Playwright; запуск — tests/README.md.</p>
+<div class="grid">
+  <div class="f"><b>README.md</b><p>Як встановити Playwright і запустити тести, що перевіряє кожен файл.</p></div>
+  <div class="f key"><b>run_all.py</b><p>Запускає всі тести по черзі й наприкінці пише «УСЕ ДОБРЕ» або список помилок.</p></div>
+  <div class="f"><b>test_core_backup.py</b><p>Порожній старт, демо, відновлення тренування після перезавантаження, кг/lb, експорт → скидання → імпорт.</p></div>
+  <div class="f"><b>test_migration_profile.py</b><p>Оновлення старої бази версії 1 до поточної схеми, профіль і калорії, профіль у бекапі.</p></div>
+  <div class="f"><b>test_cardio_form.py</b><p>Кардіо (темп, калорії ACSM), вага тіла в підтягуваннях і форма нової вправи.</p></div>
+  <div class="f"><b>test_equipment_compat.py</b><p>Свої вправи зі старими ID обладнання, пошук каталогу uk/en, сумісні аксесуари, англійська мова.</p></div>
+  <div class="f"><b>test_templates_gyms.py</b><p>Міграція шаблонів, редактор, тижневий план, «зберегти як шаблон», зали, доступність вправ і заміни.</p></div>
+</div>
+</main>
+</body>
+</html>
