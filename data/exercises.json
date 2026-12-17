@@ -93,18 +93,38 @@
       "rest": 120
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Встанови лаву на помірний нахил і притисни стопи до підлоги",
+        "Опускай гантелі до рівня верхньої частини грудей, зберігаючи контроль плечей",
+        "Вижимай гантелі вгору без зіткнення між ними та без надмірного прогину в попереку"
+      ],
+      "en": [
+        "Set the bench to a moderate incline and plant your feet on the floor",
+        "Lower the dumbbells toward the upper chest while keeping the shoulders controlled",
+        "Press upward without crashing the dumbbells together or excessively arching the lower back"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Встановлювати надто крутий кут і перетворювати рух на жим плечима",
+        "Опускати лікті значно нижче комфортної амплітуди",
+        "Відбивати гантелі одна від одної"
+      ],
+      "en": [
+        "Using an excessively steep angle and turning the movement into a shoulder press",
+        "Lowering the elbows far beyond a comfortable range",
+        "Bouncing the dumbbells against each other"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
-    "tags": []
+    "tags": [
+      "похилі груди",
+      "жим",
+      "гантелі"
+    ]
   },
   {
     "id": "db_fly",
@@ -137,12 +157,28 @@
       "rest": 90
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Ляж на лаву, тримай гантелі над грудьми та злегка зігни лікті",
+        "Розводь руки дугою в сторони до комфортного розтягнення грудних м’язів, зберігаючи кут у ліктях",
+        "Зведи гантелі назад за рахунок грудних м’язів без удару між ними"
+      ],
+      "en": [
+        "Lie on the bench with dumbbells above the chest and a slight bend in the elbows",
+        "Lower the arms in an arc until a comfortable chest stretch is felt, keeping the elbow angle nearly fixed",
+        "Bring the dumbbells back together by contracting the chest without banging them"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Надмірно опускати гантелі та перевантажувати плечі",
+        "Перетворювати розведення на жим, постійно згинаючи лікті",
+        "Використовувати інерцію або надмірну вагу"
+      ],
+      "en": [
+        "Lowering the dumbbells too far and stressing the shoulders",
+        "Turning the fly into a press by repeatedly bending the elbows",
+        "Using momentum or excessive weight"
+      ]
     },
     "media": {
       "gif": null,
@@ -153,8 +189,8 @@
   {
     "id": "pull_up",
     "name": {
-      "uk": "Підтягування",
-      "en": "Pull-up"
+      "uk": "Підтягування середнім хватом",
+      "en": "Shoulder-width pull-up"
     },
     "group": "back",
     "primary": [
@@ -182,24 +218,26 @@
     },
     "technique": {
       "uk": [
-        "Хват трохи ширше плечей, повний вис",
-        "Тягнись грудьми до перекладини, зводячи лопатки",
-        "Опускайся повільно до повного випрямлення рук"
+        "Візьмися за турнік приблизно на ширині плечей і почни з контрольованого вису",
+        "Підтягуй корпус угору, спрямовуючи лікті вниз і злегка назад",
+        "Опускайся під контролем до майже повного розгинання рук"
       ],
       "en": [
-        "Grip slightly wider than shoulders, start from a dead hang",
-        "Pull the chest to the bar, squeezing the shoulder blades",
-        "Lower slowly until the arms are straight"
+        "Grip the bar about shoulder-width apart and begin from a controlled hang",
+        "Pull your body upward by driving the elbows down and slightly back",
+        "Lower under control until the arms are almost fully extended"
       ]
     },
     "mistakes": {
       "uk": [
-        "Розгойдуватися",
-        "Не опускатися до кінця"
+        "Розгойдувати корпус і використовувати інерцію",
+        "Витягувати підборіддя замість підтягування грудної клітки",
+        "Неконтрольовано падати в нижню позицію"
       ],
       "en": [
-        "Swinging",
-        "Cutting the range short"
+        "Swinging the body and using momentum",
+        "Cranking the chin forward instead of pulling the torso up",
+        "Dropping uncontrolled into the bottom position"
       ]
     },
     "media": {
@@ -207,14 +245,15 @@
       "video": null
     },
     "tags": [
-      "база"
+      "база",
+      "середній хват"
     ]
   },
   {
     "id": "bb_row",
     "name": {
-      "uk": "Тяга штанги в нахилі",
-      "en": "Barbell row"
+      "uk": "Тяга штанги до поясу в нахилі",
+      "en": "Bent-over barbell row"
     },
     "group": "back",
     "primary": [
@@ -241,12 +280,28 @@
       "rest": 120
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Нахились у кульшових суглобах, зберігаючи нейтральне положення хребта та стабільний корпус",
+        "Тягни штангу до нижньої частини живота/поясу, ведучи лікті назад",
+        "Опускай штангу контрольовано, не втрачаючи положення спини"
+      ],
+      "en": [
+        "Hinge at the hips while keeping a neutral spine and a braced torso",
+        "Pull the bar toward the lower abdomen/waist, driving the elbows back",
+        "Lower the bar under control without losing spinal position"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Округлювати поперек або різко розгинати корпус",
+        "Смикати штангу інерцією",
+        "Перетворювати рух на шраг плечима"
+      ],
+      "en": [
+        "Rounding the lower back or jerking the torso upright",
+        "Using momentum to yank the bar",
+        "Turning the row into a shoulder shrug"
+      ]
     },
     "media": {
       "gif": null,
@@ -379,8 +434,8 @@
   {
     "id": "db_lunge",
     "name": {
-      "uk": "Випади з гантелями",
-      "en": "Dumbbell lunge"
+      "uk": "Випади вперед із гантелями",
+      "en": "Dumbbell forward lunge"
     },
     "group": "legs",
     "primary": [
@@ -406,12 +461,28 @@
       "rest": 90
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Стань рівно, тримаючи гантелі з боків; зроби контрольований крок уперед",
+        "Опускай таз вертикально, зберігаючи опору всією стопою передньої ноги",
+        "Відштовхнись передньою ногою та повернись у вихідне положення; чергуй ноги"
+      ],
+      "en": [
+        "Stand tall with dumbbells at your sides and take a controlled step forward",
+        "Lower the hips vertically while keeping the front foot firmly planted",
+        "Push through the front foot to return to the start; alternate legs"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Робити надто короткий крок і втрачати баланс",
+        "Дозволяти коліну неконтрольовано завалюватися всередину",
+        "Відштовхуватися переважно задньою ногою"
+      ],
+      "en": [
+        "Taking an excessively short step and losing balance",
+        "Allowing the knee to collapse inward",
+        "Pushing mostly off the rear leg"
+      ]
     },
     "media": {
       "gif": null,
@@ -422,8 +493,8 @@
   {
     "id": "calf_raise",
     "name": {
-      "uk": "Підйоми на носки",
-      "en": "Calf raise"
+      "uk": "Підйом на носки в тренажері",
+      "en": "Machine calf raise"
     },
     "group": "legs",
     "primary": [
@@ -446,24 +517,43 @@
       "rest": 60
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Розмісти передню частину стоп на платформі, п’яти залиш вільними",
+        "Опускай п’яти до комфортного розтягнення литок",
+        "Піднімайся на носки максимально високо без пружинення та затримайся на мить"
+      ],
+      "en": [
+        "Place the balls of the feet on the platform with the heels free",
+        "Lower the heels into a comfortable calf stretch",
+        "Rise onto the toes as high as possible without bouncing and pause briefly"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Виконувати короткі пружні повторення",
+        "Відбиватися в нижній точці",
+        "Піднімати надмірну вагу ціною амплітуди"
+      ],
+      "en": [
+        "Using short bouncing repetitions",
+        "Bouncing out of the bottom position",
+        "Loading too much weight at the expense of range of motion"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
-    "tags": []
+    "tags": [
+      "литки",
+      "тренажер"
+    ]
   },
   {
     "id": "ohp",
     "name": {
-      "uk": "Армійський жим",
-      "en": "Overhead press"
+      "uk": "Армійський жим штанги стоячи",
+      "en": "Standing barbell overhead press"
     },
     "group": "shoulders",
     "primary": [
@@ -489,19 +579,37 @@
       "rest": 150
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Постав стопи приблизно на ширині таза, напруж прес і сідниці",
+        "Починай зі штангою на верхній частині грудей; веди її близько до обличчя",
+        "Вижми штангу над головою, завершивши рух над серединою стопи"
+      ],
+      "en": [
+        "Stand with feet about hip-width apart and brace the abs and glutes",
+        "Start with the bar at the upper chest and guide it close to the face",
+        "Press overhead, finishing with the bar stacked over the mid-foot"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Надмірно прогинатися в попереку",
+        "Відводити штангу далеко вперед",
+        "Розгинати коліна й допомагати собі поштовхом ніг"
+      ],
+      "en": [
+        "Overarching the lower back",
+        "Letting the bar drift far forward",
+        "Bending the knees and turning the lift into a push press"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
     "tags": [
-      "база"
+      "база",
+      "вертикальний жим",
+      "штанга"
     ]
   },
   {
@@ -533,12 +641,28 @@
       "rest": 60
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Тримай гантелі біля стегон, лікті злегка зігнуті",
+        "Підіймай руки в сторони приблизно до рівня плечей, ведучи рух ліктями",
+        "Опускай гантелі повільно, зберігаючи напруження в дельтах"
+      ],
+      "en": [
+        "Hold the dumbbells by your thighs with a slight bend in the elbows",
+        "Raise the arms out to the sides to about shoulder height, leading with the elbows",
+        "Lower slowly while maintaining tension in the deltoids"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Розгойдувати корпус",
+        "Підіймати плечі до вух",
+        "Використовувати надмірну вагу та скорочувати амплітуду"
+      ],
+      "en": [
+        "Swinging the torso",
+        "Shrugging the shoulders toward the ears",
+        "Using excessive weight and shortening the range of motion"
+      ]
     },
     "media": {
       "gif": null,
@@ -575,12 +699,28 @@
       "rest": 90
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Стань рівно, візьми штангу хватом приблизно на ширині плечей",
+        "Згинай лікті, утримуючи плечі біля корпуса та не розгойдуючи тулуб",
+        "Опускай штангу повільно до майже повного розгинання рук"
+      ],
+      "en": [
+        "Stand upright and grip the bar about shoulder-width apart",
+        "Curl by flexing the elbows while keeping the upper arms near the torso and the body still",
+        "Lower the bar slowly to near-full elbow extension"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Розгойдувати корпус і допомагати стегнами",
+        "Виносити лікті далеко вперед",
+        "Згинати кисті або втрачати контроль у нижній точці"
+      ],
+      "en": [
+        "Swinging the torso and using the hips to assist",
+        "Allowing the elbows to travel far forward",
+        "Bending the wrists or losing control at the bottom"
+      ]
     },
     "media": {
       "gif": null,
@@ -619,18 +759,39 @@
       "rest": 120
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Займи упор на брусах, стабілізуй плечі та корпус",
+        "Згинай лікті й опускайся лише до контрольованої, комфортної глибини",
+        "Вижмися вгору без різкого блокування ліктів; нахил корпусу змінює акцент між грудьми й трицепсом"
+      ],
+      "en": [
+        "Support yourself on the bars and stabilize the shoulders and torso",
+        "Bend the elbows and descend only to a controlled, comfortable depth",
+        "Press up without snapping the elbows into lockout; torso angle shifts emphasis between chest and triceps"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Опускатися глибше, ніж дозволяє рухливість плеча",
+        "Провалюватися в плечах унизу",
+        "Розгойдувати ноги й корпус"
+      ],
+      "en": [
+        "Descending deeper than the shoulders comfortably allow",
+        "Collapsing into the shoulders at the bottom",
+        "Swinging the legs and torso"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
-    "tags": []
+    "tags": [
+      "бруси",
+      "груди",
+      "трицепс",
+      "власна вага"
+    ]
   },
   {
     "id": "skull_crusher",
@@ -661,12 +822,28 @@
       "rest": 90
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Ляж на лаву, утримуй EZ-гриф над плечима з майже вертикальними плечима",
+        "Згинай лікті та опускай гриф за лоб або трохи за голову в комфортній амплітуді",
+        "Розгинай лікті, зберігаючи верхню частину рук стабільною"
+      ],
+      "en": [
+        "Lie on the bench and hold the EZ bar above the shoulders with the upper arms nearly vertical",
+        "Bend the elbows and lower the bar toward the forehead or slightly behind the head within a comfortable range",
+        "Extend the elbows while keeping the upper arms stable"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Рухати плечима замість контрольованого розгинання ліктів",
+        "Опускати гриф у болісну амплітуду",
+        "Розводити лікті надмірно широко або різко блокувати їх"
+      ],
+      "en": [
+        "Moving the shoulders instead of controlling elbow extension",
+        "Lowering the bar into a painful range",
+        "Flaring the elbows excessively or snapping them into lockout"
+      ]
     },
     "media": {
       "gif": null,
@@ -715,8 +892,16 @@
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Провисати в попереку або надмірно підіймати таз",
+        "Затримувати дихання",
+        "Переносити вагу переважно на плечі без активного напруження корпуса"
+      ],
+      "en": [
+        "Allowing the lower back to sag or raising the hips excessively",
+        "Holding the breath",
+        "Shifting the load mostly onto the shoulders without bracing the trunk"
+      ]
     },
     "media": {
       "gif": null,
@@ -753,12 +938,28 @@
       "rest": 60
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Ляж на спину, зігни коліна й постав стопи на підлогу",
+        "На видиху підкрути грудну клітку до таза, відриваючи лопатки від підлоги",
+        "Повільно повернися вниз, не смикаючи головою та шиєю"
+      ],
+      "en": [
+        "Lie on your back with knees bent and feet flat on the floor",
+        "Exhale and curl the rib cage toward the pelvis, lifting the shoulder blades",
+        "Return slowly without pulling on the head or neck"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Тягнути голову руками",
+        "Піднімати весь корпус як у sit-up",
+        "Виконувати рух ривком"
+      ],
+      "en": [
+        "Pulling the head with the hands",
+        "Lifting the entire torso as in a sit-up",
+        "Using jerky repetitions"
+      ]
     },
     "media": {
       "gif": null,
@@ -769,8 +970,8 @@
   {
     "id": "treadmill",
     "name": {
-      "uk": "Бігова доріжка",
-      "en": "Treadmill"
+      "uk": "Біг на біговій доріжці",
+      "en": "Treadmill running"
     },
     "group": "cardio",
     "primary": [
@@ -805,19 +1006,27 @@
     },
     "technique": {
       "uk": [
-        "Почни з 5 хвилин ходьби для розминки",
-        "Нахил 1% імітує опір повітря на вулиці",
-        "Не тримайся за поручні — це занижує навантаження"
+        "Почни з ходьби та поступово підвищуй швидкість до комфортного бігового темпу",
+        "Тримай корпус вертикально, погляд уперед і природний короткий крок",
+        "Завершуй поступовим зниженням швидкості, не зіскакуючи з рухомого полотна"
       ],
       "en": [
-        "Warm up with 5 minutes of walking",
-        "A 1% incline mimics outdoor air resistance",
-        "Don't hold the handrails — it lowers the load"
+        "Begin with walking and gradually increase the speed to a comfortable running pace",
+        "Keep the torso upright, look ahead and use a natural, controlled stride",
+        "Cool down by gradually reducing the speed; do not jump off the moving belt"
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Триматися за поручні під час бігу",
+        "Ставити швидкість вище за здатність контролювати крок",
+        "Різко зупинятися без заминки"
+      ],
+      "en": [
+        "Holding the handrails while running",
+        "Setting a speed that prevents controlled movement",
+        "Stopping abruptly without a cool-down"
+      ]
     },
     "media": {
       "gif": null,
@@ -825,7 +1034,8 @@
     },
     "tags": [
       "кардіо",
-      "біг"
+      "біг",
+      "бігова доріжка"
     ]
   },
   {
@@ -865,12 +1075,28 @@
       "rest": 60
     },
     "technique": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Почни з кількох хвилин ходьби та легкого бігу для поступового входження в темп",
+        "Тримай корпус природно вертикально, плечі розслаблені, крок — комфортний і контрольований",
+        "Заверши кількома хвилинами повільного бігу або ходьби для заминки"
+      ],
+      "en": [
+        "Begin with several minutes of walking and easy jogging to build into the pace gradually",
+        "Keep the torso naturally upright, shoulders relaxed and stride comfortable and controlled",
+        "Finish with several minutes of easy jogging or walking to cool down"
+      ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Починати тренування одразу з високої інтенсивності",
+        "Різко збільшувати дистанцію або темп",
+        "Бігти з надмірно довгим кроком і неконтрольованою постановкою стопи"
+      ],
+      "en": [
+        "Starting immediately at high intensity",
+        "Increasing distance or pace too abruptly",
+        "Using an excessively long stride and uncontrolled foot placement"
+      ]
     },
     "media": {
       "gif": null,
@@ -919,17 +1145,27 @@
     },
     "technique": {
       "uk": [
-        "Послідовність: ноги → корпус → руки",
-        "Назад у зворотному порядку: руки → корпус → ноги"
+        "На початку руху руки прямі, корпус злегка нахилений уперед, коліна зігнуті",
+        "Відштовхнись ногами, потім відхили корпус назад і наприкінці підтягни рукоять до нижньої частини грудей",
+        "Повернись у зворотному порядку: руки вперед, корпус уперед, потім згинай коліна"
       ],
       "en": [
-        "Sequence: legs → body → arms",
-        "Return in reverse: arms → body → legs"
+        "At the catch, keep the arms straight, torso slightly forward and knees bent",
+        "Push with the legs, then swing the torso back and finally draw the handle toward the lower chest",
+        "Recover in reverse order: arms forward, torso forward, then bend the knees"
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Починати тягу руками до завершення поштовху ногами",
+        "Округлювати спину або надмірно відхиляти корпус назад",
+        "Поспішати на фазі повернення та збивати послідовність руху"
+      ],
+      "en": [
+        "Pulling with the arms before finishing the leg drive",
+        "Rounding the back or leaning too far backward",
+        "Rushing the recovery and losing the movement sequence"
+      ]
     },
     "media": {
       "gif": null,
@@ -980,8 +1216,16 @@
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Розводити лікті в сторони",
+        "Допомагати руху нахилом і вагою корпусу",
+        "Дозволяти плечам рухатися вперед-назад"
+      ],
+      "en": [
+        "Flaring the elbows outward",
+        "Using body lean and momentum to move the load",
+        "Allowing the shoulders to swing forward and backward"
+      ]
     },
     "media": {
       "gif": null,
@@ -992,8 +1236,8 @@
   {
     "id": "lat_pulldown",
     "name": {
-      "uk": "Тяга верхнього блока",
-      "en": "Lat pulldown"
+      "uk": "Тяга верхнього блока до грудей",
+      "en": "Lat pulldown to the chest"
     },
     "group": "back",
     "primary": [
@@ -1033,14 +1277,25 @@
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Тягнути гриф за голову",
+        "Надмірно відхиляти корпус назад",
+        "Починати рух лише згинанням рук без контролю лопаток"
+      ],
+      "en": [
+        "Pulling the bar behind the neck",
+        "Leaning excessively backward",
+        "Starting only by bending the elbows without controlling the shoulder blades"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
-    "tags": []
+    "tags": [
+      "вертикальна тяга",
+      "верхній блок"
+    ]
   },
   {
     "id": "seated_cable_row",
@@ -1087,13 +1342,2385 @@
       ]
     },
     "mistakes": {
-      "uk": [],
-      "en": []
+      "uk": [
+        "Розгойдувати тулуб для допомоги руху",
+        "Надмірно округлювати спину в кінцевій позиції",
+        "Піднімати плечі до вух під час тяги"
+      ],
+      "en": [
+        "Rocking the torso to generate momentum",
+        "Excessively rounding the back at the end of the pull",
+        "Shrugging the shoulders toward the ears"
+      ]
     },
     "media": {
       "gif": null,
       "video": null
     },
-    "tags": []
+    "tags": [
+      "горизонтальна тяга",
+      "нижній блок"
+    ]
+  },
+  {
+    "id": "pull_up_wide_grip",
+    "name": {
+      "uk": "Підтягування широким хватом",
+      "en": "Wide-grip pull-up"
+    },
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "traps",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "pull_v",
+    "level": "intermediate",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Візьмися за турнік ширше плечей, але без надмірно широкої постановки рук",
+        "Починай рух контрольовано, опускаючи лопатки та ведучи лікті вниз",
+        "Підтягуйся без розгойдування й повертайся у вис під контролем"
+      ],
+      "en": [
+        "Grip the bar wider than shoulder-width, but avoid an excessively wide position",
+        "Initiate the pull by controlling the shoulder blades and driving the elbows down",
+        "Pull without swinging and return to the hang under control"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Надмірно широкий хват, що провокує дискомфорт у плечах",
+        "Розгойдування або ривки корпусом",
+        "Неповна контрольована амплітуда"
+      ],
+      "en": [
+        "Using an excessively wide grip that causes shoulder discomfort",
+        "Swinging or jerking the torso",
+        "Failing to use a controlled range of motion"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "підтягування",
+      "широкий хват",
+      "вертикальна тяга"
+    ]
+  },
+  {
+    "id": "pull_up_close_grip",
+    "name": {
+      "uk": "Підтягування вузьким хватом",
+      "en": "Close-grip pull-up"
+    },
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms",
+      "traps"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "pull_v",
+    "level": "intermediate",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Розмісти кисті ближче одна до одної; тип хвату (прямий, зворотний або нейтральний) обери й зберігай протягом підходу",
+        "Підтягуй корпус без розгойдування, спрямовуючи лікті вниз",
+        "Опускайся повільно до контрольованого вису"
+      ],
+      "en": [
+        "Place the hands closer together; choose a grip orientation (overhand, underhand or neutral) and keep it consistent for the set",
+        "Pull without swinging, driving the elbows downward",
+        "Lower slowly into a controlled hang"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Змінювати тип хвату в межах одного підходу",
+        "Надмірно згинати зап’ястя",
+        "Використовувати інерцію ніг"
+      ],
+      "en": [
+        "Changing grip orientation during a set",
+        "Excessively bending the wrists",
+        "Using leg momentum"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "підтягування",
+      "вузький хват",
+      "вертикальна тяга"
+    ]
+  },
+  {
+    "id": "weighted_pull_up",
+    "name": {
+      "uk": "Підтягування з додатковою вагою",
+      "en": "Weighted pull-up"
+    },
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "forearms",
+      "traps"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "accessories": [
+      "dip_belt"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_v",
+    "level": "advanced",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 5,
+      "rest": 180
+    },
+    "technique": {
+      "uk": [
+        "Закріпи додаткову вагу поясом або іншим надійним способом і перевір, що обтяження не розгойдується",
+        "Виконуй підтягування з тією самою контрольованою технікою, що й без ваги",
+        "Опускайся без падіння в нижню позицію; у журналі фіксуй саме додаткове обтяження"
+      ],
+      "en": [
+        "Secure the added load with a belt or another reliable method and ensure it cannot swing excessively",
+        "Perform the pull-up with the same controlled technique used for bodyweight repetitions",
+        "Avoid dropping into the bottom position; log the added load only"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Додавати вагу ціною скорочення амплітуди",
+        "Розгойдувати обтяження",
+        "Провалюватися в плечах унизу"
+      ],
+      "en": [
+        "Adding load at the expense of range of motion",
+        "Allowing the load to swing",
+        "Collapsing into the shoulders at the bottom"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "підтягування",
+      "додаткова вага",
+      "силова база"
+    ]
+  },
+  {
+    "id": "machine_row",
+    "name": {
+      "uk": "Горизонтальна тяга в тренажері",
+      "en": "Machine horizontal row"
+    },
+    "group": "back",
+    "primary": [
+      "lats",
+      "traps"
+    ],
+    "secondary": [
+      "biceps",
+      "delts",
+      "forearms"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "pull_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння та упор так, щоб рукояті були доступні без округлення спини",
+        "Тягни рукояті до корпуса, спрямовуючи лікті назад і контрольовано зводячи лопатки",
+        "Поверни руки вперед без ривка та без втрати стабільного положення тулуба"
+      ],
+      "en": [
+        "Adjust the seat and chest support so you can reach the handles without rounding your back",
+        "Pull the handles toward the torso, driving the elbows back and controlling scapular retraction",
+        "Reach forward smoothly without jerking or losing torso stability"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Відривати груди від упора або розгойдувати корпус",
+        "Піднімати плечі до вух",
+        "Використовувати надмірну вагу"
+      ],
+      "en": [
+        "Lifting the chest off the pad or rocking the torso",
+        "Shrugging the shoulders toward the ears",
+        "Using excessive weight"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "спина",
+      "горизонтальна тяга",
+      "тренажер"
+    ]
+  },
+  {
+    "id": "one_arm_db_row",
+    "name": {
+      "uk": "Тяга гантелі однією рукою в нахилі",
+      "en": "Single-arm dumbbell row"
+    },
+    "group": "back",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "traps",
+      "biceps",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [
+      "bench"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Обіпрись однією рукою та коліном або долонею на лаву; спина нейтральна",
+        "Тягни гантель до таза, ведучи лікоть уздовж корпуса",
+        "Опускай гантель до контрольованого розтягнення, не повертаючи тулуб"
+      ],
+      "en": [
+        "Support yourself on the bench with one hand and knee or hand; keep a neutral spine",
+        "Row the dumbbell toward the hip, keeping the elbow close to the torso",
+        "Lower into a controlled stretch without rotating the trunk"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розвертати корпус за гантеллю",
+        "Піднімати плече до вуха",
+        "Смикати вагу за рахунок попереку"
+      ],
+      "en": [
+        "Rotating the torso to follow the dumbbell",
+        "Shrugging the shoulder toward the ear",
+        "Jerking the weight with the lower back"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "одностороння",
+      "тяга",
+      "гантеля"
+    ]
+  },
+  {
+    "id": "hyperextension",
+    "name": {
+      "uk": "Гіперекстензія",
+      "en": "Back extension (hyperextension)"
+    },
+    "group": "back",
+    "primary": [
+      "lowerback"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "back_extension"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "hinge",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Відрегулюй опору так, щоб верхній край подушки був нижче кульшових суглобів",
+        "Опускай тулуб у кульшових суглобах, зберігаючи нейтральне положення спини",
+        "Підніми корпус до прямої лінії з ногами, напружуючи сідниці; не перегинайся назад"
+      ],
+      "en": [
+        "Adjust the pad so its upper edge sits below the hip joints",
+        "Hinge at the hips while maintaining a neutral spine",
+        "Raise the torso until it forms a straight line with the legs, engaging the glutes; do not hyperextend"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Підіймати корпус вище нейтральної лінії",
+        "Робити рух переважно за рахунок попереку замість кульшових суглобів",
+        "Виконувати повторення ривком"
+      ],
+      "en": [
+        "Raising the torso beyond a neutral line",
+        "Moving mainly through the lower back instead of the hips",
+        "Using jerky repetitions"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задній ланцюг",
+      "поперек",
+      "сідниці"
+    ]
+  },
+  {
+    "id": "db_bench_press",
+    "name": {
+      "uk": "Жим гантелей лежачи",
+      "en": "Flat dumbbell bench press"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [
+      "bench"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Ляж на лаву, стабілізуй лопатки та постав стопи на підлогу",
+        "Опускай гантелі з обох боків грудей, зберігаючи передпліччя приблизно вертикальними",
+        "Вижми гантелі вгору контрольовано, не зводячи їх ударом"
+      ],
+      "en": [
+        "Lie on the bench, stabilize the shoulder blades and plant your feet",
+        "Lower the dumbbells beside the chest while keeping the forearms roughly vertical",
+        "Press the dumbbells up under control without banging them together"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Надмірно розводити лікті",
+        "Втрачати стабільність зап’ясть",
+        "Відбивати гантелі в нижній точці"
+      ],
+      "en": [
+        "Flaring the elbows excessively",
+        "Losing wrist stability",
+        "Bouncing the dumbbells at the bottom"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "груди",
+      "жим",
+      "гантелі"
+    ]
+  },
+  {
+    "id": "hammer_chest_press",
+    "name": {
+      "uk": "Жим у тренажері Hammer Chest Press",
+      "en": "Hammer Strength chest press"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "delts"
+    ],
+    "equipment": [
+      "chest_press"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "push_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння так, щоб рукояті були приблизно на рівні середини грудей",
+        "Притисни спину до опори та виштовхуй рукояті вперед без відриву плечей",
+        "Поверни рукояті назад контрольовано, не допускаючи надмірного розтягнення плеча"
+      ],
+      "en": [
+        "Adjust the seat so the handles are roughly level with the mid-chest",
+        "Keep the back against the pad and press forward without shrugging the shoulders",
+        "Return the handles under control without forcing an excessive shoulder stretch"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Налаштовувати сидіння надто високо або низько",
+        "Відривати спину від опори",
+        "Різко опускати рукояті у нижній точці"
+      ],
+      "en": [
+        "Setting the seat too high or too low",
+        "Lifting the back away from the pad",
+        "Dropping the handles abruptly into the bottom position"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "Hammer Strength",
+      "жим",
+      "тренажер",
+      "plate-loaded"
+    ]
+  },
+  {
+    "id": "machine_chest_press",
+    "name": {
+      "uk": "Жим від грудей у тренажері Chest Press",
+      "en": "Selectorized chest press"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "delts"
+    ],
+    "equipment": [
+      "chest_press"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "push_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Відрегулюй сидіння так, щоб рукояті були на рівні середини грудей",
+        "Тримай лопатки та спину на опорі й вижимай рукояті вперед",
+        "Повертай вагу повільно, не дозволяючи стеку падати"
+      ],
+      "en": [
+        "Adjust the seat so the handles are at mid-chest level",
+        "Keep the shoulder blades and back supported while pressing the handles forward",
+        "Return the weight slowly without letting the stack slam down"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Відривати спину від спинки",
+        "Блокувати лікті різким рухом",
+        "Дозволяти ваговому стеку падати"
+      ],
+      "en": [
+        "Lifting the back away from the pad",
+        "Snapping the elbows into lockout",
+        "Letting the weight stack crash down"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "Chest Press",
+      "жим",
+      "тренажер",
+      "selectorized"
+    ]
+  },
+  {
+    "id": "pec_deck",
+    "name": {
+      "uk": "Зведення рук у тренажері (Pec Deck)",
+      "en": "Pec deck chest fly"
+    },
+    "group": "chest",
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "delts"
+    ],
+    "equipment": [
+      "pec_deck"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння так, щоб плечі були приблизно на рівні осі обертання тренажера",
+        "Злегка зігни лікті та зведи руки перед грудьми без різкого удару",
+        "Поверни руки назад до комфортного розтягнення, зберігаючи контроль"
+      ],
+      "en": [
+        "Adjust the seat so the shoulders are roughly level with the machine pivot",
+        "Keep a slight bend in the elbows and bring the arms together in front of the chest without slamming",
+        "Return to a comfortable stretch while maintaining control"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Надмірно розводити руки назад",
+        "Згинати та розгинати лікті під час повторення",
+        "Використовувати інерцію"
+      ],
+      "en": [
+        "Forcing the arms too far backward",
+        "Changing the elbow bend during the repetition",
+        "Using momentum"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "груди",
+      "ізоляція",
+      "Pec Deck"
+    ]
+  },
+  {
+    "id": "weighted_dips",
+    "name": {
+      "uk": "Віджимання на брусах із додатковою вагою",
+      "en": "Weighted dips"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps",
+      "chest"
+    ],
+    "secondary": [
+      "delts"
+    ],
+    "equipment": [
+      "dip_bars"
+    ],
+    "accessories": [
+      "dip_belt"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_v",
+    "level": "advanced",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 6,
+      "rest": 150
+    },
+    "technique": {
+      "uk": [
+        "Закріпи обтяження поясом і переконайся, що воно не заважає руху",
+        "Опускайся у комфортну контрольовану глибину, зберігаючи стабільність плечей",
+        "Вижимайся вгору без розгойдування; фіксуй у журналі додаткову вагу"
+      ],
+      "en": [
+        "Secure the load with a dip belt and make sure it does not interfere with the movement",
+        "Descend to a comfortable controlled depth while keeping the shoulders stable",
+        "Press up without swinging; record the added load in the log"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Додавати обтяження до освоєння техніки звичайних брусів",
+        "Опускатися надмірно глибоко",
+        "Дозволяти обтяженню розгойдувати корпус"
+      ],
+      "en": [
+        "Adding load before mastering bodyweight dips",
+        "Descending excessively deep",
+        "Allowing the load to swing the torso"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "бруси",
+      "трицепс",
+      "груди",
+      "додаткова вага"
+    ]
+  },
+  {
+    "id": "seated_db_shoulder_press",
+    "name": {
+      "uk": "Армійський жим гантелей сидячи",
+      "en": "Seated dumbbell shoulder press"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "triceps",
+      "traps"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [
+      "adjustable_bench"
+    ],
+    "mechanics": "compound",
+    "pattern": "push_v",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 120
+    },
+    "technique": {
+      "uk": [
+        "Сядь із надійною опорою для спини, постав стопи на підлогу",
+        "Почни з гантелями біля рівня плечей і вижимай їх угору по контрольованій траєкторії",
+        "Опускай гантелі до комфортного рівня, не втрачаючи контролю лопаток"
+      ],
+      "en": [
+        "Sit with secure back support and place your feet on the floor",
+        "Start with the dumbbells near shoulder level and press them overhead along a controlled path",
+        "Lower to a comfortable level while maintaining scapular control"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Надмірно прогинатися в попереку",
+        "Зводити гантелі ударом над головою",
+        "Опускати лікті значно нижче комфортної амплітуди"
+      ],
+      "en": [
+        "Overarching the lower back",
+        "Banging the dumbbells together overhead",
+        "Lowering the elbows far below a comfortable range"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "плечі",
+      "вертикальний жим",
+      "гантелі",
+      "сидячи"
+    ]
+  },
+  {
+    "id": "machine_lateral_raise",
+    "name": {
+      "uk": "Махи в сторони в тренажері",
+      "en": "Machine lateral raise"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "lateral_raise_machine"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння та валики так, щоб зусилля припадало на зовнішню частину плеча",
+        "Підіймай руки в сторони до комфортної висоти без підняття плечей до вух",
+        "Повільно поверни важелі у вихідне положення"
+      ],
+      "en": [
+        "Adjust the seat and pads so resistance is applied through the outer shoulder",
+        "Raise the arms to a comfortable height without shrugging",
+        "Return the levers slowly to the starting position"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Піднімати плечі до вух",
+        "Розгойдувати корпус",
+        "Використовувати вагу, що не дозволяє контролювати опускання"
+      ],
+      "en": [
+        "Shrugging the shoulders toward the ears",
+        "Rocking the torso",
+        "Using a load that prevents a controlled lowering phase"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "плечі",
+      "середня дельта",
+      "тренажер"
+    ]
+  },
+  {
+    "id": "front_raise",
+    "name": {
+      "uk": "Підйом гантелей перед собою",
+      "en": "Dumbbell front raise"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "chest"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Тримай гантелі перед стегнами, лікті злегка зігнуті",
+        "Підіймай руки перед собою приблизно до рівня плечей без розгойдування",
+        "Опускай гантелі повільно та зберігай контроль у нижній точці"
+      ],
+      "en": [
+        "Hold the dumbbells in front of the thighs with a slight bend in the elbows",
+        "Raise the arms in front to about shoulder height without swinging",
+        "Lower the dumbbells slowly and maintain control at the bottom"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Підіймати гантелі за рахунок розгойдування",
+        "Підіймати вагу значно вище рівня плечей без потреби",
+        "Надмірно розгинати поперек"
+      ],
+      "en": [
+        "Swinging the dumbbells upward",
+        "Raising the load well above shoulder height unnecessarily",
+        "Overextending the lower back"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "плечі",
+      "передня дельта"
+    ]
+  },
+  {
+    "id": "face_pull",
+    "name": {
+      "uk": "Face Pull (тяга каната до обличчя)",
+      "en": "Cable face pull"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "traps",
+      "biceps"
+    ],
+    "equipment": [
+      "high_pulley"
+    ],
+    "accessories": [
+      "rope"
+    ],
+    "mechanics": "compound",
+    "pattern": "pull_h",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 15,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Встанови блок приблизно на рівні обличчя та візьмися за канат прямим хватом",
+        "Тягни канат до обличчя, розводячи лікті та контролюючи рух лопаток",
+        "Наприкінці руху розверни плечі назовні без прогину в попереку, потім повільно повернися"
+      ],
+      "en": [
+        "Set the pulley around face height and grasp the rope with an overhand grip",
+        "Pull the rope toward the face, moving the elbows outward while controlling the shoulder blades",
+        "Finish with shoulder external rotation without arching the lower back, then return slowly"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Тягнути канат до грудей замість обличчя",
+        "Надмірно відхиляти корпус назад",
+        "Піднімати плечі до вух або використовувати занадто велику вагу"
+      ],
+      "en": [
+        "Pulling the rope to the chest instead of the face",
+        "Leaning the torso excessively backward",
+        "Shrugging or using excessive weight"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задня дельта",
+      "трапеції",
+      "стабілізація плеча"
+    ]
+  },
+  {
+    "id": "reverse_pec_deck",
+    "name": {
+      "uk": "Зворотний Pec Deck",
+      "en": "Reverse pec deck"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "reverse_pec_deck"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Сядь обличчям до спинки тренажера та налаштуй рукояті приблизно на рівні плечей",
+        "Розводь руки назад за рахунок плечових суглобів, зберігаючи невеликий згин ліктів",
+        "Поверни руки вперед повільно, не дозволяючи вагам падати"
+      ],
+      "en": [
+        "Sit facing the machine pad and set the handles around shoulder height",
+        "Move the arms backward through the shoulders while keeping a slight elbow bend",
+        "Return the arms forward slowly without letting the weights drop"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Надмірно прогинати спину",
+        "Згинати лікті замість руху плечима",
+        "Різко зводити руки вперед"
+      ],
+      "en": [
+        "Overarching the back",
+        "Bending the elbows instead of moving through the shoulders",
+        "Letting the arms snap forward"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задня дельта",
+      "трапеції",
+      "ізоляція"
+    ]
+  },
+  {
+    "id": "bent_over_db_reverse_fly",
+    "name": {
+      "uk": "Розведення гантелей у нахилі",
+      "en": "Bent-over dumbbell reverse fly"
+    },
+    "group": "shoulders",
+    "primary": [
+      "delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Нахились у кульшових суглобах, тримаючи спину нейтральною та коліна злегка зігнутими",
+        "Злегка зігнутими руками розводь гантелі в сторони, зводячи лопатки помірно",
+        "Повільно опускай гантелі без розгойдування"
+      ],
+      "en": [
+        "Hinge at the hips with a neutral back and slightly bent knees",
+        "With softly bent elbows, raise the dumbbells out to the sides with moderate scapular retraction",
+        "Lower the dumbbells slowly without swinging"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розгойдувати корпус",
+        "Перетворювати вправу на тягу зі згинанням ліктів",
+        "Піднімати плечі до вух"
+      ],
+      "en": [
+        "Swinging the torso",
+        "Turning the movement into a row by bending the elbows excessively",
+        "Shrugging the shoulders toward the ears"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задня дельта",
+      "плечі",
+      "нахил"
+    ]
+  },
+  {
+    "id": "ez_bar_curl",
+    "name": {
+      "uk": "Підйом EZ-штанги на біцепс",
+      "en": "EZ-bar biceps curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "ez_bar"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Стань рівно та візьми EZ-гриф комфортним напівсупінованим хватом",
+        "Згинай лікті, утримуючи їх біля корпуса та не рухаючи плечима вперед",
+        "Опускай гриф повільно майже до повного розгинання рук"
+      ],
+      "en": [
+        "Stand upright and grip the EZ bar with a comfortable semi-supinated grip",
+        "Flex the elbows while keeping them near the torso and avoiding forward shoulder movement",
+        "Lower the bar slowly to near-full elbow extension"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розгойдувати тулуб",
+        "Виносити лікті далеко вперед",
+        "Згинати зап’ястя під навантаженням"
+      ],
+      "en": [
+        "Swinging the torso",
+        "Allowing the elbows to drift far forward",
+        "Excessively flexing the wrists under load"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "біцепс",
+      "EZ-гриф",
+      "згинання ліктя"
+    ]
+  },
+  {
+    "id": "standing_db_curl",
+    "name": {
+      "uk": "Підйом гантелей на біцепс стоячи",
+      "en": "Standing dumbbell biceps curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Стань рівно, тримай гантелі біля стегон і стабілізуй плечі",
+        "Згинай руки, повертаючи долоні догори в міру підйому, якщо використовуєш супінацію",
+        "Повільно опускай гантелі до стартового положення"
+      ],
+      "en": [
+        "Stand upright with the dumbbells by your thighs and shoulders stable",
+        "Curl the arms, supinating the palms during the lift if using a supinating variation",
+        "Lower the dumbbells slowly to the starting position"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Допомагати собі розгойдуванням",
+        "Відводити лікті далеко вперед",
+        "Кидати гантелі вниз"
+      ],
+      "en": [
+        "Using body swing to assist the curl",
+        "Moving the elbows far forward",
+        "Dropping the dumbbells quickly"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "біцепс",
+      "гантелі",
+      "згинання ліктя"
+    ]
+  },
+  {
+    "id": "hammer_curl",
+    "name": {
+      "uk": "Молоткові згинання рук",
+      "en": "Dumbbell hammer curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Тримай гантелі нейтральним хватом, долоні спрямовані одна до одної",
+        "Згинай лікті, зберігаючи нейтральне положення кистей",
+        "Опускай гантелі під контролем, не розгойдуючи корпус"
+      ],
+      "en": [
+        "Hold the dumbbells with a neutral grip, palms facing each other",
+        "Flex the elbows while keeping the wrists neutral",
+        "Lower the dumbbells under control without swinging the torso"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Провертати кисті в супінацію під час руху",
+        "Розгойдувати корпус",
+        "Виносити лікті вперед"
+      ],
+      "en": [
+        "Rotating the wrists into supination during the movement",
+        "Swinging the torso",
+        "Allowing the elbows to drift forward"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "біцепс",
+      "брахіаліс",
+      "нейтральний хват",
+      "молоток"
+    ]
+  },
+  {
+    "id": "preacher_hammer_curl",
+    "name": {
+      "uk": "Молоткові згинання на лаві Скотта",
+      "en": "Preacher bench hammer curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "accessories": [
+      "preacher_pad"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Розмісти плече на похилій поверхні лави Скотта та тримай гантель нейтральним хватом",
+        "Згинай лікоть без відриву плеча від опори",
+        "Опускай гантель повільно, не блокуючи лікоть різко внизу"
+      ],
+      "en": [
+        "Place the upper arm on the preacher pad and hold the dumbbell with a neutral grip",
+        "Curl the elbow without lifting the upper arm from the pad",
+        "Lower slowly without snapping the elbow into lockout"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Відривати плече від подушки",
+        "Різко розгинати лікоть у нижній точці",
+        "Виконувати рух ривком"
+      ],
+      "en": [
+        "Lifting the upper arm off the pad",
+        "Snapping the elbow straight at the bottom",
+        "Using jerky repetitions"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "біцепс",
+      "молоток",
+      "лава Скотта"
+    ]
+  },
+  {
+    "id": "preacher_machine_curl",
+    "name": {
+      "uk": "Згинання рук на біцепс у тренажері (лава Скотта)",
+      "en": "Machine preacher curl"
+    },
+    "group": "arms",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "biceps_curl_machine"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 90
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння так, щоб верхня частина рук повністю спиралася на подушку",
+        "Згинай лікті, не відриваючи плечі від опори",
+        "Повертай рукоять вниз повільно, зберігаючи контроль у нижній точці"
+      ],
+      "en": [
+        "Adjust the seat so the upper arms rest fully on the pad",
+        "Curl the elbows without lifting the upper arms from the support",
+        "Lower the handles slowly while maintaining control at the bottom"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Використовувати інерцію корпусу",
+        "Відривати плечі від подушки",
+        "Перевантажувати тренажер і втрачати контроль у нижній точці"
+      ],
+      "en": [
+        "Using torso momentum",
+        "Lifting the upper arms off the pad",
+        "Overloading the machine and losing control at the bottom"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "біцепс",
+      "тренажер",
+      "лава Скотта"
+    ]
+  },
+  {
+    "id": "straight_bar_pushdown",
+    "name": {
+      "uk": "Розгинання рук на блоці з прямою рукояткою",
+      "en": "Straight-bar triceps pushdown"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "high_pulley"
+    ],
+    "accessories": [
+      "straight_bar"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Візьми пряму рукоять і тримай лікті біля корпуса",
+        "Розгинай руки вниз, рухаючи переважно передпліччями",
+        "Поверни рукоять угору під контролем, не відводячи лікті вперед"
+      ],
+      "en": [
+        "Grip the straight bar and keep the elbows close to the torso",
+        "Extend the elbows downward, moving mainly the forearms",
+        "Return the bar upward under control without letting the elbows drift forward"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Рухати плечима замість розгинання ліктів",
+        "Розводити лікті",
+        "Допомагати корпусом"
+      ],
+      "en": [
+        "Moving the shoulders instead of extending the elbows",
+        "Flaring the elbows",
+        "Using torso momentum"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "трицепс",
+      "верхній блок",
+      "пряма рукоять"
+    ]
+  },
+  {
+    "id": "overhead_cable_triceps_extension",
+    "name": {
+      "uk": "Розгинання рук над головою на блоці",
+      "en": "Overhead cable triceps extension"
+    },
+    "group": "arms",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "delts"
+    ],
+    "equipment": [
+      "high_pulley"
+    ],
+    "accessories": [
+      "rope"
+    ],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Стань спиною до верхнього блока та візьми канат за головою",
+        "Утримуй плечі біля голови й розгинай лікті вперед/угору",
+        "Повільно зігни лікті, зберігаючи стабільне положення плечей"
+      ],
+      "en": [
+        "Stand facing away from the high pulley and hold the rope behind the head",
+        "Keep the upper arms near the head and extend the elbows forward/upward",
+        "Bend the elbows slowly while keeping the shoulder position stable"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розводити лікті надмірно широко",
+        "Прогинатися в попереку",
+        "Розгойдувати корпус і тягнути вагою всього тіла"
+      ],
+      "en": [
+        "Flaring the elbows excessively",
+        "Overarching the lower back",
+        "Rocking the torso and moving the load with the whole body"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "трицепс",
+      "довга головка",
+      "розгинання над головою"
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": {
+      "uk": "Жим ногами",
+      "en": "Leg press"
+    },
+    "group": "legs",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "leg_press"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "squat",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 150
+    },
+    "technique": {
+      "uk": [
+        "Розмісти стопи на платформі приблизно на ширині плечей і притисни таз та спину до спинки",
+        "Опускай платформу, доки зберігається стабільне положення таза та комфортна амплітуда колін",
+        "Виштовхни платформу всією стопою, не блокуючи коліна різко"
+      ],
+      "en": [
+        "Place the feet on the platform about shoulder-width apart and keep the pelvis and back against the pad",
+        "Lower the platform while maintaining pelvic stability and a comfortable knee range",
+        "Press through the whole foot without snapping the knees into lockout"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Відривати таз від спинки внизу",
+        "Зводити коліна всередину",
+        "Блокувати коліна або опускати платформу надмірно глибоко"
+      ],
+      "en": [
+        "Lifting the pelvis off the pad at the bottom",
+        "Allowing the knees to cave inward",
+        "Locking the knees or lowering the platform excessively deep"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "ноги",
+      "квадрицепс",
+      "сідниці",
+      "тренажер"
+    ]
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": {
+      "uk": "Румунська тяга зі штангою",
+      "en": "Barbell Romanian deadlift"
+    },
+    "group": "legs",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lowerback",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "hinge",
+    "level": "intermediate",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 150
+    },
+    "technique": {
+      "uk": [
+        "Тримай штангу перед стегнами, коліна злегка зігнуті й зберігають цей кут протягом руху",
+        "Відводь таз назад, опускаючи штангу близько до ніг до появи виразного натягу задньої поверхні стегна",
+        "Повернись угору розгинанням кульшових суглобів, не перерозгинаючи поперек"
+      ],
+      "en": [
+        "Hold the bar in front of the thighs with knees slightly bent and maintaining that angle",
+        "Push the hips back, lowering the bar close to the legs until a clear hamstring stretch is felt",
+        "Return by extending the hips without hyperextending the lower back"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Перетворювати рух на присідання, надмірно згинаючи коліна",
+        "Віддаляти штангу від ніг",
+        "Округлювати спину або опускати вагу нижче доступної контрольованої амплітуди"
+      ],
+      "en": [
+        "Turning the movement into a squat by bending the knees excessively",
+        "Letting the bar drift away from the legs",
+        "Rounding the back or lowering the load beyond controlled range"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задня поверхня стегна",
+      "сідниці",
+      "hip hinge",
+      "база"
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": {
+      "uk": "Розгинання ніг у тренажері",
+      "en": "Leg extension"
+    },
+    "group": "legs",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [],
+    "equipment": [
+      "leg_extension"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй вісь обертання тренажера приблизно на рівні колінного суглоба",
+        "Розгинай коліна, піднімаючи валик без ривка",
+        "Опускай вагу повільно, не дозволяючи стеку падати"
+      ],
+      "en": [
+        "Align the machine pivot approximately with the knee joint",
+        "Extend the knees and raise the pad without jerking",
+        "Lower the load slowly without letting the stack drop"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Неправильно налаштовувати вісь тренажера",
+        "Відривати таз від сидіння",
+        "Різко розгинати коліна з надмірною вагою"
+      ],
+      "en": [
+        "Misaligning the machine pivot",
+        "Lifting the pelvis off the seat",
+        "Snapping the knees straight with excessive load"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "квадрицепс",
+      "ізоляція",
+      "тренажер"
+    ]
+  },
+  {
+    "id": "leg_curl_machine",
+    "name": {
+      "uk": "Згинання ніг у тренажері",
+      "en": "Machine leg curl"
+    },
+    "group": "legs",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй валики відповідно до конструкції тренажера та зафіксуй таз/стегна",
+        "Згинай коліна, підтягуючи валик у напрямку сідниць без руху тулуба",
+        "Повільно розгинай ноги, зберігаючи контроль ваги"
+      ],
+      "en": [
+        "Adjust the pads to the machine design and stabilize the pelvis/thighs",
+        "Bend the knees, pulling the pad toward the glutes without moving the torso",
+        "Extend the legs slowly while controlling the load"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Піднімати таз або розгойдувати тулуб",
+        "Виконувати повторення ривком",
+        "Повністю скидати натяг у верхній або нижній точці"
+      ],
+      "en": [
+        "Lifting the pelvis or rocking the torso",
+        "Using jerky repetitions",
+        "Completely releasing tension at either end of the movement"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "задня поверхня стегна",
+      "згинання коліна",
+      "тренажер",
+      "сидячи або лежачи"
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": {
+      "uk": "Підйом на носки стоячи",
+      "en": "Standing bodyweight calf raise"
+    },
+    "group": "legs",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 15,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Стань рівно, стопи приблизно на ширині таза",
+        "Підіймай п’яти, переносячи вагу на передню частину стоп",
+        "Опускайся повільно до комфортного розтягнення литок"
+      ],
+      "en": [
+        "Stand upright with feet about hip-width apart",
+        "Raise the heels, transferring the weight onto the balls of the feet",
+        "Lower slowly into a comfortable calf stretch"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Пружинити без контрольованої амплітуди",
+        "Завалювати стопи назовні або всередину",
+        "Виконувати рух ривком"
+      ],
+      "en": [
+        "Bouncing without controlled range of motion",
+        "Rolling the feet excessively inward or outward",
+        "Using jerky repetitions"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "литки",
+      "власна вага",
+      "підйом на носки"
+    ]
+  },
+  {
+    "id": "hanging_knee_raise",
+    "name": {
+      "uk": "Підйом колін у висі",
+      "en": "Hanging knee raise"
+    },
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "core",
+    "level": "beginner",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Повисни на турніку без розгойдування та стабілізуй плечовий пояс",
+        "Піднімай зігнуті коліна до грудей, наприкінці злегка підкручуючи таз",
+        "Опускай ноги повільно, не дозволяючи тілу розгойдуватися"
+      ],
+      "en": [
+        "Hang from the bar without swinging and stabilize the shoulder girdle",
+        "Raise the bent knees toward the chest, adding a slight pelvic curl at the top",
+        "Lower the legs slowly without allowing the body to swing"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розгойдуватися для підйому ніг",
+        "Піднімати коліна лише за рахунок згиначів стегна без контролю таза",
+        "Різко опускати ноги"
+      ],
+      "en": [
+        "Swinging to lift the legs",
+        "Using only the hip flexors without controlling the pelvis",
+        "Dropping the legs quickly"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "прес",
+      "вис",
+      "підйом колін"
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": {
+      "uk": "Підйом прямих ніг у висі",
+      "en": "Hanging straight-leg raise"
+    },
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "core",
+    "level": "advanced",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 8,
+      "rest": 75
+    },
+    "technique": {
+      "uk": [
+        "Повисни на турніку та зафіксуй корпус без розгойдування",
+        "Піднімай майже прямі ноги перед собою, додаючи підкручування таза у верхній точці",
+        "Повільно опускай ноги, зберігаючи контроль попереку та руху"
+      ],
+      "en": [
+        "Hang from the bar and stabilize the torso without swinging",
+        "Raise nearly straight legs in front, adding a pelvic curl at the top",
+        "Lower the legs slowly while controlling the pelvis and movement"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Розгойдуватися й використовувати інерцію",
+        "Надмірно прогинатися в попереку",
+        "Опускати ноги без контролю"
+      ],
+      "en": [
+        "Swinging and using momentum",
+        "Excessively arching the lower back",
+        "Lowering the legs without control"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "прес",
+      "вис",
+      "підйом ніг"
+    ]
+  },
+  {
+    "id": "dip_bar_knee_raise",
+    "name": {
+      "uk": "Підйом колін до голови в упорі на брусах",
+      "en": "Parallel-bar knee-to-head raise"
+    },
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "dip_bars"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "core",
+    "level": "intermediate",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Займи упор на брусах із випрямленими руками та стабільними плечима",
+        "Піднімай зігнуті коліна вгору до верхньої частини корпуса, наприкінці підкручуючи таз",
+        "Опускай ноги повільно, не розгойдуйся та не форсуй амплітуду до голови, якщо втрачається контроль"
+      ],
+      "en": [
+        "Support yourself on the parallel bars with straight arms and stable shoulders",
+        "Raise the bent knees toward the upper torso, adding a posterior pelvic curl at the top",
+        "Lower the legs slowly without swinging; do not force the knees toward the head if control is lost"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Провалюватися плечима між брусами",
+        "Розгойдувати ноги",
+        "Піднімати коліна ривком без підкручування таза"
+      ],
+      "en": [
+        "Sinking between the shoulders on the bars",
+        "Swinging the legs",
+        "Jerking the knees upward without pelvic control"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "прес",
+      "бруси",
+      "коліна до голови",
+      "підкручування таза"
+    ]
+  },
+  {
+    "id": "machine_torso_rotation",
+    "name": {
+      "uk": "Обертання корпусу в тренажері",
+      "en": "Machine torso rotation"
+    },
+    "group": "core",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "abs"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Налаштуй сидіння та обмежувачі відповідно до конструкції тренажера",
+        "Обертай грудну клітку контрольовано в один бік, не смикаючи тазом",
+        "Повернись у центр і виконай повторення в інший бік"
+      ],
+      "en": [
+        "Adjust the seat and range stops according to the machine design",
+        "Rotate the torso under control to one side without jerking the pelvis",
+        "Return to center and repeat to the other side"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Виконувати обертання ривком",
+        "Рухати переважно руками замість корпуса",
+        "Використовувати надмірну амплітуду або вагу"
+      ],
+      "en": [
+        "Rotating with a sudden jerk",
+        "Moving mainly through the arms instead of the torso",
+        "Using excessive range or load"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "косі м’язи",
+      "корпус",
+      "обертання"
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name": {
+      "uk": "Dead Bug (жук)",
+      "en": "Dead bug"
+    },
+    "group": "core",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "core",
+    "level": "beginner",
+    "tracking": "reps",
+    "unilateral": true,
+    "defaults": {
+      "sets": 3,
+      "reps": 10,
+      "rest": 45
+    },
+    "technique": {
+      "uk": [
+        "Ляж на спину, підніми руки вертикально, а стегна й коліна зігни приблизно під 90°",
+        "Повільно опускай протилежні руку й ногу, утримуючи ребра та таз стабільними",
+        "Поверни кінцівки у центр і чергуй сторони; рухайся лише в амплітуді, де поперек контрольований"
+      ],
+      "en": [
+        "Lie on your back with arms vertical and hips and knees bent to about 90 degrees",
+        "Slowly lower the opposite arm and leg while keeping the ribs and pelvis stable",
+        "Return to the start and alternate sides; use only a range in which the lower back remains controlled"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Дозволяти попереку надмірно прогинатися",
+        "Рухати однойменними рукою та ногою замість протилежних",
+        "Виконувати рух надто швидко"
+      ],
+      "en": [
+        "Allowing the lower back to arch excessively",
+        "Moving the same-side arm and leg instead of opposite limbs",
+        "Moving too quickly"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "кор",
+      "стабілізація",
+      "контралатеральний рух"
+    ]
+  },
+  {
+    "id": "glute_bridge",
+    "name": {
+      "uk": "Сідничний міст",
+      "en": "Glute bridge"
+    },
+    "group": "legs",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "hinge",
+    "level": "beginner",
+    "tracking": "reps",
+    "unilateral": false,
+    "defaults": {
+      "sets": 3,
+      "reps": 12,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Ляж на спину, зігни коліна та постав стопи приблизно на ширині таза",
+        "Напруж прес і піднімай таз за рахунок розгинання кульшових суглобів та скорочення сідниць",
+        "Зупинись, коли тулуб і стегна утворять приблизно пряму лінію; опускайся контрольовано"
+      ],
+      "en": [
+        "Lie on your back with knees bent and feet about hip-width apart",
+        "Brace the abs and lift the hips through hip extension by contracting the glutes",
+        "Stop when the torso and thighs form roughly a straight line; lower under control"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Перерозгинати поперек у верхній точці",
+        "Відштовхуватися переважно носками",
+        "Підіймати таз за рахунок ривка"
+      ],
+      "en": [
+        "Hyperextending the lower back at the top",
+        "Pushing mainly through the toes",
+        "Using a sudden jerk to lift the hips"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "сідниці",
+      "розгинання стегна",
+      "власна вага"
+    ]
+  },
+  {
+    "id": "incline_treadmill_walk",
+    "name": {
+      "uk": "Ходьба на біговій доріжці під нахилом",
+      "en": "Incline treadmill walking"
+    },
+    "group": "cardio",
+    "primary": [
+      "calves",
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "treadmill"
+    ],
+    "accessories": [],
+    "mechanics": "compound",
+    "pattern": "cardio",
+    "level": "beginner",
+    "tracking": "cardio",
+    "unilateral": false,
+    "defaults": {
+      "sets": 1,
+      "reps": 0,
+      "rest": 60
+    },
+    "technique": {
+      "uk": [
+        "Почни з рівної доріжки та поступово підніми нахил і швидкість до контрольованого темпу ходьби",
+        "Тримай корпус природно вертикально, крокуй без підстрибування та не спирайся на поручні",
+        "Наприкінці поступово зменш швидкість і нахил для заминки"
+      ],
+      "en": [
+        "Begin on a level belt and gradually increase the incline and speed to a controlled walking pace",
+        "Keep the torso naturally upright, walk without bouncing and avoid leaning on the handrails",
+        "Gradually reduce speed and incline for the cool-down"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Сильно нависати на поручнях",
+        "Встановлювати надмірний нахил або швидкість, що змінює ходу",
+        "Різко зупиняти доріжку"
+      ],
+      "en": [
+        "Leaning heavily on the handrails",
+        "Using an incline or speed that disrupts a natural walking pattern",
+        "Stopping the treadmill abruptly"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "кардіо",
+      "ходьба",
+      "нахил"
+    ]
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": {
+      "uk": "Розтягування згиначів стегна (напівколінна позиція)",
+      "en": "Half-kneeling hip flexor stretch"
+    },
+    "group": "legs",
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "time",
+    "unilateral": true,
+    "defaults": {
+      "sets": 2,
+      "reps": 30,
+      "rest": 15
+    },
+    "technique": {
+      "uk": [
+        "Стань у напівколінну позицію: одне коліно на підлозі, інша стопа попереду",
+        "Злегка підкрути таз назад, напруж сідницю задньої ноги та повільно перенеси таз уперед",
+        "Утримуй розтягнення без прогину в попереку, потім зміни сторону"
+      ],
+      "en": [
+        "Assume a half-kneeling position with one knee on the floor and the other foot forward",
+        "Slightly tuck the pelvis, contract the rear-leg glute and gently shift the hips forward",
+        "Hold the stretch without arching the lower back, then switch sides"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Прогинатися в попереку замість руху таза",
+        "Різко пружинити в кінцевій позиції",
+        "Допускати перекіс або поворот таза"
+      ],
+      "en": [
+        "Arching the lower back instead of moving the pelvis",
+        "Bouncing in the end position",
+        "Allowing the pelvis to tilt or rotate"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "розтяжка",
+      "згиначі стегна",
+      "мобільність"
+    ]
+  },
+  {
+    "id": "glute_stretch_figure_four",
+    "name": {
+      "uk": "Розтягування сідничних м’язів лежачи (Figure-4)",
+      "en": "Supine figure-four glute stretch"
+    },
+    "group": "legs",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "accessories": [],
+    "mechanics": "isolation",
+    "pattern": "isolation",
+    "level": "beginner",
+    "tracking": "time",
+    "unilateral": true,
+    "defaults": {
+      "sets": 2,
+      "reps": 30,
+      "rest": 15
+    },
+    "technique": {
+      "uk": [
+        "Ляж на спину, зігни обидва коліна та поклади щиколотку однієї ноги на стегно іншої",
+        "Підтягни опорне стегно до себе до відчуття розтягнення в сідничній ділянці",
+        "Утримуй положення без ривків і повтори на інший бік"
+      ],
+      "en": [
+        "Lie on your back with both knees bent and place one ankle across the opposite thigh",
+        "Draw the supporting thigh toward you until a stretch is felt in the gluteal region",
+        "Hold without jerking and repeat on the other side"
+      ]
+    },
+    "mistakes": {
+      "uk": [
+        "Тиснути на коліно силою",
+        "Відривати таз або скручувати поперек",
+        "Утримувати положення через гострий біль"
+      ],
+      "en": [
+        "Forcing the knee downward",
+        "Lifting the pelvis or twisting the lower back",
+        "Holding the position through sharp pain"
+      ]
+    },
+    "media": {
+      "gif": null,
+      "video": null
+    },
+    "tags": [
+      "розтяжка",
+      "сідниці",
+      "мобільність"
+    ]
   }
 ]
