@@ -66,6 +66,8 @@ export async function putMany(name, recs) { const [s, tx] = await os(name, 'read
 export async function softDelete(name, id) { const r = await get(name, id); if (!r) return; r.deleted = true; r.updated_at = now(); return putRaw(name, r); }
 // Жорстке видалення — лише для службових сховищ (active)
 export async function del(name, id) { const [s, tx] = await os(name, 'readwrite'); s.delete(id); await done(tx); }
+// Повністю очистити вибрані сховища (для «Скинути дані» з вибором)
+export async function clearStores(names) { const d = await open(); const tx = d.transaction(names, 'readwrite'); names.forEach(n => tx.objectStore(n).clear()); await done(tx); }
 export async function clearAll() { const d = await open(); const tx = d.transaction(ALL, 'readwrite'); ALL.forEach(n => tx.objectStore(n).clear()); await done(tx); }
 
 export const getMeta = async k => (await get('meta', k))?.value;

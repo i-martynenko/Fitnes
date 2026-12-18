@@ -40,7 +40,7 @@ async def main():
     async with pg.expect_download() as di: await pg.click("[data-act=share]")
     dl=await di.value; await dl.save_as(os.path.join(OUT,"backup.json")); print("6 export file:",dl.suggested_filename)
     before=await pg.evaluate(CNT)
-    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(500)
+    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=chkAll][data-v='1']"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(500)
     print("7 after reset:",await pg.evaluate(CNT))
     await pg.click("[data-act=tab][data-t=more]")
     await pg.set_input_files("#imf",os.path.join(OUT,"backup.json")); await pg.wait_for_timeout(500); await pg.screenshot(path=os.path.join(OUT,"c7.png"))

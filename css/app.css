@@ -247,6 +247,14 @@ button.gchip::after{content:" ›";color:var(--acc)}
 .ib.sm{width:36px;height:36px;border-radius:10px;font-size:16px;background:var(--card2)}
 .ib.sm:disabled{opacity:.3}
 .cg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* вага в шаблоні: одна на всі підходи або окремо на кожен */
+.tpw{margin-top:8px}
+.tpw .lbl{font-size:13px}
+.tpw .lnk.sm{min-height:32px;padding:2px 0;font-size:14px}
+.cg.tpws{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.cg.tpws .cf span{font-size:12px}
+.chkl{max-height:52vh;overflow:auto}
+.chk small{font-weight:500}
 .tpnote{margin-top:8px;min-height:42px;font-size:15px}
 .wprow{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;font-weight:700}
 .wprow .f{min-height:44px}

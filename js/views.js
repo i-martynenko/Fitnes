@@ -337,7 +337,9 @@ export const V = {
       ${sw('sound', t('sound'), t('sound_sub'))}</div>
     <div class="card sec"><h2>${t('templates')}</h2>
       ${templates().map(tp => `<button class="item" data-act="tpled" data-id="${esc(tp.id)}"><span><b>${esc(tx(tp.name))}</b><small class="mut">${tp.items.length} ${t('exercises_n')} · ${Object.keys(weekPlan()).filter(d => weekPlan()[d] === tp.id).map(d => t('wd' + d)).join(', ') || t('no_plan')}</small></span>${ICON.chev}</button>`).join('')}
-      <button class="lnk" data-act="tplnew">+ ${t('new_template')}</button></div>
+      <button class="lnk" data-act="tplnew">+ ${t('new_template')}</button>
+      <div class="g2" style="margin-top:4px"><button class="btn" data-act="tplExp">${t('tpl_export')}</button><button class="btn" data-act="tplImp">${t('tpl_import')}</button></div>
+      <p class="note">${t('tpl_io_hint')}</p></div>
     <div class="card sec"><h2>${t('week_plan')}</h2><p class="mut">${t('week_plan_hint')}</p>
       ${[0, 1, 2, 3, 4, 5, 6].map(d => `<label class="wprow"><span>${t('wd' + d)}</span><select class="f" id="wp${d}" data-wp="${d}"><option value="">${t('rest_day')}</option>${templates().map(tp => `<option value="${esc(tp.id)}" ${weekPlan()[d] === tp.id ? 'selected' : ''}>${esc(tx(tp.name))}</option>`).join('')}</select></label>`).join('')}</div>
     <div class="card sec"><h2>${t('my_gyms')}</h2>
@@ -345,6 +347,7 @@ export const V = {
         <p class="note">${t('gym_active_hint')}</p>` : `<p class="mut">${t('gym_intro')}</p>`}
       <div class="g2" style="margin-top:8px"><button class="btn" data-act="gyms">${t('gym_manage')}</button><button class="btn" data-act="gymNew">+ ${t('gym_new')}</button></div></div>
     <input type="file" id="imf" accept=".json,application/json" hidden>
+    <input type="file" id="tmf" accept=".json,application/json" hidden>
     <p class="note">${t('version', { v: APP_VERSION })}</p>`;
   }
 };
@@ -439,8 +442,8 @@ export const SHEETS = {
     return `<h2>${t('no_sets_title')}</h2><p class="mut">${t('cancel_q')}</p><div class="g2 sec"><button class="btn big" data-act="close">${t('continue')}</button><button class="btn p big" data-act="discard">${t('cancel_workout')}</button></div>`;
   },
   exportReady(o, name) {
-    const n = Object.values(o.data).reduce((a, l) => a + l.length, 0);
-    return `<h2>${t('export_ready')}</h2><p class="mut">${esc(name)} · ${t('records_n', { n })}</p>
+    const tpl = !o.data, n = tpl ? o.templates.length : Object.values(o.data).reduce((a, l) => a + l.length, 0);
+    return `<h2>${t(tpl ? 'tpl_exp_ready' : 'export_ready')}</h2><p class="mut">${esc(name)} · ${tpl ? t('tpl_n', { n }) : t('records_n', { n })}</p>
     <p class="note">${window.isSecureContext && navigator.canShare ? t('export_share_hint') : t('export_dl_hint')}</p>
     <button class="btn p w big sec" data-act="share">${window.isSecureContext && navigator.canShare ? t('share_save') : t('download')}</button>`;
   },
@@ -461,6 +464,5 @@ export const SHEETS = {
     <p class="note">${t('profile_export_note')}</p>`;
   },
   confirmReplace: () => confirmBox(t('imp_replace_q'), t('imp_replace_text'), 'impReplace', t('imp_replace')),
-  confirmReset: () => confirmBox(t('reset_q'), t('reset_text'), 'resetYes', t('reset_all')),
   confirmDemo: () => confirmBox(t('demo_q'), hasData() ? t('demo_text_has') : t('demo_text'), 'demoYes', t('load_demo'))
 };

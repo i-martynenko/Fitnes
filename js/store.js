@@ -9,7 +9,7 @@ import { demoWorkouts, demoBody } from './sample.js';
 import { fieldsOf, cardioKcal, paceOf } from './cardio.js';
 import { mmss } from './util.js';
 
-export const APP_VERSION = '0.6.2';   // міняй разом з VERSION у sw.js
+export const APP_VERSION = '0.7.0';   // міняй разом з VERSION у sw.js
 
 // Довідники: вправи (каталог + свої), м'язи, каталог тегів, обладнання
 export const DB = { ex: [], mu: {}, cat: {}, eqCats: [], eq: [], att: [] };
@@ -43,6 +43,8 @@ export const S = {
   bm: 'w',       // який параметр тіла показує графік
   set: { theme: 'dark', accent: 'coral', neon: 'magenta', lang: 'uk', rest: 90, unit: 'kg', sound: true, backup: true }
 };
+
+const DEF_SET = structuredClone(S.set);   // налаштування «з коробки» (для скидання)
 
 // ---------- Налаштування (localStorage) ----------
 const SKEY = 'fitnes.settings';
@@ -178,12 +180,26 @@ export const tplEx = tp => (tp?.items || []).map(i => i.ex);   // ID вправ 
 export function normTpl(tp) {
   if (tp.items || !Array.isArray(tp.ex)) return tp;
   const { ex, ...rest } = tp;
-  return { ...rest, items: ex.map(id => { const d = EXM(id).defaults || {}; return { ex: id, sets: d.sets || 3, reps: d.reps || 10, rest: d.rest ?? null, note: '' }; }) };
+  return { ...rest, items: ex.map(id => { const d = EXM(id).defaults || {}; return { ex: id, sets: d.sets || 3, reps: d.reps || 10, w: null, ws: null, rest: d.rest ?? null, note: '' }; }) };
 }
-export const tplItem = id => { const e = EXM(id), d = e.defaults || {}; return { ex: id, sets: d.sets || 3, reps: e.tracking === 'cardio' ? null : (d.reps || 10), rest: d.rest ?? null, note: '' }; };
+export const tplItem = id => { const e = EXM(id), d = e.defaults || {}; return { ex: id, sets: d.sets || 3, reps: e.tracking === 'cardio' ? null : (d.reps || 10), w: null, ws: null, rest: d.rest ?? null, note: '' }; };
+// Чи має вправа вагу в шаблоні: силова (вага × повторення) або з власною вагою (додаткова вага на поясі)
+export const tplHasW = id => ['weight_reps', 'reps'].includes(EXM(id).tracking);
+
+// Пункт шаблону в «чистому» вигляді: {ex, sets, reps, w, ws, rest, note}.
+// w — вага на всі підходи (кг), ws — окрема вага на кожен підхід (кг; масив довжиною sets).
+// null — «як минулого разу». Використовується при збереженні та імпорті.
+const numOrNull = v => v == null || v === '' || !isFinite(+v) ? null : +v;
+export function cleanItem(i) {
+  const sets = Math.min(50, Math.max(1, Math.round(+i.sets || 1))), kg = v => { const x = numOrNull(v); return x != null && x >= 0 ? Math.round(x * 1e4) / 1e4 : null; };
+  const ws = Array.isArray(i.ws) ? Array.from({ length: sets }, (_, j) => kg(i.ws[j])) : null;
+  const reps = numOrNull(i.reps), rest = numOrNull(i.rest);
+  return { ex: String(i.ex), sets, reps: reps != null && reps >= 0 ? Math.round(reps) : null, w: ws ? null : kg(i.w), ws: ws && ws.some(x => x != null) ? ws : null,
+    rest: rest > 0 ? Math.round(rest) : null, note: String(i.note || '').trim() };
+}
 
 export async function saveTemplate(d, days) {
-  const rec = await db.put('templates', { ...d, order: d.order ?? S.tpl.length, items: d.items.map(i => ({ ex: i.ex, sets: Math.max(1, Math.round(i.sets || 1)), reps: i.reps ?? null, rest: i.rest || null, note: (i.note || '').trim() })) });
+  const rec = await db.put('templates', { ...d, order: d.order ?? S.tpl.length, items: d.items.map(cleanItem) });
   if (days) {   // дні тижня, на які призначено цей шаблон
     const week = { ...S.week };
     for (let k = 0; k < 7; k++) { if (days.includes(k)) week[k] = rec.id; else if (week[k] === rec.id) delete week[k]; }
@@ -387,4 +403,65 @@ export async function resetAll() {
   S.w = null; S.day = today();
   await reload();
 }
+// «Скинути дані» з вибором: ключ групи → сховища
+export const RESET_GROUPS = { workouts: ['workouts', 'active'], body: ['body'], templates: ['templates'], plan: ['plan'], custom: ['exercises_custom'], gyms: ['gyms'], profile: ['profile'] };
+export async function resetData(keys) {
+  const stores = keys.filter(k => RESET_GROUPS[k]).flatMap(k => RESET_GROUPS[k]);
+  if (stores.length) await db.clearStores(stores);
+  if (keys.includes('templates') || keys.includes('plan')) {
+    await seed(false);   // повертає стандартні шаблони / тижневий план, якщо їх нема
+    // прибрати з плану посилання на шаблони, яких більше нема
+    const ids = new Set((await db.getAll('templates')).map(x => x.id)), wk = await db.get('plan', 'week');
+    if (wk) { const w = { ...wk.week }; let ch = false; for (const k of Object.keys(w)) if (!ids.has(w[k])) { delete w[k]; ch = true; } if (ch) await db.put('plan', { ...wk, week: w }); }
+    for (const p of await db.getAll('plan')) if (p.date && p.template_id && !ids.has(p.template_id)) await db.softDelete('plan', p.id);
+  }
+  if (keys.includes('workouts')) S.w = null;
+  if (keys.includes('settings')) { try { localStorage.removeItem(SKEY); } catch (_) { } Object.assign(S.set, structuredClone(DEF_SET)); }
+  S.day = today(); S.cm = monthStart(S.day);
+  await reload();
+}
+
+// ---------- Експорт / імпорт шаблонів ----------
+// Окремий файл {format: "fitnes-templates"}: шаблони без id і без днів тижня + свої вправи, які вони використовують.
+export const TPL_FORMAT = 'fitnes-templates', TPL_FORMAT_VERSION = 1;
+export function exportTemplates(ids) {
+  const tps = S.tpl.filter(x => ids.includes(x.id)), used = new Set(tps.flatMap(tplEx));
+  const custom = DB.ex.filter(e => e.custom && used.has(e.id)).map(({ custom, ...e }) => e);
+  return { format: TPL_FORMAT, format_version: TPL_FORMAT_VERSION, exported_at: new Date().toISOString(), app_version: APP_VERSION,
+    templates: tps.map(tp => ({ name: { ...tp.name }, items: tp.items.map(cleanItem) })), exercises_custom: custom };
+}
+// Розібрати файл шаблонів (або повний бекап — з нього беруться шаблони). Нічого не пише в базу.
+// → {list: [{name, items}], missing: [невідомі ID вправ — пропускаються], cx: [свої вправи, яких ще нема]}
+export function readTemplatesFile(o) {
+  let tps, cx;
+  if (o?.format === TPL_FORMAT) { if (!(o.format_version <= TPL_FORMAT_VERSION)) throw new Error('newer-format'); tps = o.templates; cx = o.exercises_custom; }
+  else if (o?.format === db.FORMAT && o.data) { if (!(o.format_version <= db.FORMAT_VERSION)) throw new Error('newer-format'); tps = (o.data.templates || []).filter(x => x && !x.deleted).map(normTpl); cx = o.data.exercises_custom; }
+  else throw new Error('bad-format');
+  if (!Array.isArray(tps)) throw new Error('bad-format');
+  cx = (Array.isArray(cx) ? cx : []).filter(e => e && typeof e.id === 'string' && !e.deleted);
+  const known = id => DB.ex.some(e => e.id === id) || cx.some(e => e.id === id);
+  const nm = n => n && typeof n === 'object' ? { uk: String(n.uk ?? n.en ?? ''), en: String(n.en ?? n.uk ?? '') } : { uk: String(n ?? ''), en: String(n ?? '') };
+  const list = tps.filter(tp => tp && Array.isArray(tp.items)).map(tp => ({ name: nm(tp.name), items: tp.items.filter(i => i && typeof i.ex === 'string').map(cleanItem) }));
+  const missing = [...new Set(list.flatMap(tp => tp.items.map(i => i.ex)).filter(id => !known(id)))];
+  list.forEach(tp => { tp.items = tp.items.filter(i => known(i.ex)); });
+  const ok = list.filter(tp => tp.items.length);
+  return { list: ok, missing, cx: cx.filter(e => !DB.ex.some(x => x.id === e.id) && ok.some(tp => tp.items.some(i => i.ex === e.id))) };
+}
+// Додати вибрані шаблони як НОВІ (нові id, у кінець списку). Наявні шаблони не змінюються.
+// Назва, що вже є, отримує номер: «Ноги (2)». Повертає кількість доданих.
+export async function importTemplates(r, idx) {
+  const sel = idx.map(i => r.list[i]).filter(Boolean), used = new Set(sel.flatMap(tplEx));
+  for (const e of r.cx.filter(e => used.has(e.id))) await db.put('exercises_custom', e);
+  const names = new Set(S.tpl.map(tp => tx(tp.name)));
+  let order = Math.max(-1, ...S.tpl.map(x => x.order ?? 0)) + 1;
+  for (const tp of sel) {
+    let name = { ...tp.name }; const base = tx(name) || t('tpl_edit');
+    if (!tx(name)) name = { uk: base, en: base };
+    if (names.has(tx(name))) { let k = 2; while (names.has(`${base} (${k})`)) k++; name = { uk: `${name.uk || base} (${k})`, en: `${name.en || base} (${k})` }; }
+    names.add(tx(name));
+    await db.put('templates', { name, items: tp.items, order: order++ });
+  }
+  await reload(); return sel.length;
+}
+
 export const counts = () => ({ w: S.hist.length, b: S.body.length, t: S.tpl.length, c: DB.ex.filter(e => e.custom).length });

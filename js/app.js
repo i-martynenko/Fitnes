@@ -5,10 +5,11 @@ import {
   S, DB, ACCENTS, NEON, loadData, validate, loadSettings, saveSettings, loadUser, EXM, TPL, mkSets, mkItem, nextSet, doneSets, tplEx, draftFromWorkout,
   saveActive, saveWorkout, discardWorkout, setDayPlan, addCustomExercise, addBody, toU, fromU,
   tplItem, saveTemplate, deleteTemplate, setWeekDay, gymFromPreset, saveGym, deleteGym, setActiveGym, toggleGymItem,
-  exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetAll, saveProfile
+  exportBackup, markBackup, analyzeImport, importBackup, loadDemo, resetData, saveProfile,
+  exportTemplates, readTemplatesFile, importTemplates
 } from './store.js';
 import { V, SHEETS, tabsHTML, exList, eqList, pickList } from './views.js';
-import { V_PLAN, SHEETS_PLAN } from './views-plan.js';
+import { V_PLAN, SHEETS_PLAN, tpWsHTML } from './views-plan.js';
 Object.assign(V, V_PLAN); Object.assign(SHEETS, SHEETS_PLAN);
 import { METRICS, metricVal } from './body.js';
 import { FIELDS, cardioTxt } from './cardio.js';
@@ -57,13 +58,15 @@ function drawW() {
 }
 
 // ---------- Тренування ----------
-// Нове тренування. З шаблону: кількість підходів, повтори і відпочинок — із цілей шаблону,
-// вага — з минулого разу (як і раніше). Без шаблону — як у минулий раз.
+// Нове тренування. З шаблону: кількість підходів, повтори, вага і відпочинок — із цілей шаблону.
+// Вага: окрема на підхід (ws) → одна на всі (w) → з минулого разу. Без шаблону — як у минулий раз.
 function newWorkout() {
   const p = S.pend || { name: null, ids: [] };
   const items = (p.items || p.ids.map(id => ({ ex: id }))).map(ti => {
     const base = mkSets(ti.ex), tr = EXM(ti.ex).tracking, n = ti.sets || base.length;
-    const sets = Array.from({ length: n }, (_, j) => { const src = { ...(base[j] || base.at(-1) || {}) }; if (ti.reps != null && tr !== 'cardio') src.r = ti.reps; src.done = false; return src; });
+    const sets = Array.from({ length: n }, (_, j) => { const src = { ...(base[j] || base.at(-1) || {}) }; if (ti.reps != null && tr !== 'cardio') src.r = ti.reps;
+      const tw = ti.ws?.[j] ?? ti.w; if (tw != null && (tr === 'weight_reps' || tr === 'reps')) src.w = tw;
+      src.done = false; return src; });
     return { ...mkItem(ti.ex, sets), rest: ti.rest || null, note: ti.note || '' };
   });
   S.w = { id: null, name: p.name, template_id: p.tpl || null, start: now(), items, ph: 'idle', cur: null };
@@ -74,7 +77,7 @@ const changed = () => { saveActive().catch(dbErr); };
 const dbErr = e => { console.error(e); toast(t('db_error')); };
 
 // Тимчасові дані експорту / імпорту (між кроками в шторці)
-let EXPORT = null, IMPORT = null;
+let EXPORT = null, IMPORT = null, TIMPORT = null;
 
 // ---------- Дії кнопок (data-act="…") ----------
 const A = {
@@ -160,6 +163,12 @@ const A = {
     const { id, created_at, updated_at, days, ...rest } = S.tdraft, n = ($('#tpn').value.trim() || tx(rest.name)) + ' ' + t('copy_suffix');
     const rec = await saveTemplate({ ...rest, name: { uk: n, en: n }, order: undefined });
     S.tdraft = structuredClone(TPL(rec.id)); render(); toast(t('tpl_duplicated'));
+  },
+  tpWs(b) {   // перемкнути: одна вага на всі підходи ↔ окрема вага на кожен підхід
+    const it = S.tdraft.items[+b.dataset.i];
+    if (it.ws) { it.w = it.ws.find(x => x != null) ?? null; it.ws = null; }
+    else it.ws = Array.from({ length: Math.max(1, it.sets || 1) }, () => it.w ?? null);
+    render();
   },
   tpRemove() { sheet(SHEETS.confirmDelTpl()); },
   async tpRemoveYes() { await deleteTemplate(S.tdraft.id); S.tdraft = null; close(); S.tab = 'more'; nav(null); toast(t('tpl_deleted')); },
@@ -266,7 +275,9 @@ const A = {
       a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 5000);
     }
-    await markBackup(); EXPORT = null; close(); render(); toast(t('backup_done'));
+    const tplFile = EXPORT.kind === 'tpl';
+    if (!tplFile) await markBackup();
+    EXPORT = null; close(); render(); toast(t(tplFile ? 'tpl_exp_done' : 'backup_done'));
   },
   imp() { $('#imf').value = ''; $('#imf').click(); },
   async impMerge() { await importBackup(IMPORT, 'merge'); IMPORT = null; close(); render(); toast(t('import_done')); },
@@ -274,8 +285,32 @@ const A = {
   async impReplace() { await importBackup(IMPORT, 'replace'); IMPORT = null; close(); render(); toast(t('import_done')); },
   demo() { sheet(SHEETS.confirmDemo()); },
   async demoYes() { await loadDemo(); close(); render(); toast(t('demo_loaded')); },
-  reset() { sheet(SHEETS.confirmReset()); },
-  async resetYes() { await resetAll(); close(); S.tab = 'home'; nav(null); toast(t('reset_done')); },
+  reset() { sheet(SHEETS.resetPick()); },
+  chkT(b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); },
+  chkAll(b) { $$(`#${b.dataset.box} .chk`).forEach(c => c.setAttribute('aria-pressed', b.dataset.v === '1')); },
+  async resetYes() {
+    const keys = $$('#rsl .chk[aria-pressed=true]').map(c => c.dataset.k);
+    if (!keys.length) { toast(t('reset_none')); return; }
+    await resetData(keys);
+    if (keys.includes('settings')) { try { await loadLang(S.set.lang); } catch (_) { } applyLook(); }
+    close(); S.tab = 'home'; nav(null); toast(t('reset_done'));
+  },
+
+  // експорт / імпорт шаблонів (імпорт завжди ДОДАЄ нові шаблони)
+  tplExp() { if (!S.tpl.length) { toast(t('tpl_none')); return; } sheet(SHEETS.tplExport()); },
+  tplExpGo() {
+    const ids = $$('#txl .chk[aria-pressed=true]').map(c => c.dataset.id);
+    if (!ids.length) { toast(t('tpl_none_sel')); return; }
+    const o = exportTemplates(ids), name = `fitnes-templates-${dkey(now())}.json`;
+    EXPORT = { o, name, kind: 'tpl', blob: new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' }) };
+    sheet(SHEETS.exportReady(o, name));
+  },
+  tplImp() { $('#tmf').value = ''; $('#tmf').click(); },
+  async tplImpGo() {
+    const idx = $$('#til .chk[aria-pressed=true]').map(c => +c.dataset.i);
+    if (!idx.length) { toast(t('tpl_none_sel')); return; }
+    const n = await importTemplates(TIMPORT, idx); TIMPORT = null; close(); render(); toast(t('tpl_imp_done', { n }));
+  },
 
   // налаштування (localStorage)
   theme(b) { S.set.theme = b.dataset.v; saveSettings(); applyLook(); render(); },
@@ -312,8 +347,18 @@ document.addEventListener('input', e => {
   if (el.id === 'pkq') { S.pkQ = el.value; $('#pkl').innerHTML = pickList(); }
   if (el.id === 'gyq') { S.gyQ = el.value; const p = el.selectionStart; render(); const f = $('#gyq'); f.focus(); f.setSelectionRange(p, p); }
   if (el.dataset.ti != null && S.tdraft) {   // поля редактора шаблону
-    const it = S.tdraft.items[+el.dataset.ti], k = el.dataset.tk;
-    it[k] = k === 'note' ? el.value : (el.value.trim() === '' ? null : Math.max(0, Math.round(num(el.value))));
+    const i = +el.dataset.ti, it = S.tdraft.items[i], k = el.dataset.tk, empty = el.value.trim() === '';
+    if (k === 'note') it.note = el.value;
+    else if (k === 'w' || k === 'ws') {   // вага: введене в кг/lb → кг; порожньо — «як минулого разу»
+      const v = num(el.value), kg = empty || !isFinite(v) ? null : Math.max(0, fromU(v));
+      if (k === 'w') it.w = kg; else it.ws[+el.dataset.tj] = kg;
+    } else {
+      it[k] = empty ? null : Math.max(0, Math.round(num(el.value)));
+      if (k === 'sets' && it.ws) {   // кількість підходів змінилась — перемалювати поля ваги (значення не губляться)
+        const n = Math.max(1, it.sets || 1); while (it.ws.length < n) it.ws.push(it.ws.at(-1) ?? null);
+        const box = $('#tpws' + i); if (box) box.innerHTML = tpWsHTML(it, i);
+      }
+    }
   }
 });
 document.addEventListener('change', async e => {
@@ -329,6 +374,18 @@ document.addEventListener('change', async e => {
   }
   if (e.target.dataset.wp != null) { await setWeekDay(+e.target.dataset.wp, e.target.value || null); toast(t('plan_saved')); return; }
   if (e.target.id === 'nmet') { e.target.dataset.touched = '1'; $$('[data-act=nmetc]').forEach(c => c.classList.toggle('on', +c.dataset.v === num(e.target.value))); return; }
+  if (e.target.id === 'tmf') {   // файл шаблонів (або повний бекап — беруться лише шаблони)
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const r = readTemplatesFile(JSON.parse(await f.text()));
+      if (!r.list.length) { toast(t('tpl_imp_empty')); return; }
+      TIMPORT = r; sheet(SHEETS.tplImport(r));
+    } catch (err) {
+      console.warn(err);
+      toast(err.message === 'newer-format' ? t('imp_newer') : t('not_tpl_file'));
+    }
+    return;
+  }
   if (e.target.id !== 'imf') return;
   const f = e.target.files[0]; if (!f) return;
   try {

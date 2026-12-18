@@ -35,7 +35,7 @@ async def main():
     await pg.click("[data-act=tab][data-t=more]"); await pg.click("#scr [data-act=exp]"); await pg.wait_for_timeout(300)
     async with pg.expect_download() as di: await pg.click("[data-act=share]")
     dl=await di.value; await dl.save_as(os.path.join(OUT,"b2.json")); bk=json.load(open(os.path.join(OUT,"b2.json"))); print("4 backup has profile:", bk['data'].get('profile'))
-    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(400)
+    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=chkAll][data-v='1']"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(400)
     await pg.click("[data-act=tab][data-t=more]"); await pg.set_input_files("#imf",os.path.join(OUT,"b2.json")); await pg.wait_for_timeout(400); await pg.click("[data-act=impMerge]"); await pg.wait_for_timeout(400)
     print("5 after import:", await pg.evaluate(INFO))
     print("ERRS",errs)

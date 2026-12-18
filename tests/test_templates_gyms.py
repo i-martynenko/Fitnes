@@ -81,7 +81,7 @@ async def main():
     async with pg.expect_download() as di: await pg.click("[data-act=share]")
     dl=await di.value; await dl.save_as(os.path.join(OUT,"b3.json")); bk=json.load(open(os.path.join(OUT,"b3.json")))
     print("10 backup gyms:", len(bk['data']['gyms']), "templates items:", all('items' in x for x in bk['data']['templates']))
-    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(400)
+    await pg.click("#scr [data-act=reset]"); await pg.click("[data-act=chkAll][data-v='1']"); await pg.click("[data-act=resetYes]"); await pg.wait_for_timeout(400)
     await pg.click("[data-act=tab][data-t=more]"); await pg.set_input_files("#imf",os.path.join(OUT,"b3.json")); await pg.wait_for_timeout(400); await pg.click("[data-act=impMerge]"); await pg.wait_for_timeout(400)
     g=await pg.evaluate(DBGET,'gyms'); r=await pg.evaluate(DBGET,'templates')
     print("11 after import: gyms", [(x['name'],x['active']) for x in g['rows']], "templates", len([x for x in r['rows'] if not x['deleted']]))
